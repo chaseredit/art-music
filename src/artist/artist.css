@@ -81,3 +81,30 @@
   .acc-btn.login { padding: 0 12px; }
   .acc-btn.login span { display: inline; }
 }
+
+/* Banner */
+.studio-banner-pick {
+  grid-column: 1 / -1;
+  position: relative; min-height: 170px; border-radius: var(--r-lg);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding: 14px;
+  background: linear-gradient(120deg, rgba(124,58,237,.35), rgba(236,72,153,.2)), var(--panel-2);
+  background-size: cover; background-position: center;
+  border: 1.5px dashed rgba(167,139,250,.4);
+}
+.studio-banner-pick[style] { border-style: solid; border-color: var(--line); }
+.studio-banner-pick label { position: relative; cursor: pointer; }
+.studio-banner-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.studio-banner-pick .btn { backdrop-filter: blur(10px); background: rgba(10,8,18,.55); }
+.studio-banner-pick small { color: var(--text-2); font-size: 12.5px; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+
+.coll-head.has-banner {
+  min-height: 380px; padding-top: 150px;
+  background:
+    linear-gradient(180deg, rgba(7,6,12,.15) 0%, rgba(7,6,12,.35) 45%, rgba(14,12,22,.96) 100%),
+    var(--banner) center / cover no-repeat;
+}
+.coll-head.has-banner .coll-info h1 { text-shadow: 0 4px 30px rgba(0,0,0,.55); }
+.coll-head.has-banner .coll-type, .coll-head.has-banner .coll-meta { text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+@media (max-width: 767px) {
+  .coll-head.has-banner { min-height: 0; padding-top: 140px; }
+}

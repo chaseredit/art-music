@@ -21,6 +21,7 @@ export default function ArtistPage() {
     <div className="page">
       <CollectionHeader
         art={artist.cover}
+        banner={artist.banner}
         round
         initials={initialsOf(artist.name)}
         type={artist.verified ? 'Tasdiqlangan ijodkor' : 'Ijodkor'}

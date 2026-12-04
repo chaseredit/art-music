@@ -37,6 +37,7 @@ export async function signUp(form) {
     genre: form.genre,
     bio: '',
     avatar: '',
+    banner: '',
     links: { instagram: '', telegram: '', youtube: '' },
     createdAt: new Date().toISOString(),
   }
@@ -90,6 +91,19 @@ export function addPlay(id) {
   p[id] = (p[id] ?? 0) + 1
   write(PLAYS, p)
   return p[id]
+}
+
+// ---------- rasm: banner — 16:5 nisbatda qirqib, 1600 px kenglikka keltirish ----------
+export async function imageToBanner(file, width = 1600, ratio = 16 / 5) {
+  const bmp = await createImageBitmap(file)
+  let sw = bmp.width
+  let sh = Math.round(sw / ratio)
+  if (sh > bmp.height) { sh = bmp.height; sw = Math.round(sh * ratio) }
+  const c = document.createElement('canvas')
+  c.width = Math.min(width, sw)
+  c.height = Math.round(c.width / ratio)
+  c.getContext('2d').drawImage(bmp, (bmp.width - sw) / 2, (bmp.height - sh) / 2, sw, sh, 0, 0, c.width, c.height)
+  return c.toDataURL('image/jpeg', 0.82)
 }
 
 // ---------- rasm: kvadrat qilib qirqish va kichraytirish (data URL) ----------

@@ -147,7 +147,7 @@ export function registerArtistAccount(acc) {
     artists.push(a)
     artistById.set(a.id, a)
   }
-  Object.assign(a, { name, genre: acc.genre, bio: acc.bio || `${name} — Art Music leybli ijodkori.`, cover, links: acc.links ?? {} })
+  Object.assign(a, { name, genre: acc.genre, bio: acc.bio || `${name} — Art Music leybli ijodkori.`, cover, links: acc.links ?? {}, banner: acc.banner || '' })
   return a
 }
 
@@ -189,6 +189,7 @@ export function registerUpload(rec, url, plays = 0) {
   tracks.push(t)
   trackById.set(t.id, t)
   album.trackIds.push(t.id)
+  if (rec.cover && !album.cover.src) album.cover = { ...album.cover, src: rec.cover }
   return t
 }
 

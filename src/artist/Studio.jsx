@@ -8,7 +8,7 @@ import { GENRES, fmtNum, fmtTime, getGenre, rebuildIndex, registerUpload, trackA
 import { LABEL } from '../data/label.js'
 import { useLibrary, usePlayer } from '../player/PlayerContext.jsx'
 import { audioDuration, deleteUpload, listUploads, loadDist, saveUpload } from '../admin/store.js'
-import { imageToDataUrl, logOut, registerAccountInCatalog, updateAccount, useAccount } from './session.js'
+import { imageToBanner, imageToDataUrl, logOut, registerAccountInCatalog, updateAccount, useAccount } from './session.js'
 
 const TABS = [
   ['/studio', 'Umumiy', Star, true],
@@ -238,18 +238,26 @@ function Upload({ acc, bump }) {
 
 // ---------------- Profil ----------------
 function Profile({ acc }) {
-  const [f, setF] = useState({ name: acc.name, alias: acc.alias, phone: acc.phone, genre: acc.genre, bio: acc.bio, avatar: acc.avatar, ...acc.links })
+  const [f, setF] = useState({ name: acc.name, alias: acc.alias, phone: acc.phone, genre: acc.genre, bio: acc.bio, avatar: acc.avatar, banner: acc.banner ?? '', ...acc.links })
   const [saved, setSaved] = useState(false)
   const set = (k, v) => { setF((x) => ({ ...x, [k]: v })); setSaved(false) }
   const save = (e) => {
     e.preventDefault()
-    const patch = { name: f.name.trim(), alias: f.alias.trim(), phone: f.phone, genre: f.genre, bio: f.bio, avatar: f.avatar, links: { instagram: f.instagram, telegram: f.telegram, youtube: f.youtube } }
+    const patch = { name: f.name.trim(), alias: f.alias.trim(), phone: f.phone, genre: f.genre, bio: f.bio, avatar: f.avatar, banner: f.banner, links: { instagram: f.instagram, telegram: f.telegram, youtube: f.youtube } }
     updateAccount(acc.id, patch)
     registerAccountInCatalog({ ...acc, ...patch })
     setSaved(true)
   }
   return (
     <form className="a-card studio-profile" onSubmit={save}>
+      <div className="studio-banner-pick" style={f.banner ? { backgroundImage: `url("${f.banner}")` } : undefined}>
+        <label>
+          <input type="file" accept="image/*" onChange={async (e) => e.target.files[0] && set('banner', await imageToBanner(e.target.files[0]))} />
+          <span className="btn btn-ghost btn-sm">{f.banner ? 'Bannerni almashtirish' : 'Banner yuklash'}</span>
+        </label>
+        {f.banner ? <button type="button" className="btn btn-ghost btn-sm a-danger" onClick={() => set('banner', '')}>Olib tashlash</button>
+          : <small>Sahifangiz tepasidagi keng rasm · tavsiya: 1600×500 yoki kattaroq</small>}
+      </div>
       <label className="studio-avatar-pick">
         <Cover art={{ h1: 275, h2: 320, h3: 210, pattern: 0, ...(f.avatar && { src: f.avatar }) }} round initials={initialsOf(f.alias || f.name)} initialsSize="34px" />
         <input type="file" accept="image/*" onChange={async (e) => e.target.files[0] && set('avatar', await imageToDataUrl(e.target.files[0], 400))} />
