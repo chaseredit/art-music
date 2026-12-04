@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/((?!music/|assets/|logo).*)", "destination": "/index.html" }]
+}
