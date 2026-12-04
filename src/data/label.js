@@ -26,6 +26,18 @@ export const LABEL = {
     instagram: '',
     youtube: '',
   },
+
+  // Distributsiya: ijodkor relizini leybl orqali platformalarga chiqarish.
+  // DIQQAT: shartnoma matni — NAMUNA. Saytda ishlatishdan oldin yurist tekshirib chiqishi kerak.
+  distribution: {
+    artistShare: 80, // ijodkor ulushi, % (qolgani — leybl)
+    termYears: 1, // shartnoma muddati, yil
+    reviewDays: 5, // ariza ko'rib chiqish muddati, ish kuni
+    platforms: [
+      'Spotify', 'Apple Music', 'YouTube Music', 'Yandex Music', 'VK Музыка', 'Deezer',
+      'Amazon Music', 'TikTok', 'Instagram / Facebook', 'Shazam', 'Boom', 'Zvuk',
+    ],
+  },
 }
 
 // Admin paneldan kiritilgan kontaktlar (demo — shu brauzerda saqlangan)

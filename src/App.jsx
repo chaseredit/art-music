@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import ReleasesPage from './pages/Releases.jsx'
 import DemoPage from './pages/Demo.jsx'
 import AdminApp from './admin/AdminApp.jsx'
+import DistributionPage from './pages/Distribution.jsx'
 import Layout from './components/Layout.jsx'
 import Home from './pages/Home.jsx'
 import SearchPage from './pages/Search.jsx'
@@ -33,6 +34,7 @@ export default function App() {
         <Route path="about" element={<Navigate to="/label" replace />} />
         <Route path="releases" element={<ReleasesPage />} />
         <Route path="demo" element={<DemoPage />} />
+        <Route path="distribution" element={<DistributionPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

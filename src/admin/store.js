@@ -46,6 +46,27 @@ export function removeDemo(id) {
   write(DEMOS, loadDemos().filter((d) => d.id !== id))
 }
 
+// ---------- distributsiya arizalari ----------
+const DIST = 'am.dist'
+export const loadDist = () => read(DIST, [])
+
+export function addDist(app) {
+  const list = loadDist()
+  const n = String(list.length + 1).padStart(4, '0')
+  const rec = { id: `AM-${new Date().getFullYear()}-${n}`, status: 'new', createdAt: new Date().toISOString(), ...app }
+  list.unshift(rec)
+  write(DIST, list)
+  return rec
+}
+
+export function updateDist(id, patch) {
+  write(DIST, loadDist().map((d) => (d.id === id ? { ...d, ...patch, updatedAt: new Date().toISOString() } : d)))
+}
+
+export function removeDist(id) {
+  write(DIST, loadDist().filter((d) => d.id !== id))
+}
+
 // ---------- yuklangan audio (IndexedDB) ----------
 function db() {
   return new Promise((resolve, reject) => {

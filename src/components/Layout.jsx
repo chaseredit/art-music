@@ -72,6 +72,7 @@ function Footer() {
         <b>Art Music</b>
         <Link to="/label">Leybl haqida</Link>
         <Link to="/releases">Relizlar</Link>
+        <Link to="/distribution">Distributsiya</Link>
         <Link to="/demo">Demo yuborish</Link>
         <Link to="/label#contact">Bog'lanish</Link>
         <Link to="/admin">Admin panel</Link>

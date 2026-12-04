@@ -3,6 +3,7 @@ import { useAudioReactive } from '../player/useAudioReactive.js'
 import WaveGlow from '../components/WaveGlow.jsx'
 import { AlbumCard, ArtistCard, PlaylistCard, Section, Tile } from '../components/Cards.jsx'
 import TrackList from '../components/TrackList.jsx'
+import DistributionPromo from '../components/DistributionPromo.jsx'
 import { Pause, Play, Sparkle } from '../components/Icons.jsx'
 import {
   GENRES, STATS, fmtNum, getPlaylist, newAlbums, playlistsByKind, randomTracks, realTrackIds, toTracks, topArtists, genreArtists,
@@ -62,6 +63,8 @@ export default function Home() {
           <TrackList tracks={fresh} showAlbum={false} head={false} />
         </Section>
       )}
+
+      <DistributionPromo />
 
       <Section title="Kayfiyatga qarab" sub="Har bir lahza uchun o'z pleylisti">
         <div className="tiles">

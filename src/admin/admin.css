@@ -138,3 +138,10 @@
   .a-main { padding: 18px 14px 30px; overflow: visible; }
   .a-upload-row { grid-template-columns: 1fr; }
 }
+
+.a-modal:has(.contract-box) { width: min(720px, 100%); }
+.a-dist-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.a-dist-top small { color: var(--text-3); font-size: 12.5px; }
+.a-dist-top i { font-family: 'Segoe Script', cursive; color: var(--accent-3); font-style: normal; }
+.a-dist-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; }
+.a-dist-links a { color: var(--accent-3); }

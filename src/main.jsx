@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
 import { PlayerProvider } from './player/PlayerContext.jsx'
 import './styles/app.css'
+import './styles/dist.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
