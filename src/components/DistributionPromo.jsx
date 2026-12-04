@@ -18,7 +18,10 @@ export default function DistributionPromo() {
         <span className="hero-eyebrow">Distributsiya</span>
         <h2>Musiqangizni butun dunyoga chiqaring</h2>
         <p>{d.platforms.slice(0, 5).join(', ')} va yana {d.platforms.length - 5} ta platforma. Daromadning <b>{d.artistShare}%</b> — sizniki.</p>
-        <Link to="/distribution" className="btn btn-primary">Ariza topshirish <ChevronRight /></Link>
+        <div className="dist-promo-actions">
+          <Link to="/signup" className="btn btn-primary">Ijodkor sifatida ro'yxatdan o'tish <ChevronRight /></Link>
+          <Link to="/distribution" className="btn btn-ghost">Ariza topshirish</Link>
+        </div>
       </div>
       <ol className="dist-promo-steps">
         {STEPS.map(([t, s], i) => (

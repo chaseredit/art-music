@@ -1,0 +1,83 @@
+/* ============ Ijodkor: kirish / ro'yxatdan o'tish ============ */
+.auth-wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: start; padding-top: 16px; max-width: 1000px; }
+.auth-intro h1 { font-family: 'Unbounded', var(--font); font-size: clamp(24px, 3vw, 34px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin: 8px 0 12px; }
+.auth-intro p { font-size: 15px; margin-bottom: 18px; }
+.auth-card { padding: 26px; background: var(--panel-2); display: flex; flex-direction: column; gap: 14px; }
+.auth-card h2 { font-size: 22px; font-weight: 800; }
+.auth-card .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.auth-card .a-check, .studio .a-check { display: flex; align-items: center; gap: 10px; color: var(--text-2); font-weight: 600; cursor: pointer; font-size: 13.5px; }
+.auth-card .a-check input, .studio .a-check input { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.a-check.err { color: #fca5a5; }
+.auth-error { color: #fca5a5; font-weight: 600; font-size: 13.5px; background: rgba(248,113,113,.1); border: 1px solid rgba(248,113,113,.3); padding: 10px 12px; border-radius: var(--r-md); }
+.auth-switch { text-align: center; font-size: 13.5px; }
+.auth-switch a { color: var(--accent-3); font-weight: 700; }
+.auth-note { text-align: center; font-size: 12px; color: var(--text-3); }
+
+/* Topbar: kirish tugmasi / avatar */
+.acc-btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 4px; border-radius: 100px; background: rgba(255,255,255,.06); border: 1px solid var(--line); color: var(--text); font-weight: 700; font-size: 13px; white-space: nowrap; }
+.acc-btn:hover { background: rgba(255,255,255,.1); }
+.acc-btn .cover { width: 28px; flex: none; }
+.acc-btn.login { padding: 0 16px; background: var(--accent-grad); border-color: transparent; box-shadow: var(--glow); }
+
+/* ============ Kabinet ============ */
+.studio-head { display: flex; align-items: center; gap: 18px; margin: 8px 0 18px; }
+.studio-head > .cover { width: 76px; flex: none; box-shadow: 0 0 0 3px rgba(167,139,250,.35); }
+.studio-head > div { flex: 1; min-width: 0; }
+.studio-head h1 { font-size: 28px; font-weight: 800; }
+.studio-head p { color: var(--text-3); font-size: 13.5px; }
+.studio-head p a { color: var(--accent-3); }
+.studio-tabs .chip svg { width: 16px; height: 16px; }
+.studio-note { display: flex; align-items: center; gap: 8px; margin-top: 18px; color: var(--text-3); font-size: 12.5px; }
+.studio-note svg { width: 14px; height: 14px; }
+
+.studio-todo { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.studio-todo li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r-md); background: rgba(255,255,255,.03); border: 1px solid var(--line); font-weight: 600; }
+.studio-todo li span { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 2px solid var(--line-strong); display: grid; place-items: center; }
+.studio-todo li.done { color: var(--text-3); text-decoration: line-through; }
+.studio-todo li.done span { background: rgba(34,197,94,.2); border-color: transparent; color: #86efac; }
+.studio-todo li span svg { width: 13px; height: 13px; }
+.studio-todo a { color: var(--accent-3); }
+
+.studio-upload { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: start; }
+.studio-upload-main { display: flex; flex-direction: column; gap: 14px; }
+.studio-upload-main .field-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+.studio-upload .btn-primary { align-self: flex-start; }
+.a-drop.has { border-style: solid; border-color: rgba(34,197,94,.45); background: rgba(34,197,94,.06); }
+.a-drop.has svg { color: #86efac; }
+.a-drop.err { border-color: #f87171; }
+.studio-err { font-style: normal; color: #fca5a5; font-size: 12.5px; margin-top: -8px; }
+
+.studio-cover-pick, .studio-avatar-pick { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; }
+.studio-cover-pick input, .studio-avatar-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.studio-cover-pick .cover { width: 120px; border-radius: var(--r-md); transition: filter .15s; }
+.studio-cover-pick.big .cover { width: 100%; border-radius: var(--r-lg); }
+.studio-cover-pick:hover .cover, .studio-avatar-pick:hover .cover { filter: brightness(1.15); }
+.studio-cover-pick small, .studio-avatar-pick small { color: var(--accent-3); font-weight: 700; font-size: 12.5px; }
+
+.studio-profile { display: grid; grid-template-columns: 160px 1fr; gap: 26px; align-items: start; padding: 22px; }
+.studio-avatar-pick .cover { width: 140px; }
+.studio-profile-fields { display: flex; flex-direction: column; gap: 14px; }
+.studio-profile-fields .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field input:disabled { opacity: .55; }
+
+.studio-dist-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+
+/* Ijodkor sahifasi: ijtimoiy tarmoqlar, qo'shiq matni */
+.artist-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.lyrics { white-space: pre-wrap; font-size: 13.5px; line-height: 1.7; color: var(--text-2); max-height: 320px; overflow-y: auto; }
+
+.dist-promo-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .auth-wrap, .studio-upload, .studio-profile { grid-template-columns: 1fr; }
+  .studio-upload-side { max-width: 240px; }
+}
+@media (max-width: 767px) {
+  .auth-card .field-row, .studio-upload-main .field-row, .studio-profile-fields .field-row { grid-template-columns: 1fr; }
+  .studio-head { flex-wrap: wrap; }
+  .studio-head h1 { font-size: 22px; }
+  .acc-btn span { display: none; }
+  .acc-btn { padding: 0 4px; }
+  .acc-btn.login { padding: 0 12px; }
+  .acc-btn.login span { display: inline; }
+}

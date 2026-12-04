@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { getTrack, trackArtists } from '../data/api.js'
 import { canAnalyse, createAnalyser, needsCrossOrigin } from './analyser.js'
+import { addPlay } from '../artist/accounts.js'
 
 const PlayerCtx = createContext(null)
 const TimeCtx = createContext({ time: 0, duration: 0 })
@@ -71,6 +72,7 @@ export function PlayerProvider({ children }) {
       setLoading(true)
       audio.play().catch(() => setPlaying(false))
       setRecent((r) => [current.id, ...r.filter((id) => id !== current.id)].slice(0, 50))
+      current.plays = current.uploaded ? addPlay(current.id) : current.plays // ijodkor statistikasi uchun
     }
   }, [audio, current])
 

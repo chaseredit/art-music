@@ -49,6 +49,13 @@ export default function ArtistPage() {
       <Section title="Ijodkor haqida">
         <div className="np-card" style={{ maxWidth: 720 }}>
           <p style={{ fontSize: 15, color: 'var(--text-2)' }}>{artist.bio}</p>
+          {artist.links && Object.values(artist.links).some(Boolean) && (
+            <div className="artist-links">
+              {Object.entries(artist.links).filter(([, v]) => v).map(([k, v]) => (
+                <a key={k} href={v} target="_blank" rel="noreferrer" className="chip">{k[0].toUpperCase() + k.slice(1)} ↗</a>
+              ))}
+            </div>
+          )}
         </div>
       </Section>
 

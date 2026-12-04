@@ -86,11 +86,14 @@ export function randomTracks(n = 50) {
 export const normalize = (s) =>
   s.toLowerCase().replace(/[ʻʼ‘’`´']/g, "'").replace(/\s+/g, ' ').trim()
 
-const index = {
+const buildIndex = () => ({
   tracks: tracks.map((t) => [t, normalize(`${t.title} ${t.artistIds.map((id) => artistById.get(id).name).join(' ')}`)]),
   artists: artists.map((a) => [a, normalize(a.name)]),
   albums: albums.map((a) => [a, normalize(`${a.title} ${artistById.get(a.artistId).name}`)]),
-}
+})
+let index = buildIndex()
+// Yangi qo'shiq/ijodkor qo'shilgach chaqiriladi
+export const rebuildIndex = () => { index = buildIndex() }
 
 export function search(query, limit = 50) {
   const q = normalize(query)
@@ -133,30 +136,73 @@ export const totalDuration = (list) => {
 
 export const plural = (n, word) => `${fmtNum(n)} ta ${word}`
 
-// ---------- Admin: yuklangan qo'shiqlarni ijro etiladigan qilib ro'yxatga olish ----------
-let uploadAlbum = null
-export function registerUpload(rec, url) {
-  if (trackById.has(rec.id)) {
-    Object.assign(trackById.get(rec.id), { title: rec.title, genre: rec.genre })
-    return trackById.get(rec.id)
+// ---------- Yuklangan qo'shiqlar va ro'yxatdan o'tgan ijodkorlar ----------
+// Ijodkor akkaunti katalogda oddiy ijodkor sifatida ko'rinadi (id = akkaunt id).
+export function registerArtistAccount(acc) {
+  const name = acc.alias || acc.name
+  const cover = { h1: 275, h2: 320, h3: 210, pattern: 0, ...(acc.avatar && { src: acc.avatar }) }
+  let a = artistById.get(acc.id)
+  if (!a) {
+    a = { id: acc.id, listeners: 0, verified: false, account: true }
+    artists.push(a)
+    artistById.set(a.id, a)
   }
-  if (!uploadAlbum) {
-    uploadAlbum = { id: 'al-uploads', title: 'Admin yuklagan', artistId: artists[0].id, genre: 'uzpop', year: new Date().getFullYear(), type: 'Albom', cover: { h1: 265, h2: 300, h3: 220, pattern: 2 }, trackIds: [] }
-    albums.push(uploadAlbum)
-    albumById.set(uploadAlbum.id, uploadAlbum)
+  Object.assign(a, { name, genre: acc.genre, bio: acc.bio || `${name} — Art Music leybli ijodkori.`, cover, links: acc.links ?? {} })
+  return a
+}
+
+function singlesAlbum(artist) {
+  const id = `al-${artist.id}`
+  let al = albumById.get(id)
+  if (!al) {
+    al = { id, title: 'Singllar', artistId: artist.id, genre: artist.genre, year: new Date().getFullYear(), type: 'Albom', cover: { h1: 265, h2: 300, h3: 220, pattern: 2 }, trackIds: [] }
+    albums.push(al)
+    albumById.set(id, al)
   }
-  let artist = artists.find((a) => normalize(a.name) === normalize(rec.artist))
+  return al
+}
+
+// rec: IndexedDB yozuvi (admin yoki ijodkor yuklagan), url: audio uchun object URL
+export function registerUpload(rec, url, plays = 0) {
+  const cover = { h1: (rec.id.length * 47 + rec.title.length * 13) % 360, h2: 300, h3: 210, pattern: 3, ...(rec.cover && { src: rec.cover }) }
+  const existing = trackById.get(rec.id)
+  if (existing) {
+    Object.assign(existing, { title: rec.title, genre: rec.genre, lyrics: rec.lyrics ?? '', explicit: !!rec.explicit, cover, plays })
+    if (url) existing.audio = url
+    return existing
+  }
+  let artist = rec.ownerId && artistById.get(rec.ownerId)
+  if (!artist) artist = artists.find((a) => normalize(a.name) === normalize(rec.artist))
   if (!artist) {
     artist = { id: `ua${artists.length + 1}`, name: rec.artist, genre: rec.genre, listeners: 0, verified: false, bio: `${rec.artist} — Art Music leybli ijodkori.`, cover: { h1: 280, h2: 320, h3: 210, pattern: 0 } }
     artists.push(artist)
     artistById.set(artist.id, artist)
   }
+  const feat = (rec.feat ?? '').split(',').map((n) => n.trim()).filter(Boolean)
+    .map((n) => artists.find((a) => normalize(a.name) === normalize(n))).filter(Boolean).map((a) => a.id)
+  const album = singlesAlbum(artist)
   const t = {
-    id: rec.id, title: rec.title, artistIds: [artist.id], albumId: uploadAlbum.id, genre: rec.genre,
-    duration: rec.duration || 180, plays: 0, year: new Date().getFullYear(), audio: url, uploaded: true,
-    cover: { h1: (rec.id.length * 47) % 360, h2: 300, h3: 210, pattern: 3 },
+    id: rec.id, title: rec.title, artistIds: [artist.id, ...feat.filter((id) => id !== artist.id)], albumId: album.id, genre: rec.genre,
+    duration: rec.duration || 180, plays, year: new Date(rec.createdAt ?? Date.now()).getFullYear(), audio: url, uploaded: true,
+    ownerId: rec.ownerId ?? null, lyrics: rec.lyrics ?? '', explicit: !!rec.explicit, createdAt: rec.createdAt, cover,
   }
+  tracks.push(t)
   trackById.set(t.id, t)
-  uploadAlbum.trackIds.push(t.id)
+  album.trackIds.push(t.id)
   return t
 }
+
+export function unregisterUpload(id) {
+  const t = trackById.get(id)
+  if (!t) return
+  trackById.delete(id)
+  const i = tracks.indexOf(t)
+  if (i >= 0) tracks.splice(i, 1)
+  const al = albumById.get(t.albumId)
+  if (al) al.trackIds = al.trackIds.filter((x) => x !== id)
+}
+
+// Foydalanuvchilar yuklagan qo'shiqlar, eng yangisi birinchi
+export const userUploads = (ownerId) =>
+  tracks.filter((t) => t.uploaded && (ownerId === undefined || t.ownerId === ownerId))
+    .sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''))

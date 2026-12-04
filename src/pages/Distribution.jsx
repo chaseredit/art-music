@@ -7,6 +7,7 @@ import { Check, ChevronLeft, ChevronRight, Disc } from '../components/Icons.jsx'
 import { GENRES } from '../data/api.js'
 import { LABEL } from '../data/label.js'
 import { addDist } from '../admin/store.js'
+import { currentAccount } from '../artist/accounts.js'
 
 const STEPS = ['Ijodkor', 'Reliz', 'Shartnoma', 'Tasdiqlash']
 const TYPES = ['Singl', 'EP', 'Albom']
@@ -53,7 +54,11 @@ function Field({ label, error, children, wide }) {
 
 export default function DistributionPage() {
   const [step, setStep] = useState(0)
-  const [f, setF] = useState(EMPTY)
+  const fromAccount = () => {
+    const acc = currentAccount()
+    return acc ? { ...EMPTY, name: acc.name, alias: acc.alias, phone: acc.phone, email: acc.email, genre: acc.genre } : EMPTY
+  }
+  const [f, setF] = useState(fromAccount)
   const [errors, setErrors] = useState({})
   const [done, setDone] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -79,7 +84,7 @@ export default function DistributionPage() {
     if (step < 3) { setStep(step + 1); document.querySelector('.main-scroll')?.scrollTo({ top: 0, behavior: 'smooth' }) }
   }
   const submit = () => {
-    const rec = addDist({ ...f, signedAt: new Date().toISOString() })
+    const rec = addDist({ ...f, accountId: currentAccount()?.id ?? null, signedAt: new Date().toISOString() })
     setDone(rec)
   }
 
@@ -93,7 +98,7 @@ export default function DistributionPage() {
           <p>Leybl {LABEL.distribution.reviewDays} ish kuni ichida ko'rib chiqadi va shartnomani tasdiqlagach, relizingizni platformalarga yuboradi.</p>
           <div style={{ display: 'flex', gap: 10, marginTop: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
             <button className="btn btn-primary" onClick={download} disabled={busy}><Disc /> {busy ? 'Tayyorlanmoqda…' : 'Shartnomani yuklab olish (PDF)'}</button>
-            <button className="btn btn-ghost" onClick={() => { setF(EMPTY); setStep(0); setDone(null) }}>Yangi ariza</button>
+            <button className="btn btn-ghost" onClick={() => { setF(fromAccount()); setStep(0); setDone(null) }}>Yangi ariza</button>
             <Link to="/" className="btn btn-ghost">Bosh sahifa</Link>
           </div>
         </div>

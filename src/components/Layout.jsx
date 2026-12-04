@@ -6,6 +6,20 @@ import PlayerBar, { MobilePlayer } from './PlayerBar.jsx'
 import Logo from './Logo.jsx'
 import { ChevronLeft, ChevronRight, Close, Search } from './Icons.jsx'
 import { GENRES, STATS, fmtNum } from '../data/api.js'
+import Cover, { initialsOf } from './Cover.jsx'
+import { useAccount } from '../artist/accounts.js'
+
+function AccountButton() {
+  const acc = useAccount()
+  if (!acc) return <Link to="/login" className="acc-btn login"><span>Ijodkor kirishi</span></Link>
+  const name = acc.alias || acc.name
+  return (
+    <Link to="/studio" className="acc-btn" title="Ijodkor kabineti">
+      <Cover art={{ h1: 275, h2: 320, h3: 210, pattern: 0, ...(acc.avatar && { src: acc.avatar }) }} round initials={initialsOf(name)} initialsSize="11px" />
+      <span>{name}</span>
+    </Link>
+  )
+}
 
 function Topbar({ scrolled }) {
   const navigate = useNavigate()
@@ -46,6 +60,7 @@ function Topbar({ scrolled }) {
         {value && <button type="button" onClick={() => change('')} aria-label="Tozalash" style={{ display: 'grid' }}><Close /></button>}
       </label>
       <span className="topbar-spacer" />
+      <AccountButton />
     </div>
   )
 }

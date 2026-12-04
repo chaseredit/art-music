@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import Logo from './Logo.jsx'
 import Cover from './Cover.jsx'
-import { Disc, Grid, Heart, Home, Library, Mic, Search, Share, Star, Users } from './Icons.jsx'
+import { Disc, Grid, Heart, Home, Library, Mic, Note, Search, Share, Star, Users } from './Icons.jsx'
 import { getTrack, playlistsByKind, trackCover, STATS, fmtNum } from '../data/api.js'
 import { useLibrary } from '../player/PlayerContext.jsx'
 
@@ -16,6 +16,7 @@ export const NAV = [
 ]
 
 export const LABEL_NAV = [
+  { to: '/studio', label: 'Ijodkor kabineti', icon: Note },
   { to: '/distribution', label: 'Distributsiya', icon: Share },
   { to: '/label', label: 'Leybl haqida', icon: Star },
   { to: '/demo', label: 'Demo yuborish', icon: Mic },

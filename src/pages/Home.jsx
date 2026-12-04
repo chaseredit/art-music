@@ -6,7 +6,7 @@ import TrackList from '../components/TrackList.jsx'
 import DistributionPromo from '../components/DistributionPromo.jsx'
 import { Pause, Play, Sparkle } from '../components/Icons.jsx'
 import {
-  GENRES, STATS, fmtNum, getPlaylist, newAlbums, playlistsByKind, randomTracks, realTrackIds, toTracks, topArtists, genreArtists,
+  GENRES, STATS, fmtNum, getPlaylist, newAlbums, playlistsByKind, randomTracks, realTrackIds, toTracks, userUploads, topArtists, genreArtists,
 } from '../data/api.js'
 import { usePlayer } from '../player/PlayerContext.jsx'
 
@@ -45,6 +45,7 @@ function MixHero() {
 
 export default function Home() {
   const fresh = useMemo(() => toTracks(realTrackIds), [])
+  const fromArtists = useMemo(() => userUploads().filter((t) => t.ownerId).slice(0, 10), [])
   const top = getPlaylist('top100')
   const topTracks = useMemo(() => toTracks(top.trackIds), [top])
   const moods = playlistsByKind('mood')
@@ -59,6 +60,12 @@ export default function Home() {
       <MixHero />
 
       <DistributionPromo />
+
+      {fromArtists.length > 0 && (
+        <Section title="Ijodkorlardan yangi" sub="Ijodkorlar o'zlari yuklagan so'nggi qo'shiqlar">
+          <TrackList tracks={fromArtists} showAlbum={false} head={false} />
+        </Section>
+      )}
 
       {fresh.length > 0 && (
         <Section title="Art Music tanlovi" to="/playlist/fresh" sub="Leybl yuklagan eng yangi qo'shiqlar">

@@ -5,7 +5,7 @@ import Cover, { initialsOf } from '../components/Cover.jsx'
 import PlayerBar from '../components/PlayerBar.jsx'
 import { Check, Close, Disc, Grid, Home, Mic, Note, Pause, Play, Plus, Search, Share, Star, Users } from '../components/Icons.jsx'
 import {
-  GENRES, STATS, allTracks, fmtNum, fmtTime, getAlbum, getGenre, normalize, registerUpload, topArtists, trackArtists, trackCover,
+  GENRES, STATS, allTracks, unregisterUpload, rebuildIndex, fmtNum, fmtTime, getAlbum, getGenre, normalize, registerUpload, topArtists, trackArtists, trackCover,
 } from '../data/api.js'
 import { LABEL } from '../data/label.js'
 import { useLibrary, usePlayer } from '../player/PlayerContext.jsx'
@@ -238,6 +238,8 @@ function TracksPage({ uploads, reloadUploads }) {
   const remove = async (t) => {
     if (!confirm(`"${t.title}" o'chirilsinmi?`)) return
     await deleteUpload(t.id)
+    unregisterUpload(t.id)
+    rebuildIndex()
     reloadUploads()
   }
 

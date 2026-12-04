@@ -64,6 +64,13 @@ export default function RightPanel() {
           <p style={{ fontSize: 13 }}>{artist.bio}</p>
         </Link>
 
+        {t.lyrics && (
+          <div className="np-card">
+            <div className="rp-title">Qo'shiq matni{t.explicit && <small>18+</small>}</div>
+            <p className="lyrics scrollbar">{t.lyrics}</p>
+          </div>
+        )}
+
         {upcoming.length > 0 && (
           <div>
             <div className="rp-title" style={{ marginBottom: 8 }}>Navbatda <small>{queue.length - index - 1} ta</small></div>

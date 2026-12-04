@@ -3,15 +3,20 @@ import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
 import { PlayerProvider } from './player/PlayerContext.jsx'
+import { loadUserContent } from './data/userContent.js'
 import './styles/app.css'
 import './styles/dist.css'
+import './artist/artist.css'
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-      <PlayerProvider>
-        <App />
-      </PlayerProvider>
-    </BrowserRouter>
-  </React.StrictMode>,
-)
+// Ijodkorlar yuklagan qo'shiqlar katalogga qo'shilgach chiziladi
+loadUserContent().finally(() => {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    <React.StrictMode>
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+        <PlayerProvider>
+          <App />
+        </PlayerProvider>
+      </BrowserRouter>
+    </React.StrictMode>,
+  )
+})
