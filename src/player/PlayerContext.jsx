@@ -82,7 +82,7 @@ export function PlayerProvider({ children }) {
       setLoading(true)
       audio.play().catch(() => setPlaying(false))
       setRecent((r) => [current.id, ...r.filter((id) => id !== current.id)].slice(0, 50))
-      current.plays = current.uploaded ? addPlay(current.id) : current.plays // ijodkor statistikasi uchun
+      current.plays = current.uploaded || current.real ? addPlay(current.id) : current.plays // ijodkor statistikasi uchun
       if (current.ownerId && PLAY_MILESTONES.includes(current.plays)) {
         notify(current.ownerId, { type: 'plays', title: `«${current.title}» ${current.plays.toLocaleString('ru-RU')} marta tinglandi 🎧`, text: 'Tabriklaymiz! Qo\'shig\'ingiz tinglovchilarga yoqmoqda.', link: '/studio/tracks' })
       }

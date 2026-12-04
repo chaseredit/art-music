@@ -1,6 +1,7 @@
 import {
   tracks, artists, albums, playlists, GENRES,
   trackById, artistById, albumById, playlistById, genreById,
+  refreshPlaylists,
 } from './catalog.js'
 
 export { GENRES, STATS, realTrackIds } from './catalog.js'
@@ -75,6 +76,7 @@ export function allTracks({ sort = 'popular', genre = 'all' } = {}) {
 export function randomTracks(n = 50) {
   const out = []
   const used = new Set()
+  n = Math.min(n, tracks.length) // qo'shiqlar kam bo'lsa cheksiz aylanmasin
   while (out.length < n) {
     const t = tracks[Math.floor(Math.random() * tracks.length)]
     if (!used.has(t.id)) { used.add(t.id); out.push(t) }
@@ -93,7 +95,7 @@ const buildIndex = () => ({
 })
 let index = buildIndex()
 // Yangi qo'shiq/ijodkor qo'shilgach chaqiriladi
-export const rebuildIndex = () => { index = buildIndex() }
+export const rebuildIndex = () => { index = buildIndex(); refreshPlaylists() }
 
 export function search(query, limit = 50) {
   const q = normalize(query)

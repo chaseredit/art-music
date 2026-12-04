@@ -19,7 +19,7 @@ Fayl bo'lmasa vaqtinchalik `public/logo.svg` + "ArtMusic" yozuvi ko'rsatiladi.
 
 | Joy | Nima |
 |---|---|
-| `src/data/catalog.js` | Demo katalog (5000+ trek, 320 ijodkor, albomlar, pleylistlar) |
+| `src/data/catalog.js` | Katalog: public/music qo'shiqlari + avtomatik pleylistlar |
 | `src/data/api.js` | Ma'lumot olish funksiyalari — sahifalar faqat shularni ishlatadi |
 | `src/player/PlayerContext.jsx` | Audio player: navbat, shuffle, repeat, ovoz, sevimlilar (localStorage) |
 | `src/components/` | Layout, Sidebar, PlayerBar (+ mobil player), RightPanel, kartalar, trek ro'yxati |
@@ -34,7 +34,7 @@ Fayl bo'lmasa vaqtinchalik `public/logo.svg` + "ArtMusic" yozuvi ko'rsatiladi.
    Qayta `npm run music` qilganda qo'lda yozilganlar saqlanib qoladi.
 
 Bu qo'shiqlar bosh sahifada "Art Music tanlovi" bo'limida va chartlarda chiqadi.
-Papka bo'sh bo'lsa, ~5000 ta demo trek ro'yxatda turadi, lekin ovozsiz (pleyerda "Demo trek — audio yo'q").
+Saytda faqat haqiqiy qo'shiqlar bor: shu papkadagilar va ijodkorlar akkaunt orqali yuklaganlari. Pleylistlar va chartlar ulardan avtomatik tuziladi.
 
 ## Ritmga qarab harakatlanadigan glow
 

@@ -16,7 +16,7 @@ let mixCache = null
 function MixHero() {
   const { playList, playing, toggle, queue } = usePlayer()
   const vibe = (mixCache ??= randomTracks(50))
-  const vibeOn = queue.length === vibe.length && queue[0] === vibe[0].id
+  const vibeOn = vibe.length > 0 && queue.length === vibe.length && queue[0] === vibe[0].id
   const heroRef = useRef(null)
   useAudioReactive(heroRef)
   return (
@@ -28,14 +28,14 @@ function MixHero() {
       <div className="hero-content">
         <span className="hero-eyebrow">Shaxsiy aralashma</span>
         <h1>Art Mix</h1>
-        <p>Cheksiz oqim: {fmtNum(STATS.tracks)}+ qo'shiq ichidan siz uchun tanlab, to'xtovsiz ijro etamiz.</p>
+        <p>Cheksiz oqim: {fmtNum(STATS.tracks)} qo'shiq ichidan siz uchun tanlab, to'xtovsiz ijro etamiz.</p>
         {/* Bitta tugma: hozir nima chalayotgan bo'lsa, shuni pauza/davom ettiradi */}
         <button className="btn btn-primary hero-play" onClick={() => (playing || vibeOn ? toggle() : playList(vibe, 0))}>
           {playing ? <><Pause /> Pauza</> : vibeOn ? <><Play /> Davom ettirish</> : <><Sparkle /> Tinglashni boshlash</>}
         </button>
         <div className="hero-stats">
-          <span>{fmtNum(STATS.tracks)}+ trek</span>
-          <span>{STATS.artists}+ ijodkor</span>
+          <span>{fmtNum(STATS.tracks)} trek</span>
+          <span>{STATS.artists} ijodkor</span>
           <span>{STATS.genres} janr</span>
         </div>
       </div>
@@ -47,7 +47,7 @@ export default function Home() {
   const fresh = useMemo(() => toTracks(realTrackIds), [])
   const fromArtists = useMemo(() => userUploads().filter((t) => t.ownerId).slice(0, 10), [])
   const top = getPlaylist('top100')
-  const topTracks = useMemo(() => toTracks(top.trackIds), [top])
+  const topTracks = useMemo(() => toTracks(top?.trackIds ?? []), [top])
   const moods = playlistsByKind('mood')
   const charts = playlistsByKind('chart')
   const genrePl = playlistsByKind('genre')
@@ -73,47 +73,61 @@ export default function Home() {
         </Section>
       )}
 
-      <Section title="Kayfiyatga qarab" sub="Har bir lahza uchun o'z pleylisti">
-        <div className="tiles">
-          {moods.slice(0, 8).map((p) => (
-            <Tile key={p.id} to={`/playlist/${p.id}`} title={p.title} sub={`${p.trackIds.length} ta trek`} hue={p.cover.h1}
-              arts={toTracks(p.trackIds.slice(0, 3)).map((t, i) => ({ ...p.cover, pattern: (p.cover.pattern + i + 1) % 5, h1: (p.cover.h1 + i * 30) % 360 }))} />
-          ))}
-        </div>
-      </Section>
+      {moods.length > 0 && (
+        <Section title="Kayfiyatga qarab" sub="Har bir lahza uchun o'z pleylisti">
+          <div className="tiles">
+            {moods.slice(0, 8).map((p) => (
+              <Tile key={p.id} to={`/playlist/${p.id}`} title={p.title} sub={`${p.trackIds.length} ta trek`} hue={p.cover.h1}
+                arts={toTracks(p.trackIds.slice(0, 3)).map((t, i) => ({ ...p.cover, pattern: (p.cover.pattern + i + 1) % 5, h1: (p.cover.h1 + i * 30) % 360 }))} />
+            ))}
+          </div>
+        </Section>
+      )}
 
-      <Section title="Top 100" to="/playlist/top100" sub="Eng ko'p tinglanayotganlar — hozir">
-        <div className="chart-cols">
-          <TrackList tracks={topTracks.slice(0, 15)} queue={topTracks} showAlbum={false} head={false} className="chart-inner" />
-        </div>
-      </Section>
+      {topTracks.length > 0 && (
+        <Section title="Top 100" to="/playlist/top100" sub="Eng ko'p tinglanayotganlar — hozir">
+          <div className="chart-cols">
+            <TrackList tracks={topTracks.slice(0, 15)} queue={topTracks} showAlbum={false} head={false} className="chart-inner" />
+          </div>
+        </Section>
+      )}
 
-      <Section title="Yangi relizlar" to="/releases" sub="Yangi chiqqan albom va EP'lar" carousel>
-        {albumsNew.map((a) => <AlbumCard key={a.id} album={a} />)}
-      </Section>
+      {albumsNew.length > 0 && (
+        <Section title="Yangi relizlar" to="/releases" sub="Yangi chiqqan albom va EP'lar" carousel>
+          {albumsNew.map((a) => <AlbumCard key={a.id} album={a} />)}
+        </Section>
+      )}
 
-      <Section title="Mashhur ijodkorlar" to="/artists" carousel col="150px">
-        {artists.map((a) => <ArtistCard key={a.id} artist={a} />)}
-      </Section>
+      {artists.length > 0 && (
+        <Section title="Mashhur ijodkorlar" to="/artists" carousel col="150px">
+          {artists.map((a) => <ArtistCard key={a.id} artist={a} />)}
+        </Section>
+      )}
 
-      <Section title="Art Music tanlovi" sub="Muharrirlarimiz tuzgan pleylistlar" carousel>
-        {[...charts, ...moods].map((p) => <PlaylistCard key={p.id} playlist={p} />)}
-      </Section>
+      {charts.length + moods.length > 0 && (
+        <Section title="Pleylistlar" sub="Qo'shiqlardan avtomatik tuzilgan to'plamlar" carousel>
+          {[...charts, ...moods].map((p) => <PlaylistCard key={p.id} playlist={p} />)}
+        </Section>
+      )}
 
       <div className="stats-band">
-        <div className="stat"><b>{fmtNum(STATS.tracks)}+</b><span>qo'shiq</span></div>
-        <div className="stat"><b>{STATS.artists}+</b><span>ijodkor</span></div>
+        <div className="stat"><b>{fmtNum(STATS.tracks)}</b><span>qo'shiq</span></div>
+        <div className="stat"><b>{STATS.artists}</b><span>ijodkor</span></div>
         <div className="stat"><b>{fmtNum(STATS.albums)}</b><span>albom va singl</span></div>
         <div className="stat"><b>{STATS.genres}</b><span>janr</span></div>
       </div>
 
-      <Section title="Janrlar bo'yicha" to="/genres" carousel>
-        {genrePl.map((p) => <PlaylistCard key={p.id} playlist={p} />)}
-      </Section>
+      {genrePl.length > 0 && (
+        <Section title="Janrlar bo'yicha" to="/genres" carousel>
+          {genrePl.map((p) => <PlaylistCard key={p.id} playlist={p} />)}
+        </Section>
+      )}
 
-      <Section title="Maqom ustalari" to="/genre/maqom" sub="Mumtoz merosimiz" carousel col="150px">
-        {maqomArtists.map((a) => <ArtistCard key={a.id} artist={a} />)}
-      </Section>
+      {maqomArtists.length > 0 && (
+        <Section title="Maqom ustalari" to="/genre/maqom" sub="Mumtoz merosimiz" carousel col="150px">
+          {maqomArtists.map((a) => <ArtistCard key={a.id} artist={a} />)}
+        </Section>
+      )}
 
       <Section title="Janrni tanlang" to="/genres">
         <div className="tiles">

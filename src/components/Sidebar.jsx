@@ -68,7 +68,7 @@ export default function Sidebar() {
 
       <NavLink to="/label" className="side-promo">
         <b>Art Music leybli</b>
-        <p>{fmtNum(STATS.tracks)}+ qo'shiq va {STATS.artists}+ ijodkor bir joyda.</p>
+        <p>{fmtNum(STATS.tracks)} qo'shiq va {STATS.artists} ijodkor bir joyda.</p>
       </NavLink>
     </aside>
   )

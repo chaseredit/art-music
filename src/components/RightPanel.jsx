@@ -12,8 +12,8 @@ function Welcome() {
         <h3>Art Music — sizning musiqa maydoningiz</h3>
         <p>Leyblimiz qo'shiqlarini tinglang — qo'shiq tanlang va boshlang.</p>
         <ul className="check-list">
-          <li><Check />{fmtNum(STATS.tracks)}+ qo'shiq</li>
-          <li><Check />{STATS.artists}+ o'zbek ijodkori</li>
+          <li><Check />{fmtNum(STATS.tracks)} qo'shiq</li>
+          <li><Check />{STATS.artists} o'zbek ijodkori</li>
           <li><Check />{fmtNum(STATS.albums)} ta reliz</li>
           <li><Check />Sevimlilar va kutubxona</li>
         </ul>

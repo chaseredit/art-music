@@ -57,7 +57,7 @@ function Topbar({ scrolled }) {
           ref={inputRef}
           value={value}
           onChange={(e) => change(e.target.value)}
-          placeholder={`Qo'shiq, ijodkor yoki albom — ${fmtNum(STATS.tracks)}+ trek ichidan`}
+          placeholder={`Qo'shiq, ijodkor yoki albom — ${fmtNum(STATS.tracks)} ta trek ichidan`}
           type="search"
           enterKeyHint="search"
         />
@@ -74,7 +74,7 @@ function Footer() {
     <footer className="footer">
       <div>
         <Logo />
-        <p>Art Music — musiqa leybli. {fmtNum(STATS.tracks)}+ qo'shiq, {STATS.artists}+ ijodkor — hammasi bir joyda.</p>
+        <p>Art Music — musiqa leybli. {fmtNum(STATS.tracks)} qo'shiq, {STATS.artists} ijodkor — hammasi bir joyda.</p>
       </div>
       <div>
         <b>Musiqa</b>

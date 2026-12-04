@@ -40,7 +40,7 @@ export default function AboutPage() {
         <div className="hero-content">
           <span className="hero-eyebrow">Leybl{LABEL.founded && ` · ${LABEL.founded}-yildan beri`}</span>
           <h1>{LABEL.name}</h1>
-          <p>{LABEL.tagline}. {fmtNum(STATS.tracks)}+ qo'shiq, {STATS.artists}+ ijodkor — hammasi shu yerda.</p>
+          <p>{LABEL.tagline}. {fmtNum(STATS.tracks)} qo'shiq, {STATS.artists} ijodkor — hammasi shu yerda.</p>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
             <Link to="/" className="btn btn-primary"><Play /> Musiqa tinglash</Link>
             <Link to="/demo" className="btn btn-ghost"><Note /> Demo yuborish</Link>
@@ -49,8 +49,8 @@ export default function AboutPage() {
       </section>
 
       <div className="stats-band">
-        <div className="stat"><b>{fmtNum(STATS.tracks)}+</b><span>qo'shiq</span></div>
-        <div className="stat"><b>{STATS.artists}+</b><span>ijodkor</span></div>
+        <div className="stat"><b>{fmtNum(STATS.tracks)}</b><span>qo'shiq</span></div>
+        <div className="stat"><b>{STATS.artists}</b><span>ijodkor</span></div>
         <div className="stat"><b>{fmtNum(STATS.albums)}</b><span>reliz</span></div>
         <div className="stat"><b>{STATS.genres}</b><span>janr</span></div>
       </div>
