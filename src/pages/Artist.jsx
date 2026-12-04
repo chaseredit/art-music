@@ -34,7 +34,7 @@ export default function ArtistPage() {
           <span className="dot">{genre.name}</span>
           <span className="dot">{artistTrackCount(artist.id)} ta qo'shiq</span>
         </>}
-        aside={
+        under={
           <div className="artist-about">
             <p>{artist.bio}</p>
             {artist.links && Object.values(artist.links).some(Boolean) && (

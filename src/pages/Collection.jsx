@@ -11,13 +11,14 @@ import {
 import { useIsListPlaying, useLibrary, usePlayer } from '../player/PlayerContext.jsx'
 import NotFound from './NotFound.jsx'
 
-export function CollectionHeader({ art, type, title, desc, meta, round, initials, banner, aside }) {
+export function CollectionHeader({ art, type, title, desc, meta, round, initials, banner, aside, under }) {
   return (
     <header className={`coll-head${banner ? ' has-banner' : ''}`} style={{ '--h1': art.h1, '--h2': art.h2, ...(banner && { '--banner': `url("${banner}")` }) }}>
       <Cover art={art} round={round} initials={initials} initialsSize="72px" />
       <div className="coll-info">
         <span className="coll-type">{type}</span>
         <h1>{title}</h1>
+        {under}
         {desc && <p className="coll-desc">{desc}</p>}
         {meta && <div className="coll-meta">{meta}</div>}
       </div>
