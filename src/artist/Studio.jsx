@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, NavLink, Route, Routes, useNavigate } from 'react-router-dom'
 import Cover, { initialsOf } from '../components/Cover.jsx'
 import Contract from '../components/Contract.jsx'
+import { useImageCropper } from '../components/ImageCropper.jsx'
 import { downloadContractPdf } from '../components/contractPdf.js'
 import { Check, Close, Heart, Mic, Note, Pause, Play, Plus, Share, Star, Users } from '../components/Icons.jsx'
 import { GENRES, fmtNum, fmtTime, getGenre, rebuildIndex, registerUpload, trackArtists, trackCover, unregisterUpload, userUploads } from '../data/api.js'
@@ -9,7 +10,7 @@ import { LABEL } from '../data/label.js'
 import { useLibrary, usePlayer } from '../player/PlayerContext.jsx'
 import { audioDuration, deleteUpload, listUploads, loadDist, saveUpload } from '../admin/store.js'
 import { timeAgo, useNotifs } from './notifications.js'
-import { imageToBanner, imageToDataUrl, logOut, registerAccountInCatalog, updateAccount, useAccount } from './session.js'
+import { logOut, registerAccountInCatalog, updateAccount, useAccount } from './session.js'
 
 const TABS = [
   ['/studio', 'Umumiy', Star, true],
@@ -119,6 +120,7 @@ function RecentNotifs({ acc }) {
 function TrackEdit({ track, onClose }) {
   const [f, setF] = useState({ title: track.title, genre: track.genre, lyrics: track.lyrics ?? '', explicit: !!track.explicit })
   const [cover, setCover] = useState(null)
+  const [cropper, crop] = useImageCropper()
   const save = async () => {
     const rec = (await listUploads()).find((r) => r.id === track.id)
     if (rec) {
@@ -134,7 +136,7 @@ function TrackEdit({ track, onClose }) {
       <div className="a-edit-top">
         <label className="studio-cover-pick">
           <Cover art={cover ? { ...trackCover(track), src: cover } : trackCover(track)} />
-          <input type="file" accept="image/*" onChange={async (e) => e.target.files[0] && setCover(await imageToDataUrl(e.target.files[0]))} />
+          <input type="file" accept="image/*" onChange={(e) => { const file = e.target.files[0]; e.target.value = ''; crop(file, { aspect: 1, width: 600, title: 'Muqovani kesish' }, setCover) }} />
           <small>Muqovani almashtirish</small>
         </label>
       </div>
@@ -143,6 +145,7 @@ function TrackEdit({ track, onClose }) {
       <label className="field"><span>Qo'shiq matni</span><textarea rows={5} value={f.lyrics} onChange={(e) => setF({ ...f, lyrics: e.target.value })} /></label>
       <label className="a-check"><input type="checkbox" checked={f.explicit} onChange={(e) => setF({ ...f, explicit: e.target.checked })} /> 18+ (nomaqbul so'zlar bor)</label>
       <div className="a-modal-foot"><button className="btn btn-ghost" onClick={() => onClose(false)}>Bekor qilish</button><button className="btn btn-primary" onClick={save}>Saqlash</button></div>
+      {cropper}
     </Modal>
   )
 }
@@ -195,6 +198,7 @@ function Upload({ acc, bump }) {
   const [f, setF] = useState(empty)
   const [errors, setErrors] = useState({})
   const [busy, setBusy] = useState(false)
+  const [cropper, crop] = useImageCropper()
   const set = (k, v) => { setF((x) => ({ ...x, [k]: v })); setErrors((x) => ({ ...x, [k]: undefined })) }
 
   const pickAudio = async (file) => {
@@ -232,7 +236,7 @@ function Upload({ acc, bump }) {
       <div className="studio-upload-side">
         <label className={`studio-cover-pick big${f.cover ? ' has' : ''}`}>
           <Cover art={{ h1: 270, h2: 320, h3: 210, pattern: 3, ...(f.cover && { src: f.cover }) }} />
-          <input type="file" accept="image/*" onChange={async (e) => e.target.files[0] && set('cover', await imageToDataUrl(e.target.files[0]))} />
+          <input type="file" accept="image/*" onChange={(e) => { const file = e.target.files[0]; e.target.value = ''; crop(file, { aspect: 1, width: 600, title: 'Muqovani kesish' }, (url) => set('cover', url)) }} />
           <small>{f.cover ? 'Muqovani almashtirish' : 'Muqova yuklash (kvadrat rasm)'}</small>
         </label>
       </div>
@@ -253,6 +257,7 @@ function Upload({ acc, bump }) {
         <label className={`a-check${errors.rights ? ' err' : ''}`}><input type="checkbox" checked={f.rights} onChange={(e) => set('rights', e.target.checked)} /> Qo'shiq, matn va muqova huquqlari menga tegishli</label>
         <button className="btn btn-primary" type="submit" disabled={busy}><Check /> {busy ? 'Yuklanmoqda…' : "Qo'shiqni chiqarish"}</button>
       </div>
+      {cropper}
     </form>
   )
 }
@@ -261,6 +266,7 @@ function Upload({ acc, bump }) {
 function Profile({ acc }) {
   const [f, setF] = useState({ name: acc.name, alias: acc.alias, phone: acc.phone, genre: acc.genre, bio: acc.bio, avatar: acc.avatar, banner: acc.banner ?? '', ...acc.links })
   const [saved, setSaved] = useState(false)
+  const [cropper, crop] = useImageCropper()
   const set = (k, v) => { setF((x) => ({ ...x, [k]: v })); setSaved(false) }
   const save = (e) => {
     e.preventDefault()
@@ -273,7 +279,7 @@ function Profile({ acc }) {
     <form className="a-card studio-profile" onSubmit={save}>
       <div className="studio-banner-pick" style={f.banner ? { backgroundImage: `url("${f.banner}")` } : undefined}>
         <label>
-          <input type="file" accept="image/*" onChange={async (e) => e.target.files[0] && set('banner', await imageToBanner(e.target.files[0]))} />
+          <input type="file" accept="image/*" onChange={(e) => { const file = e.target.files[0]; e.target.value = ''; crop(file, { aspect: 16 / 5, width: 1600, title: 'Bannerni kesish' }, (url) => set('banner', url)) }} />
           <span className="btn btn-ghost btn-sm">{f.banner ? 'Bannerni almashtirish' : 'Banner yuklash'}</span>
         </label>
         {f.banner ? <button type="button" className="btn btn-ghost btn-sm a-danger" onClick={() => set('banner', '')}>Olib tashlash</button>
@@ -281,7 +287,7 @@ function Profile({ acc }) {
       </div>
       <label className="studio-avatar-pick">
         <Cover art={{ h1: 275, h2: 320, h3: 210, pattern: 0, ...(f.avatar && { src: f.avatar }) }} round initials={initialsOf(f.alias || f.name)} initialsSize="34px" />
-        <input type="file" accept="image/*" onChange={async (e) => e.target.files[0] && set('avatar', await imageToDataUrl(e.target.files[0], 400))} />
+        <input type="file" accept="image/*" onChange={(e) => { const file = e.target.files[0]; e.target.value = ''; crop(file, { aspect: 1, round: true, width: 400, title: 'Profil rasmini kesish' }, (url) => set('avatar', url)) }} />
         <small>Rasmni almashtirish</small>
       </label>
       <div className="studio-profile-fields">
@@ -303,6 +309,7 @@ function Profile({ acc }) {
           {saved && <span className="a-saved">Saqlandi — sahifangizda ko'rinadi</span>}
         </div>
       </div>
+      {cropper}
     </form>
   )
 }
