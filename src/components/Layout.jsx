@@ -1,0 +1,122 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import Sidebar, { NAV } from './Sidebar.jsx'
+import RightPanel from './RightPanel.jsx'
+import PlayerBar, { MobilePlayer } from './PlayerBar.jsx'
+import Logo from './Logo.jsx'
+import { ChevronLeft, ChevronRight, Close, Search } from './Icons.jsx'
+import { GENRES, STATS, fmtNum } from '../data/api.js'
+
+function Topbar({ scrolled }) {
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const [params] = useSearchParams()
+  const onSearch = pathname === '/search'
+  const [value, setValue] = useState(onSearch ? params.get('q') ?? '' : '')
+  const inputRef = useRef(null)
+
+  useEffect(() => {
+    if (onSearch) {
+      setValue(params.get('q') ?? '')
+      inputRef.current?.focus()
+    } else setValue('')
+  }, [onSearch]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const change = (v) => {
+    setValue(v)
+    navigate(v ? `/search?q=${encodeURIComponent(v)}` : '/search', { replace: onSearch })
+  }
+
+  return (
+    <div className={`topbar${scrolled ? ' scrolled' : ''}`}>
+      <span className="m-logo"><Logo /></span>
+      <button className="round-btn nav-hist" onClick={() => navigate(-1)} aria-label="Orqaga"><ChevronLeft /></button>
+      <button className="round-btn nav-hist" onClick={() => navigate(1)} aria-label="Oldinga"><ChevronRight /></button>
+      <label className="search-box">
+        <Search />
+        <span className="sr-only">Qidiruv</span>
+        <input
+          ref={inputRef}
+          value={value}
+          onChange={(e) => change(e.target.value)}
+          placeholder={`Qo'shiq, ijodkor yoki albom — ${fmtNum(STATS.tracks)}+ trek ichidan`}
+          type="search"
+          enterKeyHint="search"
+        />
+        {value && <button type="button" onClick={() => change('')} aria-label="Tozalash" style={{ display: 'grid' }}><Close /></button>}
+      </label>
+      <span className="topbar-spacer" />
+    </div>
+  )
+}
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <div>
+        <Logo />
+        <p>Art Music — musiqa leybli. {fmtNum(STATS.tracks)}+ qo'shiq, {STATS.artists}+ ijodkor — hammasi bir joyda.</p>
+      </div>
+      <div>
+        <b>Musiqa</b>
+        <Link to="/playlist/top100">Top 100</Link>
+        <Link to="/playlist/new">Yangi qo'shiqlar</Link>
+        <Link to="/tracks">Barcha treklar</Link>
+        <Link to="/artists">Ijodkorlar</Link>
+      </div>
+      <div>
+        <b>Janrlar</b>
+        {GENRES.slice(0, 4).map((g) => <Link key={g.id} to={`/genre/${g.id}`}>{g.name}</Link>)}
+      </div>
+      <div>
+        <b>Art Music</b>
+        <Link to="/label">Leybl haqida</Link>
+        <Link to="/releases">Relizlar</Link>
+        <Link to="/demo">Demo yuborish</Link>
+        <Link to="/label#contact">Bog'lanish</Link>
+        <Link to="/admin">Admin panel</Link>
+      </div>
+      <div className="footer-copy">© {new Date().getFullYear()} Art Music. Barcha huquqlar himoyalangan.</div>
+    </footer>
+  )
+}
+
+function MobileNav() {
+  return (
+    <nav className="mnav" aria-label="Mobil menyu">
+      {NAV.filter((n) => n.mobile).map(({ to, label, short, icon: Icon, end }) => (
+        <NavLink key={to} to={to} end={end}><Icon />{short ?? label}</NavLink>
+      ))}
+    </nav>
+  )
+}
+
+export default function Layout() {
+  const ref = useRef(null)
+  const { pathname, hash } = useLocation()
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    if (!ref.current) return
+    const target = hash && document.getElementById(hash.slice(1))
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    else ref.current.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname, hash])
+
+  return (
+    <div className="app">
+      <Sidebar />
+      <main className="main panel">
+        <div className="main-scroll scrollbar" ref={ref} onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 8)}>
+          <Topbar scrolled={scrolled} />
+          <Outlet />
+          <div className="page" style={{ paddingTop: 0 }}><Footer /></div>
+        </div>
+      </main>
+      <RightPanel />
+      <PlayerBar />
+      <MobilePlayer />
+      <MobileNav />
+    </div>
+  )
+}

@@ -1,0 +1,40 @@
+import { Navigate, Route, Routes } from 'react-router-dom'
+import ReleasesPage from './pages/Releases.jsx'
+import DemoPage from './pages/Demo.jsx'
+import AdminApp from './admin/AdminApp.jsx'
+import Layout from './components/Layout.jsx'
+import Home from './pages/Home.jsx'
+import SearchPage from './pages/Search.jsx'
+import { AlbumPage, PlaylistPage, GenrePage } from './pages/Collection.jsx'
+import ArtistPage from './pages/Artist.jsx'
+import ArtistsPage from './pages/Artists.jsx'
+import GenresPage from './pages/Genres.jsx'
+import LibraryPage from './pages/Library.jsx'
+import TracksPage from './pages/Tracks.jsx'
+import AboutPage from './pages/About.jsx'
+import NotFound from './pages/NotFound.jsx'
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="admin/*" element={<AdminApp />} />
+      <Route element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="search" element={<SearchPage />} />
+        <Route path="album/:id" element={<AlbumPage />} />
+        <Route path="playlist/:id" element={<PlaylistPage />} />
+        <Route path="genre/:id" element={<GenrePage />} />
+        <Route path="artist/:id" element={<ArtistPage />} />
+        <Route path="artists" element={<ArtistsPage />} />
+        <Route path="genres" element={<GenresPage />} />
+        <Route path="library" element={<LibraryPage />} />
+        <Route path="tracks" element={<TracksPage />} />
+        <Route path="label" element={<AboutPage />} />
+        <Route path="about" element={<Navigate to="/label" replace />} />
+        <Route path="releases" element={<ReleasesPage />} />
+        <Route path="demo" element={<DemoPage />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
+  )
+}

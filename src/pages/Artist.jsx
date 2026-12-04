@@ -1,0 +1,60 @@
+import { useMemo, useState } from 'react'
+import { useParams } from 'react-router-dom'
+import TrackList from '../components/TrackList.jsx'
+import { AlbumCard, ArtistCard, Section, VerifiedName } from '../components/Cards.jsx'
+import { initialsOf } from '../components/Cover.jsx'
+import { CollectionHeader, PlayActions } from './Collection.jsx'
+import {
+  artistAlbums, artistTopTracks, artistTrackCount, fmtNum, getArtist, getGenre, similarArtists,
+} from '../data/api.js'
+import NotFound from './NotFound.jsx'
+
+export default function ArtistPage() {
+  const { id } = useParams()
+  const artist = getArtist(id)
+  const [expanded, setExpanded] = useState(false)
+  const top = useMemo(() => (artist ? artistTopTracks(artist.id, 20) : []), [artist])
+  if (!artist) return <NotFound />
+  const albums = artistAlbums(artist.id)
+  const genre = getGenre(artist.genre)
+  return (
+    <div className="page">
+      <CollectionHeader
+        art={artist.cover}
+        round
+        initials={initialsOf(artist.name)}
+        type={artist.verified ? 'Tasdiqlangan ijodkor' : 'Ijodkor'}
+        title={<VerifiedName artist={artist} />}
+        meta={<>
+          <span>{fmtNum(artist.listeners)} oylik tinglovchi</span>
+          <span className="dot">{genre.name}</span>
+          <span className="dot">{artistTrackCount(artist.id)} ta qo'shiq</span>
+        </>}
+      />
+      <PlayActions tracks={top} />
+
+      <Section title="Mashhur qo'shiqlar">
+        <TrackList tracks={top.slice(0, expanded ? 20 : 5)} queue={top} head={false} />
+        {top.length > 5 && (
+          <div className="more-row" style={{ justifyContent: 'flex-start' }}>
+            <button className="btn btn-ghost btn-sm" onClick={() => setExpanded((e) => !e)}>{expanded ? 'Kamroq' : "Ko'proq ko'rsatish"}</button>
+          </div>
+        )}
+      </Section>
+
+      <Section title="Diskografiya" carousel>
+        {albums.map((a) => <AlbumCard key={a.id} album={a} showArtist={false} />)}
+      </Section>
+
+      <Section title="Ijodkor haqida">
+        <div className="np-card" style={{ maxWidth: 720 }}>
+          <p style={{ fontSize: 15, color: 'var(--text-2)' }}>{artist.bio}</p>
+        </div>
+      </Section>
+
+      <Section title="O'xshash ijodkorlar" carousel col="150px">
+        {similarArtists(artist.id, 12).map((a) => <ArtistCard key={a.id} artist={a} />)}
+      </Section>
+    </div>
+  )
+}

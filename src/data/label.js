@@ -1,0 +1,36 @@
+// Leybl haqidagi ma'lumotlar — shu faylni to'ldiring, sayt o'zi ko'rsatadi.
+// Bo'sh qoldirilgan maydonlar saytda chiqmaydi. Admin paneldagi "Sozlamalar" shu qiymatlarni ustidan yozadi.
+import { loadOverrides } from '../admin/store.js'
+
+export const LABEL = {
+  name: 'Art Music',
+  tagline: "O'zbekistonning katta musiqa leybli",
+  about:
+    "Art Music — o'zbek ijodkorlarini birlashtirgan musiqa leybli. Biz yozib olish, prodyuserlik, tarqatish va " +
+    "targ'ibot bilan shug'ullanamiz. Leyblimiz katalogidagi barcha qo'shiqlarni shu saytda tinglash mumkin.",
+  founded: '', // masalan: '2015'
+
+  services: [
+    { title: 'Yozib olish', text: "Studiyada yozish, aranjirovka, mixing va mastering." },
+    { title: 'Prodyuserlik', text: "Qo'shiq g'oyasidan tayyor relizgacha — ijodkor bilan birga." },
+    { title: 'Tarqatish', text: "Relizlarni Art Music va boshqa platformalarga chiqarish." },
+    { title: "Targ'ibot", text: 'Klip, ijtimoiy tarmoqlar va kontsertlar orqali tanitish.' },
+  ],
+
+  contacts: {
+    email: '', // masalan: 'info@artmusic.uz'
+    demoEmail: '', // demo qo'shiqlar shu manzilga yuboriladi
+    phone: '',
+    address: '',
+    telegram: '', // masalan: 'https://t.me/artmusic'
+    instagram: '',
+    youtube: '',
+  },
+}
+
+// Admin paneldan kiritilgan kontaktlar (demo — shu brauzerda saqlangan)
+const ovLabel = typeof localStorage === 'undefined' ? {} : loadOverrides().label ?? {}
+Object.assign(LABEL.contacts, ovLabel.contacts ?? {})
+if (ovLabel.tagline) LABEL.tagline = ovLabel.tagline
+if (ovLabel.about) LABEL.about = ovLabel.about
+if (ovLabel.founded) LABEL.founded = ovLabel.founded
