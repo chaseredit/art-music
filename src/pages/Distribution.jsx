@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Contract from '../components/Contract.jsx'
-import { Check, ChevronLeft, ChevronRight } from '../components/Icons.jsx'
+import SignaturePad from '../components/SignaturePad.jsx'
+import { downloadContractPdf } from '../components/contractPdf.js'
+import { Check, ChevronLeft, ChevronRight, Disc } from '../components/Icons.jsx'
 import { GENRES } from '../data/api.js'
 import { LABEL } from '../data/label.js'
 import { addDist } from '../admin/store.js'
@@ -13,11 +15,10 @@ const EMPTY = {
   name: '', alias: '', phone: '', email: '',
   releaseTitle: '', releaseType: 'Singl', genre: GENRES[0].id, releaseDate: '', audioLink: '', coverLink: '',
   platforms: [...LABEL.distribution.platforms],
-  agreeTerms: false, agreeRights: false, signature: '',
+  agreeTerms: false, agreeRights: false, signatureImg: '',
 }
 
 const isUrl = (s) => /^https?:\/\/\S+\.\S+/.test(s.trim())
-const norm = (s) => s.trim().toLowerCase().replace(/\s+/g, ' ')
 
 function validate(step, f) {
   const e = {}
@@ -35,7 +36,7 @@ function validate(step, f) {
   if (step === 2) {
     if (!f.agreeTerms) e.agreeTerms = 'Shartnoma shartlariga rozilik kerak'
     if (!f.agreeRights) e.agreeRights = 'Huquqlarni tasdiqlash kerak'
-    if (norm(f.signature) !== norm(f.name)) e.signature = "Imzo uchun ism-familiyangizni 1-qadamdagidek yozing"
+    if (!f.signatureImg) e.signature = 'Imzo chizing'
   }
   return e
 }
@@ -55,6 +56,12 @@ export default function DistributionPage() {
   const [f, setF] = useState(EMPTY)
   const [errors, setErrors] = useState({})
   const [done, setDone] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const doneRef = useRef(null)
+  const download = async () => {
+    setBusy(true)
+    try { await downloadContractPdf(doneRef.current.querySelector('.contract'), `Shartnoma-${done.id}.pdf`) } finally { setBusy(false) }
+  }
 
   const set = (k) => (e) => {
     const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value
@@ -85,10 +92,12 @@ export default function DistributionPage() {
           <p>Ariza raqami: <strong className="dist-id">{done.id}</strong></p>
           <p>Leybl {LABEL.distribution.reviewDays} ish kuni ichida ko'rib chiqadi va shartnomani tasdiqlagach, relizingizni platformalarga yuboradi.</p>
           <div style={{ display: 'flex', gap: 10, marginTop: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
+            <button className="btn btn-primary" onClick={download} disabled={busy}><Disc /> {busy ? 'Tayyorlanmoqda…' : 'Shartnomani yuklab olish (PDF)'}</button>
             <button className="btn btn-ghost" onClick={() => { setF(EMPTY); setStep(0); setDone(null) }}>Yangi ariza</button>
-            <Link to="/" className="btn btn-primary">Bosh sahifa</Link>
+            <Link to="/" className="btn btn-ghost">Bosh sahifa</Link>
           </div>
         </div>
+        <div className="contract-box scrollbar dist-done-contract" ref={doneRef}><Contract app={done} date={new Date(done.signedAt)} /></div>
       </div>
     )
   }
@@ -149,9 +158,10 @@ export default function DistributionPage() {
             <div className="dist-agree">
               <label className={`a-check${errors.agreeTerms ? ' err' : ''}`}><input type="checkbox" checked={f.agreeTerms} onChange={set('agreeTerms')} /> Shartnoma shartlarini o'qidim va roziman</label>
               <label className={`a-check${errors.agreeRights ? ' err' : ''}`}><input type="checkbox" checked={f.agreeRights} onChange={set('agreeRights')} /> Relizdagi qo'shiq va muqova huquqlari menga tegishli</label>
-              <Field label="Elektron imzo — ism va familiyangizni yozing *" error={errors.signature}>
-                <input value={f.signature} onChange={set('signature')} placeholder={f.name} className="dist-sign" />
-              </Field>
+              <div className="field">
+                <span>Elektron imzo *</span>
+                <SignaturePad value={f.signatureImg} error={errors.signature} onChange={(v) => { setF((x) => ({ ...x, signatureImg: v })); setErrors((x) => ({ ...x, signature: undefined })) }} />
+              </div>
             </div>
           </>
         )}
@@ -165,7 +175,7 @@ export default function DistributionPage() {
               <dt>Chiqish sanasi</dt><dd>{f.releaseDate || 'Leybl belgilaydi'}</dd>
               <dt>Platformalar</dt><dd>{f.platforms.join(', ')}</dd>
               <dt>Daromad ulushi</dt><dd>Ijodkor {LABEL.distribution.artistShare}% · Leybl {100 - LABEL.distribution.artistShare}%</dd>
-              <dt>Imzo</dt><dd className="dist-sign-show">{f.signature}</dd>
+              <dt>Imzo</dt><dd>{f.signatureImg && <img src={f.signatureImg} alt="Imzo" className="dist-sign-img" />}</dd>
             </dl>
           </div>
         )}

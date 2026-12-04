@@ -14,6 +14,7 @@ import {
   removeDemo, resetOverrides, saveOverride, saveUpload, updateDemo, loadDist, updateDist, removeDist,
 } from './store.js'
 import Contract from '../components/Contract.jsx'
+import { downloadContractPdf } from '../components/contractPdf.js'
 import './admin.css'
 
 // ---------------- Kirish ----------------
@@ -418,16 +419,17 @@ function DistPage() {
 
       {open && (
         <Modal title={`Ariza ${open.id}`} onClose={() => setOpen(null)}>
-          <div className="a-dist-top"><DistBadge status={open.status} /><small>Imzolangan: {new Date(open.signedAt).toLocaleString('uz')} · imzo: <i>{open.signature}</i></small></div>
+          <div className="a-dist-top"><DistBadge status={open.status} /><small>Imzolangan: {new Date(open.signedAt).toLocaleString('uz')}</small></div>
           <div className="a-dist-links">
             <a href={open.audioLink} target="_blank" rel="noreferrer">Audio ↗</a>
             {open.coverLink && <a href={open.coverLink} target="_blank" rel="noreferrer">Muqova ↗</a>}
             <a href={`tel:${open.phone.replace(/s/g, '')}`}>{open.phone}</a>
             {open.email && <a href={`mailto:${open.email}`}>{open.email}</a>}
           </div>
-          <div className="contract-box scrollbar" style={{ maxHeight: 280 }}><Contract app={open} date={new Date(open.signedAt)} /></div>
+          <div className="contract-box scrollbar" style={{ maxHeight: 280 }} id="admin-contract"><Contract app={open} date={new Date(open.signedAt)} approved={['approved', 'sent', 'released'].includes(open.status)} /></div>
           <div className="a-modal-foot" style={{ flexWrap: 'wrap' }}>
             <button className="btn btn-ghost btn-sm a-danger" onClick={() => { if (confirm('Ariza o\x27chirilsinmi?')) { removeDist(open.id); refresh(); setOpen(null) } }}>O'chirish</button>
+            <button className="btn btn-ghost btn-sm" onClick={() => downloadContractPdf(document.querySelector('#admin-contract .contract'), `Shartnoma-${open.id}.pdf`)}>PDF yuklab olish</button>
             <span style={{ flex: 1 }} />
             {open.status === 'new' && <>
               <button className="btn btn-ghost btn-sm a-danger" onClick={() => setStatus(open.id, 'rejected')}>Rad etish</button>

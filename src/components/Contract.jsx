@@ -2,7 +2,7 @@ import { LABEL } from '../data/label.js'
 
 // Distributsiya shartnomasi (NAMUNA matn). Ariza ma'lumotlari bilan to'ldiriladi;
 // ham ariza sahifasida, ham admin panelda bir xil ko'rinadi.
-export default function Contract({ app, date = new Date() }) {
+export default function Contract({ app, date = new Date(), approved = false }) {
   const d = LABEL.distribution
   const who = app.name || '________________'
   const alias = app.alias ? ` («${app.alias}»)` : ''
@@ -31,6 +31,19 @@ export default function Contract({ app, date = new Date() }) {
 
       <h4>6. Bekor qilish</h4>
       <p>Ijodkor Relizni platformalardan olib tashlashni so'rashi mumkin; Leybl buni 14 kun ichida bajaradi.</p>
+
+      <div className="contract-signs">
+        <div>
+          <small>Ijodkor</small>
+          <div className="contract-sign-box">{app.signatureImg && <img src={app.signatureImg} alt="Ijodkor imzosi" />}</div>
+          <b>{who}</b>
+        </div>
+        <div>
+          <small>Leybl</small>
+          <div className="contract-sign-box">{approved && <span className="contract-stamp">{LABEL.name}<br />TASDIQLANDI</span>}</div>
+          <b>{LABEL.name}</b>
+        </div>
+      </div>
     </article>
   )
 }

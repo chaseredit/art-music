@@ -58,13 +58,13 @@ export default function Home() {
     <div className="page">
       <MixHero />
 
+      <DistributionPromo />
+
       {fresh.length > 0 && (
         <Section title="Art Music tanlovi" to="/playlist/fresh" sub="Leybl yuklagan eng yangi qo'shiqlar">
           <TrackList tracks={fresh} showAlbum={false} head={false} />
         </Section>
       )}
-
-      <DistributionPromo />
 
       <Section title="Kayfiyatga qarab" sub="Har bir lahza uchun o'z pleylisti">
         <div className="tiles">
