@@ -41,3 +41,20 @@ export const More = () => <svg {...solid}><circle cx="5" cy="12" r="1.8" /><circ
 export const Disc = () => <svg {...base}><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="2.5" /><path d="M12 3a9 9 0 0 1 9 9" opacity=".5" /></svg>
 export const Mic = () => <svg {...base}><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" /></svg>
 export const Star = () => <svg {...base}><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" /></svg>
+
+// Ijtimoiy tarmoq belgilari (havola tugmalari uchun)
+export const Instagram = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+    <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
+  </svg>
+)
+export const Telegram = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M21.4 3.6 2.9 10.8c-1.1.4-1.1 1.5 0 1.8l4.6 1.4 1.8 5.5c.2.7.9.9 1.4.4l2.6-2.4 4.8 3.5c.7.5 1.6.1 1.8-.8l3.1-14.6c.2-1.2-.6-1.8-1.6-1.4zM9.8 14.3l-.5 3.4-1.3-4.1 9.6-6.1-7.8 6.8z" />
+  </svg>
+)
+export const YouTube = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.8 12 4.8 12 4.8s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2C1.1 8.9 1.1 12 1.1 12s0 3.1.4 4.8a2.8 2.8 0 0 0 2 2c1.7.4 8.5.4 8.5.4s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM9.8 15.2V8.8l5.6 3.2-5.6 3.2z" />
+  </svg>
+)

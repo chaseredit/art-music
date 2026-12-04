@@ -7,7 +7,10 @@ import { CollectionHeader, PlayActions } from './Collection.jsx'
 import {
   artistAlbums, artistTopTracks, artistTrackCount, fmtNum, getArtist, getGenre, similarArtists,
 } from '../data/api.js'
+import { Instagram, Telegram, YouTube } from '../components/Icons.jsx'
 import NotFound from './NotFound.jsx'
+
+const SOCIAL = [['instagram', 'Instagram', Instagram], ['telegram', 'Telegram', Telegram], ['youtube', 'YouTube', YouTube]]
 
 export default function ArtistPage() {
   const { id } = useParams()
@@ -33,12 +36,11 @@ export default function ArtistPage() {
         </>}
         aside={
           <div className="artist-about">
-            <small>Ijodkor haqida</small>
             <p>{artist.bio}</p>
             {artist.links && Object.values(artist.links).some(Boolean) && (
-              <div className="artist-links">
-                {Object.entries(artist.links).filter(([, v]) => v).map(([k, v]) => (
-                  <a key={k} href={v} target="_blank" rel="noreferrer" className="chip">{k[0].toUpperCase() + k.slice(1)} ↗</a>
+              <div className="artist-social">
+                {SOCIAL.filter(([k]) => artist.links[k]).map(([k, label, Icon]) => (
+                  <a key={k} href={artist.links[k]} target="_blank" rel="noreferrer" className={`social-btn s-${k}`} aria-label={label} title={label}><Icon /></a>
                 ))}
               </div>
             )}
