@@ -11,7 +11,7 @@ import {
 import { useIsListPlaying, useLibrary, usePlayer } from '../player/PlayerContext.jsx'
 import NotFound from './NotFound.jsx'
 
-export function CollectionHeader({ art, type, title, desc, meta, round, initials, banner }) {
+export function CollectionHeader({ art, type, title, desc, meta, round, initials, banner, aside }) {
   return (
     <header className={`coll-head${banner ? ' has-banner' : ''}`} style={{ '--h1': art.h1, '--h2': art.h2, ...(banner && { '--banner': `url("${banner}")` }) }}>
       <Cover art={art} round={round} initials={initials} initialsSize="72px" />
@@ -21,6 +21,7 @@ export function CollectionHeader({ art, type, title, desc, meta, round, initials
         {desc && <p className="coll-desc">{desc}</p>}
         {meta && <div className="coll-meta">{meta}</div>}
       </div>
+      {aside}
     </header>
   )
 }

@@ -31,6 +31,19 @@ export default function ArtistPage() {
           <span className="dot">{genre.name}</span>
           <span className="dot">{artistTrackCount(artist.id)} ta qo'shiq</span>
         </>}
+        aside={
+          <div className="artist-about">
+            <small>Ijodkor haqida</small>
+            <p>{artist.bio}</p>
+            {artist.links && Object.values(artist.links).some(Boolean) && (
+              <div className="artist-links">
+                {Object.entries(artist.links).filter(([, v]) => v).map(([k, v]) => (
+                  <a key={k} href={v} target="_blank" rel="noreferrer" className="chip">{k[0].toUpperCase() + k.slice(1)} ↗</a>
+                ))}
+              </div>
+            )}
+          </div>
+        }
       />
       <PlayActions tracks={top} />
 
@@ -47,18 +60,6 @@ export default function ArtistPage() {
         {albums.map((a) => <AlbumCard key={a.id} album={a} showArtist={false} />)}
       </Section>
 
-      <Section title="Ijodkor haqida">
-        <div className="np-card" style={{ maxWidth: 720 }}>
-          <p style={{ fontSize: 15, color: 'var(--text-2)' }}>{artist.bio}</p>
-          {artist.links && Object.values(artist.links).some(Boolean) && (
-            <div className="artist-links">
-              {Object.entries(artist.links).filter(([, v]) => v).map(([k, v]) => (
-                <a key={k} href={v} target="_blank" rel="noreferrer" className="chip">{k[0].toUpperCase() + k.slice(1)} ↗</a>
-              ))}
-            </div>
-          )}
-        </div>
-      </Section>
 
       <Section title="O'xshash ijodkorlar" carousel col="150px">
         {similarArtists(artist.id, 12).map((a) => <ArtistCard key={a.id} artist={a} />)}
