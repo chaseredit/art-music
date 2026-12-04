@@ -4,6 +4,7 @@
 //   tinglashlar→ localStorage 'am.plays'
 // Haqiqiy server ulanganda shu modul API so'rovlari bilan almashtiriladi.
 import { useEffect, useState } from 'react'
+import { notify } from './notifications.js'
 
 const ACC = 'am.accounts'
 const SES = 'am.session'
@@ -43,6 +44,7 @@ export async function signUp(form) {
   }
   saveAccounts([...list, acc])
   setSession(acc.id)
+  notify(acc.id, { type: 'welcome', title: "Art Music'ga xush kelibsiz! 👋", text: "Birinchi qo'shig'ingizni yuklang — u darhol saytda tinglanadi.", link: '/studio/upload' })
   return publicView(acc)
 }
 

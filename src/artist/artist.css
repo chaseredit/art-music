@@ -126,3 +126,28 @@
 .social-btn.s-telegram:hover { background: #229ED9; box-shadow: 0 6px 20px -4px rgba(34,158,217,.6); }
 .social-btn.s-youtube:hover { background: #FF0000; box-shadow: 0 6px 20px -4px rgba(255,0,0,.5); }
 @media (max-width: 1100px) { .artist-about { width: 100%; } }
+
+/* Bildirishnomalar */
+.bell { position: relative; }
+.bell-badge {
+  position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 100px; display: grid; place-items: center;
+  font-size: 10.5px; font-weight: 800; color: #fff; background: #ef4444; box-shadow: 0 0 0 2px var(--panel);
+}
+.bell-pop {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 50;
+  width: min(360px, calc(100vw - 24px)); padding: 6px; background: var(--panel-2);
+  box-shadow: 0 20px 50px -10px rgba(0,0,0,.8);
+}
+.bell-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 8px; }
+.bell-head b { color: var(--text); font-size: 15px; }
+.bell-head button { font-size: 12.5px; font-weight: 700; color: var(--accent-3); }
+.bell-empty { text-align: center; color: var(--text-3); padding: 24px 10px; }
+.notif-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; max-height: 380px; overflow-y: auto; }
+.notif-list a { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 10px 22px; border-radius: var(--r-md); position: relative; }
+.notif-list a:hover { background: rgba(255,255,255,.05); }
+.notif-list b { color: var(--text); font-size: 13.5px; font-weight: 700; }
+.notif-list small { color: var(--text-2); font-size: 12.5px; line-height: 1.4; }
+.notif-list em { font-style: normal; color: var(--text-3); font-size: 11.5px; }
+.notif-list li.unread a::before { content: ''; position: absolute; left: 8px; top: 16px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 8px var(--accent); }
+.a-card .notif-list { max-height: none; }

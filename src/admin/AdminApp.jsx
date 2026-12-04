@@ -15,6 +15,7 @@ import {
 } from './store.js'
 import Contract from '../components/Contract.jsx'
 import { downloadContractPdf } from '../components/contractPdf.js'
+import { notify, DIST_MESSAGES } from '../artist/notifications.js'
 import './admin.css'
 
 // ---------------- Kirish ----------------
@@ -391,7 +392,14 @@ function DistPage() {
   const [list, setList] = useState(loadDist)
   const [open, setOpen] = useState(null)
   const refresh = () => setList(loadDist())
-  const setStatus = (id, status) => { updateDist(id, { status }); refresh(); setOpen((o) => (o && o.id === id ? { ...o, status } : o)) }
+  const setStatus = (id, status) => {
+    updateDist(id, { status })
+    const app = loadDist().find((d) => d.id === id)
+    const msg = DIST_MESSAGES[status]
+    if (app?.accountId && msg) notify(app.accountId, { type: 'dist', title: msg[0], text: msg[1](app.releaseTitle), link: '/studio/distribution' })
+    refresh()
+    setOpen((o) => (o && o.id === id ? { ...o, status } : o))
+  }
   return (
     <>
       <PageHead title="Distributsiya" sub={`${list.length} ta ariza · ${list.filter((d) => d.status === 'new').length} ta yangi`}>

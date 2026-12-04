@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { getTrack, trackArtists } from '../data/api.js'
 import { canAnalyse, createAnalyser, needsCrossOrigin } from './analyser.js'
 import { addPlay } from '../artist/accounts.js'
+import { notify, PLAY_MILESTONES } from '../artist/notifications.js'
 
 const PlayerCtx = createContext(null)
 const TimeCtx = createContext({ time: 0, duration: 0 })
@@ -73,6 +74,9 @@ export function PlayerProvider({ children }) {
       audio.play().catch(() => setPlaying(false))
       setRecent((r) => [current.id, ...r.filter((id) => id !== current.id)].slice(0, 50))
       current.plays = current.uploaded ? addPlay(current.id) : current.plays // ijodkor statistikasi uchun
+      if (current.ownerId && PLAY_MILESTONES.includes(current.plays)) {
+        notify(current.ownerId, { type: 'plays', title: `«${current.title}» ${current.plays.toLocaleString('ru-RU')} marta tinglandi 🎧`, text: 'Tabriklaymiz! Qo\'shig\'ingiz tinglovchilarga yoqmoqda.', link: '/studio/tracks' })
+      }
     }
   }, [audio, current])
 
@@ -172,12 +176,17 @@ export function PlayerProvider({ children }) {
     })
   }, [])
 
+  const likedRef = useRef(liked)
+  likedRef.current = liked
   const toggleLike = useCallback((id) => {
+    const adding = !likedRef.current.has(id)
     setLiked((s) => {
       const n = new Set(s)
-      if (n.has(id)) n.delete(id); else n.add(id)
+      if (adding) n.add(id); else n.delete(id)
       return n
     })
+    const t = adding && getTrack(id)
+    if (t?.ownerId) notify(t.ownerId, { type: 'like', title: `«${t.title}» sevimlilarga qo'shildi ❤️`, text: "Bir tinglovchi qo'shig'ingizni sevimlilariga qo'shdi.", link: '/studio/tracks' })
   }, [])
 
   // Media Session — telefon qulf ekrani va klaviatura media tugmalari

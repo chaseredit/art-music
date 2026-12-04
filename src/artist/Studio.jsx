@@ -8,6 +8,7 @@ import { GENRES, fmtNum, fmtTime, getGenre, rebuildIndex, registerUpload, trackA
 import { LABEL } from '../data/label.js'
 import { useLibrary, usePlayer } from '../player/PlayerContext.jsx'
 import { audioDuration, deleteUpload, listUploads, loadDist, saveUpload } from '../admin/store.js'
+import { timeAgo, useNotifs } from './notifications.js'
 import { imageToBanner, imageToDataUrl, logOut, registerAccountInCatalog, updateAccount, useAccount } from './session.js'
 
 const TABS = [
@@ -81,16 +82,36 @@ function Overview({ acc, mine }) {
             </tbody></table>
           ) : <p className="a-empty">Hali qo'shiq yo'q. <Link to="/studio/upload">Birinchisini yuklang</Link></p>}
         </section>
-        <section className="a-card">
-          <div className="a-card-head"><h3>Boshlash uchun</h3><small>{todo.filter((x) => x[0]).length}/{todo.length}</small></div>
-          <ul className="studio-todo">
-            {todo.map(([done, text, to]) => (
-              <li key={text} className={done ? 'done' : ''}><span>{done ? <Check /> : null}</span>{done ? text : <Link to={to}>{text}</Link>}</li>
-            ))}
-          </ul>
-        </section>
+        {todo.every((x) => x[0]) ? <RecentNotifs acc={acc} /> : (
+          <section className="a-card">
+            <div className="a-card-head"><h3>Boshlash uchun</h3><small>{todo.filter((x) => x[0]).length}/{todo.length}</small></div>
+            <ul className="studio-todo">
+              {todo.map(([done, text, to]) => (
+                <li key={text} className={done ? 'done' : ''}><span>{done ? <Check /> : null}</span>{done ? text : <Link to={to}>{text}</Link>}</li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </>
+  )
+}
+
+function RecentNotifs({ acc }) {
+  const list = useNotifs(acc.id).slice(0, 5)
+  return (
+    <section className="a-card">
+      <div className="a-card-head"><h3>So'nggi bildirishnomalar</h3></div>
+      {list.length ? (
+        <ul className="notif-list">
+          {list.map((n) => (
+            <li key={n.id} className={n.read ? '' : 'unread'}>
+              <Link to={n.link || '/studio'}><b>{n.title}</b>{n.text && <small>{n.text}</small>}<em>{timeAgo(n.at)}</em></Link>
+            </li>
+          ))}
+        </ul>
+      ) : <p className="a-empty">Hozircha xabar yo'q</p>}
+    </section>
   )
 }
 
