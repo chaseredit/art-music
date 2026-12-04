@@ -34,7 +34,7 @@ Fayl bo'lmasa vaqtinchalik `public/logo.svg` + "ArtMusic" yozuvi ko'rsatiladi.
    Qayta `npm run music` qilganda qo'lda yozilganlar saqlanib qoladi.
 
 Bu qo'shiqlar bosh sahifada "Art Music tanlovi" bo'limida va chartlarda chiqadi.
-Qolgan ~5000 ta demo trek ham hozircha shu fayllarni navbatma-navbat chaladi.
+Papka bo'sh bo'lsa, ~5000 ta demo trek ro'yxatda turadi, lekin ovozsiz (pleyerda "Demo trek — audio yo'q")./
 
 ## Ritmga qarab harakatlanadigan glow
 

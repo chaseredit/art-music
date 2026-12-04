@@ -66,9 +66,18 @@ export function PlayerProvider({ children }) {
     if (!audio || !current) return
     if (audio.dataset.trackId === current.id) return
     audio.dataset.trackId = current.id
-    audio.src = current.audio
     setTime(0)
     setDuration(current.duration)
+    if (!current.audio) {
+      // demo trek: audio fayl yo'q — chalinmaydi, pleyerda "audio yo'q" ko'rinadi
+      audio.pause()
+      audio.removeAttribute('src')
+      audio.load()
+      setPlaying(false)
+      setLoading(false)
+      return
+    }
+    audio.src = current.audio
     if (autoplayRef.current) {
       setLoading(true)
       audio.play().catch(() => setPlaying(false))
@@ -131,7 +140,7 @@ export function PlayerProvider({ children }) {
   }, [audio, next])
 
   const toggle = useCallback(() => {
-    if (!current) return
+    if (!current || !current.audio) return
     if (audio.paused) {
       autoplayRef.current = true
       audio.play().catch(() => {})

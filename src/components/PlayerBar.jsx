@@ -52,7 +52,7 @@ export default function PlayerBar() {
             <Link to={`/album/${t.albumId}`}><Cover art={trackCover(t)} /></Link>
             <div className="t-info">
               <b><Link to={`/album/${t.albumId}`}>{t.title}</Link></b>
-              <span className="t-artists"><ArtistLinks track={t} /></span>
+              <span className="t-artists">{t.audio ? <ArtistLinks track={t} /> : 'Demo trek — audio yo\x27q'}</span>
             </div>
             <LikeButton id={t.id} />
           </>
