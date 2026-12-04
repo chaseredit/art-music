@@ -564,8 +564,7 @@ p { margin: 0; }
 .player::before {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   width: var(--progress, 0%);
-  background: linear-gradient(90deg, rgba(124,58,237,.06), rgba(139,92,246,.2));
-  border-right: 1px solid rgba(196,181,253,.35);
+  background: linear-gradient(90deg, rgba(124,58,237,.03), rgba(139,92,246,.12));
   transition: width .25s linear;
 }
 .player > * { position: relative; }
@@ -594,7 +593,7 @@ p { margin: 0; }
 .play-btn:active { transform: scale(.95); }
 .pl-time { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--text-3); font-variant-numeric: tabular-nums; width: 100%; }
 .pl-right { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
-.seek { position: absolute; left: 0; right: 0; top: -7px; height: 14px; z-index: 2; }
+.seek { position: absolute; left: 14px; right: 14px; top: 0; height: 14px; z-index: 2; }
 
 .range { -webkit-appearance: none; appearance: none; width: 100%; height: 14px; background: transparent; cursor: pointer; margin: 0; }
 .range::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--accent-2) var(--val, 0%), rgba(255,255,255,.14) var(--val, 0%)); }
@@ -603,8 +602,13 @@ p { margin: 0; }
 .range::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: #fff; opacity: 0; }
 .range:hover::-webkit-slider-thumb, .range:focus-visible::-webkit-slider-thumb { opacity: 1; }
 .range:hover::-moz-range-thumb { opacity: 1; }
-.seek .range::-webkit-slider-runnable-track { height: 3px; background: transparent; }
-.seek .range:hover::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--accent-2) var(--val, 0%), rgba(255,255,255,.1) var(--val, 0%)); }
+/* Pleyer tepasidagi progress chizig'i: doim ko'rinadi, ustiga kelganda qalinlashadi va tutqich chiqadi */
+.seek .range::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(90deg, var(--accent-2) var(--val, 0%), rgba(255,255,255,.08) var(--val, 0%)); transition: height .12s; }
+.seek .range::-moz-range-track { height: 3px; background: linear-gradient(90deg, var(--accent-2) var(--val, 0%), rgba(255,255,255,.08) var(--val, 0%)); }
+.seek .range::-webkit-slider-thumb { margin-top: -4.5px; }
+.seek .range:hover::-webkit-slider-runnable-track { height: 5px; }
+.seek .range:hover::-webkit-slider-thumb { margin-top: -3.5px; }
+.seek .range:not(:hover):not(:focus-visible)::-webkit-slider-thumb { opacity: 0; }
 .vol { width: 110px; display: flex; align-items: center; }
 
 /* ============ Mobile ============ */
