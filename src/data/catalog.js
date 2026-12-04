@@ -102,7 +102,7 @@ export function coverStyle(seed, hue) {
 
 // Haqiqiy audio: public/music dagi fayllar (ro'yxat — music.json, `npm run music` bilan yangilanadi).
 // Demo treklar ham shu fayllarni navbatma-navbat chaladi.
-const fileUrl = (file) => `/music/${encodeURIComponent(file)}`
+const fileUrl = (file) => `${import.meta.env.BASE_URL}music/${encodeURIComponent(file)}`
 const demoFile = (n) => (MUSIC.length ? MUSIC[n % MUSIC.length] : null)
 const audioUrl = (n) => (demoFile(n) ? fileUrl(demoFile(n).file) : null)
 

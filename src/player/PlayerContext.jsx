@@ -185,7 +185,7 @@ export function PlayerProvider({ children }) {
       title: current.title,
       artist: trackArtists(current).map((a) => a.name).join(', '),
       album: 'Art Music',
-      artwork: [{ src: '/logo.svg', sizes: '512x512', type: 'image/svg+xml' }],
+      artwork: [{ src: `${import.meta.env.BASE_URL}logo.svg`, sizes: '512x512', type: 'image/svg+xml' }],
     })
     navigator.mediaSession.setActionHandler('play', toggle)
     navigator.mediaSession.setActionHandler('pause', toggle)

@@ -22,7 +22,7 @@ export default function Logo() {
     <Link to="/" className="brand" aria-label="Art Music — bosh sahifa">
       {usePng ? (
         <>
-          <img className="brand-logo" src="/logo.png" alt="Art Music" onError={() => setUsePng(false)} />
+          <img className="brand-logo" src={`${import.meta.env.BASE_URL}logo.png`} alt="Art Music" onError={() => setUsePng(false)} />
           <span className="brand-compact"><LogoMark /></span>
         </>
       ) : (
