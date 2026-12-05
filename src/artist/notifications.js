@@ -56,7 +56,9 @@ export const DIST_MESSAGES = {
   approved: ['Shartnomangiz tasdiqlandi ✅', (r) => `«${r}» bo'yicha shartnoma leybl tomonidan imzolandi.`],
   sent: ['Reliz platformalarga yuborildi 🚀', (r) => `«${r}» platformalarga yuborildi. Odatda 2–7 kunda chiqadi.`],
   released: ['Relizingiz chiqdi! 🎉', (r) => `«${r}» endi platformalarda tinglanmoqda.`],
-  rejected: ['Ariza rad etildi', (r) => `«${r}» bo'yicha ariza rad etildi. Batafsil ma'lumot uchun leybl bilan bog'laning.`],
+  rejected: ['Ariza rad etildi', (r) => `«${r}» bo'yicha ariza rad etildi. Sababini kabinetda ko'ring.`],
+  needs_changes: ['Arizani tuzatish kerak ✏️', (r) => `«${r}» — leybl izoh qoldirdi. Tuzatib, qayta yuboring.`],
+  taken_down: ['Reliz platformalardan olib tashlandi', (r) => `«${r}» olib tashlash so'rovingiz bajarildi.`],
 }
 
 export const PLAY_MILESTONES = [10, 100, 1000, 10000]

@@ -37,6 +37,14 @@ export const LABEL = {
       'Spotify', 'Apple Music', 'YouTube Music', 'Yandex Music', 'VK Музыка', 'Deezer',
       'Amazon Music', 'TikTok', 'Instagram / Facebook', 'Shazam', 'Boom', 'Zvuk',
     ],
+    // Reliz sahifasida (smart link) chiqadigan tugmalar — admin havolalarni kiritadi
+    linkPlatforms: [
+      ['spotify', 'Spotify'], ['apple', 'Apple Music'], ['youtube', 'YouTube Music'], ['yandex', 'Yandex Music'],
+      ['vk', 'VK Музыка'], ['deezer', 'Deezer'], ['amazon', 'Amazon Music'], ['boom', 'Boom'], ['zvuk', 'Zvuk'],
+    ],
+    languages: ["O'zbekcha", 'Ruscha', 'Inglizcha', 'Tojikcha', 'Qozoqcha', 'Turkcha', "So'zsiz (instrumental)", 'Boshqa'],
+    minPayout: 100000, // pul yechishning eng kam miqdori, so'm
+    minLeadDays: 14, // chiqish sanasi kamida necha kun keyin bo'lishi tavsiya etiladi
   },
 }
 

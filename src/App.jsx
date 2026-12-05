@@ -3,6 +3,7 @@ import ReleasesPage from './pages/Releases.jsx'
 import DemoPage from './pages/Demo.jsx'
 import AdminApp from './admin/AdminApp.jsx'
 import DistributionPage from './pages/Distribution.jsx'
+import ReleaseLink from './pages/ReleaseLink.jsx'
 import AuthPage from './artist/AuthPage.jsx'
 import Studio from './artist/Studio.jsx'
 import Layout from './components/Layout.jsx'
@@ -37,6 +38,7 @@ export default function App() {
         <Route path="releases" element={<ReleasesPage />} />
         <Route path="demo" element={<DemoPage />} />
         <Route path="distribution" element={<DistributionPage />} />
+        <Route path="r/:id" element={<ReleaseLink />} />
         <Route path="signup" element={<AuthPage mode="signup" />} />
         <Route path="login" element={<AuthPage mode="login" />} />
         <Route path="studio/*" element={<Studio />} />

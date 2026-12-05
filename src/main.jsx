@@ -7,6 +7,7 @@ import { loadUserContent } from './data/userContent.js'
 import './styles/app.css'
 import './styles/dist.css'
 import './artist/artist.css'
+import './dist/dist2.css'
 
 // Ijodkorlar yuklagan qo'shiqlar katalogga qo'shilgach chiziladi
 loadUserContent().finally(() => {

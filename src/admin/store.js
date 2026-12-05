@@ -52,8 +52,10 @@ export const loadDist = () => read(DIST, [])
 
 export function addDist(app) {
   const list = loadDist()
-  const n = String(list.length + 1).padStart(4, '0')
-  const rec = { id: `AM-${new Date().getFullYear()}-${n}`, status: 'new', createdAt: new Date().toISOString(), ...app }
+  const max = list.reduce((m, d) => Math.max(m, Number(d.id.split('-').pop()) || 0), 0) // o'chirilgan bo'lsa ham raqam takrorlanmaydi
+  const n = String(max + 1).padStart(4, '0')
+  const now = new Date().toISOString()
+  const rec = { id: `AM-${new Date().getFullYear()}-${n}`, status: 'new', createdAt: now, history: [{ at: now, status: 'new', note: 'Ariza yuborildi' }], ...app }
   list.unshift(rec)
   write(DIST, list)
   return rec
@@ -61,6 +63,23 @@ export function addDist(app) {
 
 export function updateDist(id, patch) {
   write(DIST, loadDist().map((d) => (d.id === id ? { ...d, ...patch, updatedAt: new Date().toISOString() } : d)))
+}
+
+// Holatni o'zgartirish + tarixga yozish (note — sabab yoki izoh)
+export function setDistStatus(id, status, note = '', patch = {}) {
+  const now = new Date().toISOString()
+  write(DIST, loadDist().map((d) => (d.id === id
+    ? { ...d, ...patch, status, adminNote: note || (status === 'new' ? '' : d.adminNote), updatedAt: now, history: [...(d.history ?? []), { at: now, status, note }] }
+    : d)))
+}
+
+// Tuzatilgan arizani qayta yuborish: raqam saqlanadi, holat yana "new"
+export function resubmitDist(id, data) {
+  const now = new Date().toISOString()
+  write(DIST, loadDist().map((d) => (d.id === id
+    ? { ...d, ...data, id, status: 'new', adminNote: '', updatedAt: now, history: [...(d.history ?? []), { at: now, status: 'new', note: 'Tuzatilib qayta yuborildi' }] }
+    : d)))
+  return loadDist().find((d) => d.id === id)
 }
 
 export function removeDist(id) {

@@ -11,12 +11,10 @@ import { LABEL } from '../data/label.js'
 import { useLibrary, usePlayer } from '../player/PlayerContext.jsx'
 import {
   DEMO_PASSWORD, audioDuration, deleteUpload, isAuthed, listUploads, loadDemos, login, logout,
-  removeDemo, resetOverrides, saveOverride, saveUpload, updateDemo, loadDist, updateDist, removeDist,
+  removeDemo, resetOverrides, saveOverride, saveUpload, updateDemo, loadDist,
 } from './store.js'
-import Contract from '../components/Contract.jsx'
-import { downloadContractPdf } from '../components/contractPdf.js'
-import { notify, DIST_MESSAGES } from '../artist/notifications.js'
 import './admin.css'
+import { DistPage, MoneyPage } from './AdminDistribution.jsx'
 
 // ---------------- Kirish ----------------
 function Login({ onDone }) {
@@ -47,6 +45,7 @@ const NAV = [
   { to: '/admin/tracks', label: "Qo'shiqlar", icon: Note },
   { to: '/admin/artists', label: 'Ijodkorlar', icon: Users },
   { to: '/admin/distribution', label: 'Distributsiya', icon: Share },
+  { to: '/admin/money', label: "Daromad va to'lovlar", icon: Disc },
   { to: '/admin/demos', label: 'Demo arizalar', icon: Mic },
   { to: '/admin/settings', label: 'Sozlamalar', icon: Grid },
 ]
@@ -378,82 +377,6 @@ function DemosPage() {
   )
 }
 
-// ---------------- Distributsiya ----------------
-const DSTATUS = {
-  new: ['Yangi', 's-new'],
-  approved: ['Shartnoma tasdiqlandi', 'ok'],
-  sent: ['Platformalarga yuborildi', 's-seen'],
-  released: ['Chiqdi', 'ok'],
-  rejected: ['Rad etildi', 's-rejected'],
-}
-const DistBadge = ({ status }) => <span className={`a-badge ${DSTATUS[status]?.[1] ?? ''}`}>{DSTATUS[status]?.[0] ?? status}</span>
-
-function DistPage() {
-  const [list, setList] = useState(loadDist)
-  const [open, setOpen] = useState(null)
-  const refresh = () => setList(loadDist())
-  const setStatus = (id, status) => {
-    updateDist(id, { status })
-    const app = loadDist().find((d) => d.id === id)
-    const msg = DIST_MESSAGES[status]
-    if (app?.accountId && msg) notify(app.accountId, { type: 'dist', title: msg[0], text: msg[1](app.releaseTitle), link: '/studio/distribution' })
-    refresh()
-    setOpen((o) => (o && o.id === id ? { ...o, status } : o))
-  }
-  return (
-    <>
-      <PageHead title="Distributsiya" sub={`${list.length} ta ariza · ${list.filter((d) => d.status === 'new').length} ta yangi`}>
-        <Link to="/distribution" className="btn btn-ghost btn-sm">Ariza formasi ↗</Link>
-      </PageHead>
-      {list.length ? (
-        <div className="a-card a-table-wrap">
-          <table className="a-table">
-            <thead><tr><th>Raqam</th><th>Ijodkor</th><th>Reliz</th><th>Platformalar</th><th>Holat</th><th /></tr></thead>
-            <tbody>
-              {list.map((d) => (
-                <tr key={d.id}>
-                  <td><b>{d.id}</b><small>{new Date(d.createdAt).toLocaleDateString('uz')}</small></td>
-                  <td><b>{d.alias || d.name}</b><small>{d.phone}</small></td>
-                  <td><b>{d.releaseTitle}</b><small>{d.releaseType} · {getGenre(d.genre)?.name}</small></td>
-                  <td>{d.platforms.length} ta</td>
-                  <td><DistBadge status={d.status} /></td>
-                  <td className="a-actions"><button className="btn btn-ghost btn-sm" onClick={() => setOpen(d)}>Ochish</button></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        <div className="a-card"><p className="a-empty">Hali ariza yo'q. Saytdagi <Link to="/distribution">Distributsiya</Link> formasidan kelgan arizalar shu yerda chiqadi.</p></div>
-      )}
-
-      {open && (
-        <Modal title={`Ariza ${open.id}`} onClose={() => setOpen(null)}>
-          <div className="a-dist-top"><DistBadge status={open.status} /><small>Imzolangan: {new Date(open.signedAt).toLocaleString('uz')}</small></div>
-          <div className="a-dist-links">
-            <a href={open.audioLink} target="_blank" rel="noreferrer">Audio ↗</a>
-            {open.coverLink && <a href={open.coverLink} target="_blank" rel="noreferrer">Muqova ↗</a>}
-            <a href={`tel:${open.phone.replace(/s/g, '')}`}>{open.phone}</a>
-            {open.email && <a href={`mailto:${open.email}`}>{open.email}</a>}
-          </div>
-          <div className="contract-box scrollbar" style={{ maxHeight: 280 }} id="admin-contract"><Contract app={open} date={new Date(open.signedAt)} approved={['approved', 'sent', 'released'].includes(open.status)} /></div>
-          <div className="a-modal-foot" style={{ flexWrap: 'wrap' }}>
-            <button className="btn btn-ghost btn-sm a-danger" onClick={() => { if (confirm('Ariza o\x27chirilsinmi?')) { removeDist(open.id); refresh(); setOpen(null) } }}>O'chirish</button>
-            <button className="btn btn-ghost btn-sm" onClick={() => downloadContractPdf(document.querySelector('#admin-contract .contract'), `Shartnoma-${open.id}.pdf`)}>PDF yuklab olish</button>
-            <span style={{ flex: 1 }} />
-            {open.status === 'new' && <>
-              <button className="btn btn-ghost btn-sm a-danger" onClick={() => setStatus(open.id, 'rejected')}>Rad etish</button>
-              <button className="btn btn-primary btn-sm" onClick={() => setStatus(open.id, 'approved')}><Check /> Shartnomani tasdiqlash</button>
-            </>}
-            {open.status === 'approved' && <button className="btn btn-primary btn-sm" onClick={() => setStatus(open.id, 'sent')}>Platformalarga yuborildi</button>}
-            {open.status === 'sent' && <button className="btn btn-primary btn-sm" onClick={() => setStatus(open.id, 'released')}>Reliz chiqdi</button>}
-          </div>
-        </Modal>
-      )}
-    </>
-  )
-}
-
 // ---------------- Sozlamalar ----------------
 const CONTACT_FIELDS = [
   ['email', 'Email'], ['demoEmail', 'Demo qabul qilish emaili'], ['phone', 'Telefon'],
@@ -535,6 +458,7 @@ export default function AdminApp() {
           <Route path="artists" element={<ArtistsPage />} />
           <Route path="demos" element={<DemosPage />} />
           <Route path="distribution" element={<DistPage />} />
+          <Route path="money" element={<MoneyPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="*" element={<Navigate to="/admin" replace />} />
         </Routes>

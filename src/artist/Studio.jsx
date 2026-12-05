@@ -1,12 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, NavLink, Route, Routes, useNavigate } from 'react-router-dom'
 import Cover, { initialsOf } from '../components/Cover.jsx'
-import Contract from '../components/Contract.jsx'
 import { useImageCropper } from '../components/ImageCropper.jsx'
-import { downloadContractPdf } from '../components/contractPdf.js'
-import { Check, Close, Heart, Mic, Note, Pause, Play, Plus, Share, Star, Users } from '../components/Icons.jsx'
+import { Earnings, MyDistribution } from './StudioDistribution.jsx'
+import { Check, Close, Disc, Heart, Mic, Note, Pause, Play, Plus, Share, Star, Users } from '../components/Icons.jsx'
 import { GENRES, fmtNum, fmtTime, getGenre, rebuildIndex, registerUpload, trackArtists, trackCover, unregisterUpload, userUploads } from '../data/api.js'
-import { LABEL } from '../data/label.js'
 import { useLibrary, usePlayer } from '../player/PlayerContext.jsx'
 import { audioDuration, deleteUpload, listUploads, loadDist, saveUpload } from '../admin/store.js'
 import { timeAgo, useNotifs } from './notifications.js'
@@ -18,6 +16,7 @@ const TABS = [
   ['/studio/upload', 'Yuklash', Plus],
   ['/studio/profile', 'Profil', Users],
   ['/studio/distribution', 'Distributsiya', Share],
+  ['/studio/earnings', 'Daromad', Disc],
 ]
 
 function Modal({ title, onClose, children, wide }) {
@@ -314,50 +313,6 @@ function Profile({ acc }) {
   )
 }
 
-// ---------------- Distributsiya ----------------
-const DSTATUS = { new: ["Ko'rib chiqilmoqda", 's-new'], approved: ['Shartnoma tasdiqlandi', 'ok'], sent: ['Platformalarga yuborildi', 's-seen'], released: ['Chiqdi', 'ok'], rejected: ['Rad etildi', 's-rejected'] }
-
-function MyDistribution({ acc }) {
-  const apps = loadDist().filter((d) => d.accountId === acc.id)
-  const [open, setOpen] = useState(null)
-  return (
-    <>
-      <div className="studio-dist-head">
-        <p>Relizingizni {LABEL.distribution.platforms.length} ta platformaga chiqaring. Daromadning {LABEL.distribution.artistShare}% — sizniki.</p>
-        <Link to="/distribution" className="btn btn-primary btn-sm"><Plus /> Yangi ariza</Link>
-      </div>
-      {apps.length ? (
-        <div className="a-card a-table-wrap">
-          <table className="a-table">
-            <thead><tr><th>Raqam</th><th>Reliz</th><th>Platformalar</th><th>Holat</th><th /></tr></thead>
-            <tbody>
-              {apps.map((d) => (
-                <tr key={d.id}>
-                  <td><b>{d.id}</b><small>{new Date(d.createdAt).toLocaleDateString('uz')}</small></td>
-                  <td><b>{d.releaseTitle}</b><small>{d.releaseType}</small></td>
-                  <td>{d.platforms.length} ta</td>
-                  <td><span className={`a-badge ${DSTATUS[d.status]?.[1]}`}>{DSTATUS[d.status]?.[0]}</span></td>
-                  <td className="a-actions"><button className="btn btn-ghost btn-sm" onClick={() => setOpen(d)}>Shartnoma</button></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : <div className="a-card"><p className="a-empty">Hali ariza yo'q. <Link to="/distribution">Birinchi relizingizni chiqaring</Link></p></div>}
-      {open && (
-        <Modal title={`Shartnoma ${open.id}`} onClose={() => setOpen(null)} wide>
-          <div className="contract-box scrollbar" id="studio-contract" style={{ maxHeight: 360 }}>
-            <Contract app={open} date={new Date(open.signedAt)} approved={['approved', 'sent', 'released'].includes(open.status)} />
-          </div>
-          <div className="a-modal-foot">
-            <button className="btn btn-primary btn-sm" onClick={() => downloadContractPdf(document.querySelector('#studio-contract .contract'), `Shartnoma-${open.id}.pdf`)}>PDF yuklab olish</button>
-          </div>
-        </Modal>
-      )}
-    </>
-  )
-}
-
 // ---------------- Kabinet ----------------
 export default function Studio() {
   const acc = useAccount()
@@ -390,6 +345,7 @@ export default function Studio() {
         <Route path="upload" element={<Upload acc={acc} bump={bump} />} />
         <Route path="profile" element={<Profile acc={acc} />} />
         <Route path="distribution" element={<MyDistribution acc={acc} />} />
+        <Route path="earnings" element={<Earnings acc={acc} />} />
         <Route path="*" element={<Navigate to="/studio" replace />} />
       </Routes>
       <p className="studio-note"><Mic /> Demo rejim: akkaunt va qo'shiqlar shu brauzerda saqlanadi. Boshqa qurilmada ko'rinmaydi.</p>
