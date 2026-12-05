@@ -19,10 +19,21 @@ export function PlayerProvider({ children }) {
   const audioRef = useRef(null)
   const analyserRef = useRef(null)
   if (!audioRef.current && typeof Audio !== 'undefined') {
-    audioRef.current = new Audio()
-    audioRef.current.preload = 'metadata'
-    if (needsCrossOrigin()) audioRef.current.crossOrigin = 'anonymous'
-    analyserRef.current = createAnalyser(audioRef.current)
+    // Sahifada bitta <audio> bo'lsin (React dev rejimida komponent ikki marta chizilsa ham)
+    let el = document.getElementById('am-audio')
+    if (!el) {
+      el = new Audio()
+      el.id = 'am-audio'
+      el.preload = 'metadata'
+      if (needsCrossOrigin()) el.crossOrigin = 'anonymous'
+      // iOS Safari sahifaga biriktirilgan <audio> ni fonda (ekran qulflanganda) ishonchliroq chaladi
+      el.setAttribute('playsinline', '')
+      el.setAttribute('webkit-playsinline', '')
+      el.hidden = true
+      document.body?.appendChild(el)
+    }
+    audioRef.current = el
+    analyserRef.current = createAnalyser(el)
   }
   const audio = audioRef.current
 
@@ -81,13 +92,32 @@ export function PlayerProvider({ children }) {
     if (autoplayRef.current) {
       setLoading(true)
       audio.play().catch(() => setPlaying(false))
-      setRecent((r) => [current.id, ...r.filter((id) => id !== current.id)].slice(0, 50))
-      current.plays = current.uploaded || current.real ? addPlay(current.id) : current.plays // ijodkor statistikasi uchun
-      if (current.ownerId && PLAY_MILESTONES.includes(current.plays)) {
-        notify(current.ownerId, { type: 'plays', title: `«${current.title}» ${current.plays.toLocaleString('ru-RU')} marta tinglandi 🎧`, text: 'Tabriklaymiz! Qo\'shig\'ingiz tinglovchilarga yoqmoqda.', link: '/studio/tracks' })
-      }
     }
   }, [audio, current])
+
+  // Trek almashganda: "yaqinda tinglangan", tinglash soni va bosqich bildirishnomasi
+  const countedRef = useRef(null)
+  useEffect(() => {
+    if (!current?.audio || !autoplayRef.current || countedRef.current === current.id) return
+    countedRef.current = current.id
+    setRecent((r) => [current.id, ...r.filter((id) => id !== current.id)].slice(0, 50))
+    current.plays = current.uploaded || current.real ? addPlay(current.id) : current.plays // ijodkor statistikasi uchun
+    if (current.ownerId && PLAY_MILESTONES.includes(current.plays)) {
+      notify(current.ownerId, { type: 'plays', title: `«${current.title}» ${current.plays.toLocaleString('ru-RU')} marta tinglandi 🎧`, text: 'Tabriklaymiz! Qo\'shig\'ingiz tinglovchilarga yoqmoqda.', link: '/studio/tracks' })
+    }
+  }, [current])
+
+  // Trekni darhol (shu hodisa ichida) yuklab boshlash. iOS'da ekran qulf bo'lsa, qo'shiq tugagach
+  // JavaScript deyarli to'xtatiladi — React render'ini kutsak, keyingi trek chalinmay qoladi.
+  const startNow = useCallback((id) => {
+    const t = getTrack(id)
+    if (!t?.audio) return
+    audio.dataset.trackId = id
+    audio.src = t.audio
+    setTime(0)
+    setDuration(t.duration)
+    audio.play().catch(() => setPlaying(false))
+  }, [audio])
 
   const pickNext = useCallback((dir) => {
     const { queue, index, shuffle, repeat } = stateRef.current
@@ -107,15 +137,18 @@ export function PlayerProvider({ children }) {
     const n = pickNext(1)
     if (n === null) { audio.pause(); audio.currentTime = 0; return }
     autoplayRef.current = true
+    if (n === stateRef.current.index) { audio.currentTime = 0; audio.play().catch(() => {}); return }
+    startNow(stateRef.current.queue[n])
     setIndex(n)
-    if (n === stateRef.current.index) { audio.currentTime = 0; audio.play() }
-  }, [audio, pickNext])
+  }, [audio, pickNext, startNow])
 
   const prev = useCallback(() => {
     if (audio.currentTime > 3) { audio.currentTime = 0; return }
     autoplayRef.current = true
-    setIndex(pickNext(-1))
-  }, [audio, pickNext])
+    const n = pickNext(-1)
+    if (n !== stateRef.current.index) startNow(stateRef.current.queue[n])
+    setIndex(n)
+  }, [audio, pickNext, startNow])
 
   useEffect(() => {
     if (!audio) return
