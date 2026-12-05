@@ -4,6 +4,7 @@ import { Check, Disc } from '../components/Icons.jsx'
 import { LABEL } from '../data/label.js'
 import { loadDist } from '../admin/store.js'
 import { normalizeApp, relTitle, useFileUrl } from '../dist/model.js'
+import { shareLink } from '../components/share.jsx'
 
 const PRESAVE = 'am.presave'
 const readPresave = () => { try { return JSON.parse(localStorage.getItem(PRESAVE)) ?? [] } catch { return [] } }
@@ -24,7 +25,6 @@ export default function ReleaseLink() {
   const r = app?.release ?? {}
   const cd = useCountdown(r.releaseDate || '2000-01-01')
   const [saved, setSaved] = useState(() => readPresave().includes(id))
-  const [copied, setCopied] = useState(false)
 
   if (!app || ['rejected', 'taken_down'].includes(app.status)) {
     return (
@@ -40,9 +40,6 @@ export default function ReleaseLink() {
     const list = readPresave()
     if (!list.includes(id)) localStorage.setItem(PRESAVE, JSON.stringify([...list, id]))
     setSaved(true)
-  }
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(location.href); setCopied(true); setTimeout(() => setCopied(false), 1800) } catch { /* */ }
   }
 
   return (
@@ -74,7 +71,7 @@ export default function ReleaseLink() {
           )}
           {!released && !upcoming && <p className="rl-wait">Reliz tayyorlanmoqda — tez orada platformalarda.</p>}
 
-          <button className="btn btn-ghost btn-sm" onClick={copy}>{copied ? 'Havola nusxalandi ✓' : 'Havolani nusxalash'}</button>
+          <button className="btn btn-ghost btn-sm" onClick={() => shareLink({ title: `${relTitle(app)} — ${app.alias || app.name}`, text: released ? 'Endi barcha platformalarda!' : 'Tez orada — pre-save qiling!' })}>Ulashish</button>
           <small className="rl-foot">{LABEL.name} · {r.pLine ? `℗ ${r.pLine}` : ''}</small>
         </div>
       </div>

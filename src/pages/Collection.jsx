@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { ShareButton } from '../components/share.jsx'
 import { Link, useParams } from 'react-router-dom'
 import Cover from '../components/Cover.jsx'
 import TrackList from '../components/TrackList.jsx'
@@ -27,7 +28,7 @@ export function CollectionHeader({ art, type, title, desc, meta, round, initials
   )
 }
 
-export function PlayActions({ tracks, children }) {
+export function PlayActions({ tracks, children, shareTitle }) {
   const { playList, toggle, shuffle, toggleShuffle } = usePlayer()
   const { active, playing } = useIsListPlaying(tracks)
   return (
@@ -44,6 +45,7 @@ export function PlayActions({ tracks, children }) {
           playList(tracks, Math.floor(Math.random() * tracks.length))
         }}
       ><Shuffle /></button>
+      {shareTitle && <ShareButton title={shareTitle} text={`${shareTitle} — Art Music`} />}
       {children}
     </div>
   )
@@ -92,7 +94,7 @@ export function AlbumPage() {
           <span className="dot">{totalDuration(tracks)}</span>
         </>}
       />
-      <PlayActions tracks={tracks}>
+      <PlayActions tracks={tracks} shareTitle={`${album.title} — ${artist.name}`}>
         {likedCount > 0 && <span className="free-chip"><Heart filled /> {likedCount} sevimli</span>}
       </PlayActions>
       <TrackList tracks={tracks} showAlbum={false} showCover={false} />
@@ -121,7 +123,7 @@ export function PlaylistPage() {
         desc={pl.desc}
         meta={<><b style={{ color: 'var(--text)' }}>Art Music</b><span className="dot">{plural(tracks.length, 'trek')}</span><span className="dot">{totalDuration(tracks)}</span></>}
       />
-      <PlayActions tracks={tracks} />
+      <PlayActions tracks={tracks} shareTitle={pl.title} />
       <FilteredTracks tracks={tracks} />
     </div>
   )
@@ -138,7 +140,7 @@ export function GenrePage() {
     <div className="page">
       <CollectionHeader art={art} type="Janr" title={genre.name} desc={genre.desc}
         meta={<span>{plural(tracks.length, 'trek')}</span>} />
-      <PlayActions tracks={tracks} />
+      <PlayActions tracks={tracks} shareTitle={genre.name} />
       <Section title="Ijodkorlar" carousel col="150px">
         {genreArtists(genre.id, 16).map((a) => <ArtistCard key={a.id} artist={a} />)}
       </Section>

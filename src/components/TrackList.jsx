@@ -1,6 +1,7 @@
 import { memo } from 'react'
 import { Link } from 'react-router-dom'
 import Cover from './Cover.jsx'
+import TrackMenu from './TrackMenu.jsx'
 import { Clock, Heart, Pause, Play } from './Icons.jsx'
 import { fmtTime, getAlbum, trackArtists, trackCover } from '../data/api.js'
 import { useLibrary, usePlayer } from '../player/PlayerContext.jsx'
@@ -32,7 +33,7 @@ export function LikeButton({ id, className = '' }) {
 
 export const Eq = ({ paused }) => <span className={`eq${paused ? ' paused' : ''}`}><i /><i /><i /><i /></span>
 
-const TrackRow = memo(function TrackRow({ track, n, isCurrent, isPlaying, onPlay, showAlbum, showCover = true }) {
+const TrackRow = memo(function TrackRow({ track, n, isCurrent, isPlaying, onPlay, showAlbum, showCover = true, playlistId }) {
   const album = getAlbum(track.albumId)
   return (
     <div className={`track${isCurrent ? ' current' : ''}`} onDoubleClick={onPlay} role="row">
@@ -51,14 +52,14 @@ const TrackRow = memo(function TrackRow({ track, n, isCurrent, isPlaying, onPlay
         </div>
       </div>
       {showAlbum && <div className="t-album"><Link to={`/album/${album.id}`}>{album.title}</Link></div>}
-      <LikeButton id={track.id} />
+      <div className="t-acts"><LikeButton id={track.id} /><TrackMenu track={track} playlistId={playlistId} /></div>
       <div className="t-dur">{fmtTime(track.duration)}</div>
     </div>
   )
 })
 
 // `list` — ijro navbati sifatida ishlatiladigan to'liq ro'yxat; `offset` — sahifalashda raqamlash uchun
-export default function TrackList({ tracks, queue, showAlbum = true, showCover = true, head = true, offset = 0, className = '' }) {
+export default function TrackList({ tracks, queue, showAlbum = true, showCover = true, head = true, offset = 0, className = '', playlistId }) {
   const { current, playing, playList, toggle } = usePlayer()
   const list = queue ?? tracks
   return (
@@ -79,6 +80,7 @@ export default function TrackList({ tracks, queue, showAlbum = true, showCover =
             isPlaying={isCurrent && playing}
             showAlbum={showAlbum}
             showCover={showCover}
+            playlistId={playlistId}
             onPlay={() => (isCurrent ? toggle() : playList(list, list.indexOf(t)))}
           />
         )

@@ -9,6 +9,11 @@ import './styles/dist.css'
 import './artist/artist.css'
 import './dist/dist2.css'
 
+// PWA: ilova kabi o'rnatish va tez ochilish (faqat tayyor build'da — dev rejimida kesh xalaqit beradi)
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {}))
+}
+
 // Ijodkorlar yuklagan qo'shiqlar katalogga qo'shilgach chiziladi
 loadUserContent().finally(() => {
   ReactDOM.createRoot(document.getElementById('root')).render(

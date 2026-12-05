@@ -9,6 +9,7 @@ import { GENRES, STATS, fmtNum } from '../data/api.js'
 import Cover, { initialsOf } from './Cover.jsx'
 import { useAccount } from '../artist/accounts.js'
 import NotificationBell from '../artist/NotificationBell.jsx'
+import { Toaster } from './share.jsx'
 
 function AccountButton() {
   const acc = useAccount()
@@ -137,6 +138,7 @@ export default function Layout() {
       <PlayerBar />
       <MobilePlayer />
       <MobileNav />
+      <Toaster />
     </div>
   )
 }

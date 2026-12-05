@@ -47,7 +47,7 @@ export default function ArtistPage() {
           </div>
         }
       />
-      <PlayActions tracks={top} />
+      <PlayActions tracks={top} shareTitle={artist.name} />
 
       <Section title="Mashhur qo'shiqlar">
         <TrackList tracks={top.slice(0, expanded ? 20 : 5)} queue={top} head={false} />

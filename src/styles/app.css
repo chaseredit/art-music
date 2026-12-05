@@ -383,8 +383,8 @@ p { margin: 0; }
   font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3);
   border-bottom: 1px solid var(--line);
 }
-.tracklist { --track-cols: 32px minmax(0, 1.6fr) minmax(0, 1fr) 36px 52px; }
-.tracklist.no-album { --track-cols: 32px minmax(0, 1fr) 36px 52px; }
+.tracklist { --track-cols: 32px minmax(0, 1.6fr) minmax(0, 1fr) 68px 52px; }
+.tracklist.no-album { --track-cols: 32px minmax(0, 1fr) 68px 52px; }
 .tracklist.no-album .t-album { display: none; }
 .track {
   display: grid; grid-template-columns: var(--track-cols);
@@ -431,7 +431,7 @@ p { margin: 0; }
 .chart-cols { overflow-x: auto; scrollbar-width: none; margin: 0 -24px; padding: 0 24px; }
 .chart-cols .tracklist { display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, auto); grid-auto-columns: minmax(280px, 1fr); gap: 0 18px; }
 .chart-cols::-webkit-scrollbar { display: none; }
-.chart-cols .track { --track-cols: 28px minmax(0, 1fr) 32px 40px; gap: 10px; }
+.chart-cols .track { --track-cols: 28px minmax(0, 1fr) 64px 40px; gap: 10px; }
 .chart-cols .t-num > span { font-size: 15px; color: var(--text-2); font-weight: 800; }
 
 /* ============ Collection header ============ */
@@ -631,7 +631,7 @@ p { margin: 0; }
 }
 @media (max-width: 900px) {
   .pl-right .vol, .pl-right .hide-sm { display: none; }
-  .tracklist { --track-cols: 32px minmax(0, 1fr) 36px 52px; }
+  .tracklist { --track-cols: 32px minmax(0, 1fr) 68px 52px; }
   .tracklist .t-album, .tracklist-head .t-album { display: none; }
   .footer { grid-template-columns: 1fr 1fr; }
 }
@@ -656,7 +656,7 @@ p { margin: 0; }
   .coll-head { flex-direction: column; align-items: flex-start; margin: -64px -16px 18px; padding: 80px 16px 20px; gap: 18px; }
   .coll-head > .cover { width: 180px; align-self: center; }
   .filter-box { width: 100%; margin-left: 0; }
-  .tracklist, .tracklist.no-album { --track-cols: minmax(0, 1fr) 36px 44px; }
+  .tracklist, .tracklist.no-album { --track-cols: minmax(0, 1fr) 68px 44px; }
   .tracklist .t-num, .tracklist-head { display: none; }
   .track { padding: 0 4px; gap: 8px; }
   .like-btn { opacity: 1; }
@@ -848,3 +848,42 @@ p { margin: 0; }
   text-shadow: none;
   filter: drop-shadow(0 4px 28px rgba(192, 132, 252, calc(.35 + var(--bass, 0) * .45)));
 }
+
+/* Qisqa xabar (toast) */
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--player-h) + 28px); transform: translateX(-50%); z-index: 200;
+  max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 100px;
+  background: rgba(28, 22, 46, .96); border: 1px solid rgba(167,139,250,.35); color: var(--text);
+  font-weight: 700; font-size: 13.5px; box-shadow: 0 16px 40px -10px rgba(0,0,0,.8);
+  animation: toast-in .2s ease-out; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 8px); } }
+@media (max-width: 767px) { .toast { bottom: calc(140px + env(safe-area-inset-bottom)); } }
+
+/* Trek qatoridagi amallar va "…" menyusi */
+.t-acts { display: flex; align-items: center; justify-content: flex-end; }
+.track:hover .more-btn, .more-btn[aria-expanded="true"] { opacity: 1; }
+.tmenu {
+  position: fixed; z-index: 150; min-width: 220px; max-width: 280px; padding: 6px;
+  display: flex; flex-direction: column; background: var(--panel-2);
+  box-shadow: 0 18px 50px -10px rgba(0,0,0,.85); max-height: 70vh; overflow-y: auto;
+}
+.tmenu button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; padding: 10px 12px; border-radius: var(--r-sm); color: var(--text); font-weight: 600; font-size: 13.5px; }
+.tmenu button:hover:not(:disabled) { background: rgba(255,255,255,.07); }
+.tmenu button:disabled { opacity: .4; cursor: default; }
+.tmenu button svg { width: 16px; height: 16px; }
+.tmenu button small { color: var(--text-3); font-size: 12px; }
+.tmenu button.danger { color: #fca5a5; }
+.tmenu button.back { color: var(--text-3); }
+.tmenu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 6px; }
+@media (max-width: 767px) { .more-btn { opacity: 1; } }
+
+/* Mening pleylistlarim */
+.side-title { align-items: center; }
+.side-add { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: var(--text-2); background: rgba(255,255,255,.06); }
+.side-add:hover { color: var(--text); background: rgba(255,255,255,.12); }
+.side-add svg { width: 14px; height: 14px; }
+.my-new { text-align: left; }
+.my-new-art { aspect-ratio: 1; border-radius: var(--r-md); display: grid; place-items: center; border: 1.5px dashed rgba(167,139,250,.45); background: rgba(139,92,246,.06); color: var(--accent-3); transition: background .15s; }
+.my-new:hover .my-new-art { background: rgba(139,92,246,.14); }
+.my-new-art svg { width: 34px; height: 34px; }
