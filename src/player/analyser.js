@@ -6,8 +6,16 @@
 
 const CORS_OK = import.meta.env.VITE_AUDIO_CORS === 'true'
 
+// Telefon/planshetda sahifa fonga o'tganda (ekran qulflansa, boshqa ilovaga o'tilsa) brauzer
+// AudioContext'ni to'xtatadi — tahlil grafi orqali o'tgan musiqa ham jim bo'lib qoladi.
+// Shuning uchun mobil qurilmalarda tahlil yoqilmaydi: audio to'g'ridan-to'g'ri chalinadi va fonda davom etadi.
+const IS_MOBILE = typeof navigator !== 'undefined' && (
+  /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) // iPadOS o'zini Mac deb ko'rsatadi
+)
+
 export function canAnalyse(url) {
-  if (!url || typeof AudioContext === 'undefined') return false
+  if (!url || IS_MOBILE || typeof AudioContext === 'undefined') return false
   try {
     return CORS_OK || new URL(url, location.href).origin === location.origin
   } catch {
@@ -32,6 +40,13 @@ export function createAnalyser(audio) {
       src.connect(analyser)
       analyser.connect(ctx.destination)
       data = new Uint8Array(analyser.frequencyBinCount)
+      // Sahifaga qaytilganda to'xtab qolgan kontekstni qayta yoqamiz (aks holda ovoz jim qoladi)
+      document.addEventListener('visibilitychange', () => {
+        if (ctx.state !== 'running' && !audio.paused) ctx.resume().catch(() => {})
+      })
+      ctx.onstatechange = () => {
+        if (ctx.state !== 'running' && !audio.paused && document.visibilityState === 'visible') ctx.resume().catch(() => {})
+      }
     }
     if (ctx.state === 'suspended') ctx.resume().catch(() => {})
   }

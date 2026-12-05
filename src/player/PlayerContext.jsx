@@ -198,20 +198,38 @@ export function PlayerProvider({ children }) {
     if (t?.ownerId) notify(t.ownerId, { type: 'like', title: `«${t.title}» sevimlilarga qo'shildi ❤️`, text: "Bir tinglovchi qo'shig'ingizni sevimlilariga qo'shdi.", link: '/studio/tracks' })
   }, [])
 
-  // Media Session — telefon qulf ekrani va klaviatura media tugmalari
+  // Media Session — telefon qulf ekrani, bildirishnoma paneli va klaviatura media tugmalari
   useEffect(() => {
     if (!('mediaSession' in navigator) || !current) return
-    navigator.mediaSession.metadata = new MediaMetadata({
+    const ms = navigator.mediaSession
+    const art = current.cover?.src // ijodkor yuklagan muqova bo'lsa — o'sha
+    ms.metadata = new MediaMetadata({
       title: current.title,
       artist: trackArtists(current).map((a) => a.name).join(', '),
       album: 'Art Music',
-      artwork: [{ src: `${import.meta.env.BASE_URL}logo.svg`, sizes: '512x512', type: 'image/svg+xml' }],
+      artwork: art
+        ? [{ src: art, sizes: '600x600', type: 'image/jpeg' }]
+        : [{ src: `${import.meta.env.BASE_URL}logo.svg`, sizes: '512x512', type: 'image/svg+xml' }],
     })
-    navigator.mediaSession.setActionHandler('play', toggle)
-    navigator.mediaSession.setActionHandler('pause', toggle)
-    navigator.mediaSession.setActionHandler('nexttrack', next)
-    navigator.mediaSession.setActionHandler('previoustrack', prev)
-  }, [current, toggle, next, prev])
+    const set = (action, fn) => { try { ms.setActionHandler(action, fn) } catch { /* brauzer qo'llamaydi */ } }
+    set('play', () => { autoplayRef.current = true; audio.play().catch(() => {}) })
+    set('pause', () => audio.pause())
+    set('nexttrack', next)
+    set('previoustrack', prev)
+    set('seekto', (d) => { audio.currentTime = d.seekTime; setTime(d.seekTime) })
+    set('seekbackward', (d) => { audio.currentTime = Math.max(0, audio.currentTime - (d.seekOffset || 10)) })
+    set('seekforward', (d) => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + (d.seekOffset || 10)) })
+  }, [audio, current, next, prev])
+
+  // Qulf ekranidagi holat va progress
+  useEffect(() => {
+    if (!('mediaSession' in navigator)) return
+    navigator.mediaSession.playbackState = playing ? 'playing' : 'paused'
+  }, [playing])
+  useEffect(() => {
+    if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState || !duration || !Number.isFinite(duration)) return
+    try { navigator.mediaSession.setPositionState({ duration, position: Math.min(audio.currentTime, duration), playbackRate: audio.playbackRate || 1 }) } catch { /* */ }
+  }, [audio, duration, playing])
 
   // Probel — ijro/pauza (matn kiritilayotganda emas)
   useEffect(() => {
