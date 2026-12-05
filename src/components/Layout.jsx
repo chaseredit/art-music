@@ -95,6 +95,9 @@ function Footer() {
         <Link to="/distribution">Distributsiya</Link>
         <Link to="/demo">Demo yuborish</Link>
         <Link to="/label#contact">Bog'lanish</Link>
+        <Link to="/faq">FAQ</Link>
+        <Link to="/terms">Foydalanish shartlari</Link>
+        <Link to="/privacy">Maxfiylik siyosati</Link>
         <Link to="/admin">Admin panel</Link>
       </div>
       <div className="footer-copy">© {new Date().getFullYear()} Art Music. Barcha huquqlar himoyalangan.</div>

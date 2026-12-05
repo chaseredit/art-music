@@ -18,7 +18,7 @@ export default function Contract({ app, date = new Date(), approved = false }) {
       <p><b>{LABEL.name}</b> musiqa leybli (keyingi o'rinlarda — «Leybl») bir tomondan va <b>{who}</b>{alias} (keyingi o'rinlarda — «Ijodkor») ikkinchi tomondan quyidagilar haqida kelishdilar:</p>
 
       <h4>1. Shartnoma predmeti</h4>
-      <p>Ijodkor «<b>{release}</b>» nomli {r.type ? r.type.toLowerCase() : 'reliz'}ni{r.upc ? ` (UPC ${r.upc})` : ''} (keyingi o'rinlarda — «Reliz») raqamli platformalarda tarqatish huquqini Leyblga beradi: {app.platforms?.length ? app.platforms.join(', ') : 'tanlangan platformalar'}{app.contentId ? ', shuningdek YouTube Content ID orqali monetizatsiya' : ''}.</p>
+      <p>Ijodkor «<b>{release}</b>» nomli {r.type ? r.type.toLowerCase() : 'reliz'}ni{r.upc ? ` (UPC ${r.upc})` : ''} (keyingi o'rinlarda — «Reliz») raqamli platformalarda tarqatish huquqini Leyblga beradi: {app.platforms?.length ? app.platforms.join(', ') : 'tanlangan platformalar'}{app.contentId ? ', shuningdek YouTube Content ID orqali monetizatsiya' : ''}. Tarqatish hududi: <b>{r.territory || 'Butun dunyo'}</b>.</p>
       {tracks.length > 0 && (
         <ol className="contract-tracks">
           {tracks.map((t, i) => (

@@ -5,6 +5,7 @@
 import { useEffect, useState } from 'react'
 import { LABEL } from '../data/label.js'
 import { GENRES } from '../data/catalog.js'
+import { loadDist } from '../admin/store.js'
 
 // ---------- fayllar (IndexedDB) ----------
 function db() {
@@ -140,6 +141,19 @@ export function qcRelease(app) {
     if (!t.credits?.lyricist?.trim() && !t.instrumental) warn(`${n}: matn muallifi ko'rsatilmagan (instrumental bo'lsa belgilang)`)
   })
 
+  // Kodlar boshqa relizlarda takrorlanmasin
+  const others = loadDist().filter((d) => d.id !== app.id)
+  if (r.upc && others.some((d) => d.release?.upc && d.release.upc === r.upc.replace(/s/g, ''))) err(`UPC ${r.upc} boshqa relizda ishlatilgan`)
+  const usedIsrc = new Set(others.flatMap((d) => (d.tracks ?? []).map((t) => t.isrc && normIsrc(t.isrc)).filter(Boolean)))
+  const seen = new Set()
+  tracks.forEach((t, i) => {
+    if (!t.isrc) return
+    const c = normIsrc(t.isrc)
+    if (usedIsrc.has(c)) err(`${i + 1}-trek: ISRC ${c} boshqa relizda ishlatilgan`)
+    if (seen.has(c)) err(`${i + 1}-trek: ISRC ${c} shu relizda takrorlangan`)
+    seen.add(c)
+  })
+
   const splits = app.splits ?? []
   const total = splits.reduce((s, x) => s + (Number(x.share) || 0), 0)
   if (splits.length && Math.round(total) !== 100) err(`Daromad bo'linishi jami ${total}% — 100% bo'lishi kerak`)
@@ -245,3 +259,63 @@ export function accountBalance(accountId, apps) {
 
 export const fmtSum = (n) => `${Math.round(n).toLocaleString('ru-RU').replace(/,/g, ' ')} so'm`
 export const maskCard = (num) => { const d = num.replace(/\D/g, ''); return d.length >= 4 ? `•••• ${d.slice(-4)}` : '' }
+
+// ---------- daromad CSV: import (admin) va eksport (ijodkor) ----------
+// Oddiy CSV o'quvchi: qo'shtirnoq, "," yoki ";" ajratuvchi, BOM
+export function parseCsv(text) {
+  const src = text.replace(/^\uFEFF/, '')
+  const delim = (src.split('\n')[0].match(/;/g) ?? []).length > (src.split('\n')[0].match(/,/g) ?? []).length ? ';' : ','
+  const rows = []
+  let row = []
+  let cell = ''
+  let q = false
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i]
+    if (q) {
+      if (ch === '"' && src[i + 1] === '"') { cell += '"'; i++ } else if (ch === '"') q = false
+      else cell += ch
+    } else if (ch === '"') q = true
+    else if (ch === delim) { row.push(cell.trim()); cell = '' }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && src[i + 1] === '\n') i++
+      row.push(cell.trim()); cell = ''
+      if (row.some(Boolean)) rows.push(row)
+      row = []
+    } else cell += ch
+  }
+  row.push(cell.trim())
+  if (row.some(Boolean)) rows.push(row)
+  return rows
+}
+
+export const ROYALTY_CSV_TEMPLATE = '\uFEFFReliz (ariza raqami yoki UPC),Davr,Platforma,Tinglashlar,Sof daromad (so\'m)\nAM-2026-0001,2026 IV chorak,Spotify,12500,1000000\n'
+
+// Distribyutor hisobotini relizlarga moslab qo'shadi. Natija: { added, skipped: [{ line, reason }] }
+export function importRoyaltyCsv(text, apps) {
+  const rows = parseCsv(text)
+  const head = (rows[0] ?? []).join(' ').toLowerCase()
+  const body = /davr|period|platforma|platform|summa|daromad|amount/.test(head) ? rows.slice(1) : rows
+  const byId = new Map(apps.map((a) => [a.id.toUpperCase(), a]))
+  const byUpc = new Map(apps.filter((a) => a.release?.upc).map((a) => [a.release.upc, a]))
+  const num = (v) => Number(String(v ?? '').replace(/[\s\u00a0]/g, '').replace(',', '.'))
+  let added = 0
+  const skipped = []
+  body.forEach((r, i) => {
+    const line = i + (body === rows ? 1 : 2)
+    const [ref, period, platform, streams, amount] = r
+    const key = (ref ?? '').trim()
+    const app = byId.get(key.toUpperCase()) ?? byUpc.get(key.replace(/\s/g, ''))
+    if (!app) return skipped.push({ line, reason: `«${key || '—'}» reliz topilmadi` })
+    const sum = Math.round(num(amount))
+    if (!period || !sum) return skipped.push({ line, reason: 'davr yoki summa yo\'q' })
+    addRoyalty({ appId: app.id, period: period.trim(), platform: (platform || 'Boshqa').trim(), streams: Math.round(num(streams)) || 0, amount: sum })
+    added++
+  })
+  return { added, skipped }
+}
+
+export function earningsToCsv(rows, titleOf) {
+  const out = [['Davr', 'Reliz', 'Platforma', 'Tinglashlar', "Sizning ulushingiz (so'm)"]]
+  for (const r of rows) out.push([r.period, titleOf(r.appId), r.platform, r.streams ?? 0, r.earned])
+  return '\uFEFF' + out.map((r) => r.map(csvCell).join(',')).join('\n')
+}

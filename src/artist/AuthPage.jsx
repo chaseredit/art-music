@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { Check } from '../components/Icons.jsx'
 import { GENRES } from '../data/api.js'
 import { logIn, registerAccountInCatalog, signUp, useAccount } from './session.js'
@@ -25,11 +25,13 @@ export default function AuthPage({ mode }) {
   const signup = mode === 'signup'
   const account = useAccount()
   const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const nextUrl = (params.get('next') ?? '').startsWith('/') ? params.get('next') : '' // faqat sayt ichidagi yo'l
   const [f, setF] = useState({ name: '', alias: '', email: '', phone: '', genre: GENRES[0].id, password: '', password2: '', agree: false })
   const [errors, setErrors] = useState({})
   const [busy, setBusy] = useState(false)
 
-  if (account) return <Navigate to="/studio" replace />
+  if (account) return <Navigate to={nextUrl || '/studio'} replace />
 
   const set = (k) => (e) => {
     setF((x) => ({ ...x, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }))
@@ -53,7 +55,7 @@ export default function AuthPage({ mode }) {
     try {
       const acc = signup ? await signUp(f) : await logIn(f.email, f.password)
       registerAccountInCatalog(acc)
-      navigate(signup ? '/studio/upload' : '/studio')
+      navigate(nextUrl || (signup ? '/studio/upload' : '/studio'))
     } catch (err) {
       setErrors({ form: err.message })
     } finally {
@@ -94,13 +96,13 @@ export default function AuthPage({ mode }) {
           </div>
           {signup && (
             <label className={`a-check${errors.agree ? ' err' : ''}`}>
-              <input type="checkbox" checked={f.agree} onChange={set('agree')} /> Yuklaydigan qo'shiqlarim menga tegishli ekanini tasdiqlayman
+              <input type="checkbox" checked={f.agree} onChange={set('agree')} /> <span>Yuklaydigan qo'shiqlarim menga tegishli ekanini tasdiqlayman va <Link to="/terms" target="_blank">Foydalanish shartlari</Link> hamda <Link to="/privacy" target="_blank">Maxfiylik siyosati</Link>ga roziman</span>
             </label>
           )}
           {errors.form && <p className="auth-error">{errors.form}</p>}
           <button className="btn btn-primary" type="submit" disabled={busy}>{busy ? 'Kuting…' : signup ? "Ro'yxatdan o'tish" : 'Kirish'}</button>
           <p className="auth-switch">
-            {signup ? <>Akkauntingiz bormi? <Link to="/login">Kirish</Link></> : <>Hali akkaunt yo'qmi? <Link to="/signup">Ro'yxatdan o'ting</Link></>}
+            {signup ? <>Akkauntingiz bormi? <Link to={`/login${nextUrl ? `?next=${nextUrl}` : ''}`}>Kirish</Link></> : <>Hali akkaunt yo'qmi? <Link to={`/signup${nextUrl ? `?next=${nextUrl}` : ''}`}>Ro'yxatdan o'ting</Link></>}
           </p>
           <p className="auth-note">Demo: akkaunt shu brauzerda saqlanadi.</p>
         </form>

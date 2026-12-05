@@ -5,7 +5,7 @@ import { downloadContractPdf } from '../components/contractPdf.js'
 import { Close, Disc, Plus } from '../components/Icons.jsx'
 import { LABEL } from '../data/label.js'
 import { loadDist, setDistStatus } from '../admin/store.js'
-import { DIST_STATUS, accountBalance, addPayout, fmtSum, maskCard, normalizeApp, relTitle, useFileUrl, useMoney } from '../dist/model.js'
+import { DIST_STATUS, accountBalance, addPayout, downloadText, earningsToCsv, fmtSum, maskCard, normalizeApp, relTitle, useFileUrl, useMoney } from '../dist/model.js'
 
 function Modal({ title, onClose, children, wide }) {
   useEffect(() => {
@@ -154,7 +154,7 @@ export function Earnings({ acc }) {
       </div>
       <div className="a-grid2">
         <section className="a-card">
-          <div className="a-card-head"><h3>Hisobotlar</h3><small>Leybl distribyutor hisobotidan kiritadi</small></div>
+          <div className="a-card-head"><h3>Hisobotlar</h3>{b.rows.length > 0 ? <button className="btn btn-ghost btn-sm" onClick={() => downloadText(`art-music-daromad-${new Date().toISOString().slice(0, 10)}.csv`, earningsToCsv(b.rows, appTitle))}>CSV yuklab olish</button> : <small>Leybl distribyutor hisobotidan kiritadi</small>}</div>
           {b.rows.length ? (
             <table className="a-table compact">
               <thead><tr><th>Davr</th><th>Reliz</th><th>Platforma</th><th className="a-right">Tinglash</th><th className="a-right">Sizga</th></tr></thead>

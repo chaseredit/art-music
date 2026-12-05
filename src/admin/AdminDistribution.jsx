@@ -10,7 +10,7 @@ import { DIST_MESSAGES, notify } from '../artist/notifications.js'
 import { CoverThumb, History, StatusBadge } from '../artist/StudioDistribution.jsx'
 import {
   DIST_STATUS, addRoyalty, downloadText, fmtSum, isIsrc, isUpc, normalizeApp, normIsrc, ownerShare, qcRelease,
-  relTitle, releasesToCsv, removeRoyalty, updatePayout, useFileUrl, useMoney,
+  relTitle, releasesToCsv, removeRoyalty, updatePayout, useFileUrl, useMoney, importRoyaltyCsv, ROYALTY_CSV_TEMPLATE,
 } from '../dist/model.js'
 
 const D = LABEL.distribution
@@ -66,6 +66,14 @@ function DistDetail({ app, onClose, onChanged }) {
   const saveCodes = () => {
     if (codes.upc && !isUpc(codes.upc)) return setMsg("UPC noto'g'ri")
     if (codes.isrc.some((c) => c && !isIsrc(c))) return setMsg("ISRC formati noto'g'ri (masalan: UZABC2600001)")
+    const others = loadDist().filter((d) => d.id !== app.id).map(normalizeApp)
+    const upc = codes.upc.replace(/s/g, '')
+    const clashUpc = upc && others.find((d) => d.release.upc === upc)
+    if (clashUpc) return setMsg(`UPC ${upc} allaqachon ${clashUpc.id} da ishlatilgan`)
+    const mine = codes.isrc.filter(Boolean).map(normIsrc)
+    if (new Set(mine).size !== mine.length) return setMsg('Bir xil ISRC ikki trekka berilgan')
+    const clashIsrc = others.find((d) => d.tracks.some((t) => t.isrc && mine.includes(normIsrc(t.isrc))))
+    if (clashIsrc) return setMsg(`ISRC allaqachon ${clashIsrc.id} da ishlatilgan`)
     updateDist(app.id, { release: { ...r, upc: codes.upc.replace(/\s/g, '') }, tracks: app.tracks.map((t, i) => ({ ...t, isrc: codes.isrc[i] ? normIsrc(codes.isrc[i]) : '' })) })
     setMsg('Kodlar saqlandi')
     onChanged()
@@ -233,6 +241,13 @@ export function MoneyPage() {
   const byId = new Map(loadDist().map((a) => [a.id, normalizeApp(a)]))
   const [f, setF] = useState({ appId: '', period: '', platform: D.platforms[0], streams: '', amount: '' })
   const [err, setErr] = useState('')
+  const [importMsg, setImportMsg] = useState(null)
+
+  const importCsv = async (file) => {
+    if (!file) return
+    const res = importRoyaltyCsv(await file.text(), loadDist().map(normalizeApp))
+    setImportMsg(res)
+  }
 
   const add = (e) => {
     e.preventDefault()
@@ -254,7 +269,19 @@ export function MoneyPage() {
 
   return (
     <>
-      <div className="a-head"><div><h1>Daromad va to'lovlar</h1><p>Distribyutor hisobotlarini kiriting — ijodkorlar kabinetida ko'rinadi</p></div></div>
+      <div className="a-head">
+        <div><h1>Daromad va to'lovlar</h1><p>Distribyutor hisobotlarini kiriting — ijodkorlar kabinetida ko'rinadi</p></div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button className="btn btn-ghost btn-sm" onClick={() => downloadText('daromad-namuna.csv', ROYALTY_CSV_TEMPLATE)}>Namuna CSV</button>
+          <label className="btn btn-primary btn-sm adm-file">CSV yuklash<input type="file" accept=".csv,text/csv" onChange={(e) => { importCsv(e.target.files[0]); e.target.value = '' }} /></label>
+        </div>
+      </div>
+      {importMsg && (
+        <div className={`dt-qc ${importMsg.skipped.length ? 'bad' : 'ok'}`} style={{ marginBottom: 14 }}>
+          <b>{importMsg.added} ta qator qo'shildi{importMsg.skipped.length ? `, ${importMsg.skipped.length} ta o'tkazib yuborildi` : ''}</b>
+          {importMsg.skipped.length > 0 && <ul>{importMsg.skipped.slice(0, 10).map((s) => <li key={s.line} className="error">{s.line}-qator: {s.reason}</li>)}</ul>}
+        </div>
+      )}
       <div className="a-grid2">
         <section className="a-card">
           <div className="a-card-head"><h3>Hisobot qo'shish</h3></div>

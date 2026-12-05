@@ -887,3 +887,21 @@ p { margin: 0; }
 .my-new-art { aspect-ratio: 1; border-radius: var(--r-md); display: grid; place-items: center; border: 1.5px dashed rgba(167,139,250,.45); background: rgba(139,92,246,.06); color: var(--accent-3); transition: background .15s; }
 .my-new:hover .my-new-art { background: rgba(139,92,246,.14); }
 .my-new-art svg { width: 34px; height: 34px; }
+
+/* Ma'lumot sahifalari: FAQ, shartlar, maxfiylik */
+.info { max-width: 760px; padding-top: 8px; }
+.info h2 { font-size: 18px; font-weight: 800; margin: 22px 0 8px; }
+.info p { font-size: 14.5px; line-height: 1.7; color: var(--text-2); }
+.info-meta { color: var(--text-3) !important; font-size: 13px !important; }
+.info-note { color: #fcd34d !important; font-weight: 600; font-size: 13px !important; background: rgba(250,204,21,.08); border: 1px solid rgba(250,204,21,.25); padding: 8px 12px; border-radius: var(--r-md); margin-bottom: 10px; }
+.info-links { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px !important; }
+.info-links a { color: var(--accent-3); }
+.faq { display: flex; flex-direction: column; gap: 8px; }
+.faq-item { border-radius: var(--r-md); background: var(--card); border: 1px solid var(--line); }
+.faq-item.open { border-color: rgba(167,139,250,.35); }
+.faq-item button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; color: var(--text); font-weight: 700; font-size: 14.5px; text-align: left; }
+.faq-item button span { color: var(--accent-3); font-size: 20px; line-height: 1; }
+.faq-item p { padding: 0 16px 16px; margin-top: -4px; }
+.info-cta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding: 18px 20px; border-radius: var(--r-lg); background: rgba(139,92,246,.1); border: 1px solid rgba(167,139,250,.3); }
+.info-cta b { color: var(--text); font-size: 16px; }
+.a-check a { color: var(--accent-3); text-decoration: underline; }

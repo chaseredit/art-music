@@ -7,16 +7,19 @@ import { Check, ChevronLeft, ChevronRight, Close, Disc, Plus } from '../componen
 import { GENRES, fmtTime } from '../data/api.js'
 import { LABEL } from '../data/label.js'
 import { addDist, loadDist, resubmitDist } from '../admin/store.js'
-import { currentAccount } from '../artist/accounts.js'
+import { currentAccount, useAccount } from '../artist/accounts.js'
 import { notify } from '../artist/notifications.js'
 import { inspectAudio, inspectImage, newFileKey, normalizeApp, putFile, qcRelease, useFileUrl } from '../dist/model.js'
 
 const STEPS = ['Ijodkor', 'Reliz', 'Treklar', 'Ulush va platformalar', 'Shartnoma', 'Tekshiruv']
 const TYPES = ['Singl', 'EP', 'Albom']
 const ROLES = ['Ijrochi', 'Feat ijrochi', 'Prodyuser', 'Kompozitor', 'Matn muallifi', 'Boshqa']
+const TERRITORIES = ['Butun dunyo', "Faqat O'zbekiston", 'MDH davlatlari']
+const draftKey = (accId) => `am.distdraft.${accId}`
+const tomorrow = () => new Date(Date.now() + 86400000).toISOString().slice(0, 10)
 const D = LABEL.distribution
 
-const emptyTrack = () => ({ uid: newFileKey('t'), title: '', fileKey: '', fileName: '', info: null, feat: '', isrc: '', explicit: false, instrumental: false, credits: { composer: '', lyricist: '', producer: '' } })
+const emptyTrack = () => ({ uid: newFileKey('t'), title: '', fileKey: '', fileName: '', info: null, feat: '', isrc: '', explicit: false, instrumental: false, lyrics: '', credits: { composer: '', lyricist: '', producer: '' } })
 
 function blank() {
   const acc = currentAccount()
@@ -24,8 +27,8 @@ function blank() {
   const year = new Date().getFullYear()
   return {
     name: acc?.name ?? '', alias: acc?.alias ?? '', phone: acc?.phone ?? '', email: acc?.email ?? '',
-    release: { title: '', type: 'Singl', genre: acc?.genre ?? GENRES[0].id, language: D.languages[0], releaseDate: '', upc: '', labelName: LABEL.name, pLine: `${year} ${LABEL.name}`, cLine: `${year} ${LABEL.name}` },
-    coverKey: '', coverInfo: null,
+    release: { title: '', type: 'Singl', genre: acc?.genre ?? GENRES[0].id, language: D.languages[0], releaseDate: '', upc: '', territory: TERRITORIES[0], labelName: LABEL.name, pLine: `${year} ${LABEL.name}`, cLine: `${year} ${LABEL.name}` },
+    coverKey: '', coverInfo: null, coverRules: false,
     tracks: [emptyTrack()],
     splits: [{ name: alias, role: 'Ijrochi', share: 100 }],
     platforms: [...D.platforms], contentId: true,
@@ -55,6 +58,7 @@ function stepErrors(step, f) {
     if (!r.title.trim()) e.title = 'Reliz nomini yozing'
     if (!r.releaseDate) e.releaseDate = 'Chiqish sanasini tanlang'
     if (!f.coverKey) e.cover = 'Muqovani yuklang'
+    if (!f.coverRules) e.coverRules = 'Muqova qoidalarini tasdiqlang'
   }
   if (step === 2) {
     f.tracks.forEach((t, i) => {
@@ -80,6 +84,7 @@ function stepErrors(step, f) {
 // ---------- 2-qadam: bitta trek ----------
 function TrackEditor({ t, i, count, errors, onChange, onRemove, onMove }) {
   const [busy, setBusy] = useState(false)
+  const preview = useFileUrl(t.fileKey)
   const set = (k, v) => onChange({ ...t, [k]: v })
   const setCredit = (k, v) => onChange({ ...t, credits: { ...t.credits, [k]: v } })
   const pick = async (file) => {
@@ -110,6 +115,7 @@ function TrackEditor({ t, i, count, errors, onChange, onRemove, onMove }) {
         ) : <><Plus /><b>Audio faylni tanlang</b><small>WAV 16/24-bit, 44.1 kHz tavsiya etiladi</small></>}
       </label>
       {errors[`t${i}file`] && <em className="studio-err">{errors[`t${i}file`]}</em>}
+      {preview && <audio className="dt-preview" controls preload="none" src={preview} key={preview} />}
       <div className="dist-grid">
         <Field label="Trek nomi *" error={errors[`t${i}title`]}><input value={t.title} onChange={(e) => set('title', e.target.value)} /></Field>
         <Field label="Feat. ijrochilar" hint="Vergul bilan"><input value={t.feat} onChange={(e) => set('feat', e.target.value)} /></Field>
@@ -118,6 +124,11 @@ function TrackEditor({ t, i, count, errors, onChange, onRemove, onMove }) {
         <Field label="Prodyuser"><input value={t.credits.producer} onChange={(e) => setCredit('producer', e.target.value)} /></Field>
         <Field label="ISRC" hint="Bo'lmasa bo'sh qoldiring — leybl beradi"><input value={t.isrc} onChange={(e) => set('isrc', e.target.value.toUpperCase())} placeholder="UZABC2600001" /></Field>
       </div>
+      {!t.instrumental && (
+        <Field label="Qo'shiq matni" hint="Ixtiyoriy — platformalarda (Apple Music, Spotify) matn sifatida chiqadi" wide>
+          <textarea rows={3} value={t.lyrics ?? ''} onChange={(e) => set('lyrics', e.target.value)} />
+        </Field>
+      )}
       <div className="dt-checks">
         <label className="a-check"><input type="checkbox" checked={t.explicit} onChange={(e) => set('explicit', e.target.checked)} /> 18+ (nomaqbul so'zlar)</label>
         <label className="a-check"><input type="checkbox" checked={t.instrumental} onChange={(e) => onChange({ ...t, instrumental: e.target.checked, credits: { ...t.credits, lyricist: e.target.checked ? '' : t.credits.lyricist } })} /> Instrumental (so'zsiz)</label>
@@ -159,8 +170,21 @@ export default function DistributionPage() {
     return a && ['new', 'needs_changes'].includes(a.status) ? normalizeApp(a) : null
   }, [editId])
 
-  const [step, setStep] = useState(0)
-  const [f, setF] = useState(() => (editing ? { ...blank(), ...editing, agreeTerms: false, agreeRights: false, signatureImg: '' } : blank()))
+  const account = useAccount()
+  const [step, setStep] = useState(() => {
+    if (editing || !account) return 0
+    try { return JSON.parse(localStorage.getItem(draftKey(account.id)))?.step ?? 0 } catch { return 0 }
+  })
+  const [draftRestored, setDraftRestored] = useState(false)
+  const [f, setF] = useState(() => {
+    if (editing) return { ...blank(), ...editing, agreeTerms: false, agreeRights: false, signatureImg: '' }
+    const acc = currentAccount()
+    try {
+      const d = acc && JSON.parse(localStorage.getItem(draftKey(acc.id)))
+      if (d?.f) { setTimeout(() => setDraftRestored(true)); return { ...blank(), ...d.f, release: { ...blank().release, ...d.f.release }, agreeTerms: false, agreeRights: false, signatureImg: '' } }
+    } catch { /* buzilgan qoralama */ }
+    return blank()
+  })
   const [errors, setErrors] = useState({})
   const [done, setDone] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -169,6 +193,22 @@ export default function DistributionPage() {
   const qcErrors = qc.filter((x) => x.level === 'error')
 
   useEffect(() => { document.querySelector('.main-scroll')?.scrollTo({ top: 0, behavior: 'smooth' }) }, [step])
+
+  // Qoralama: har o'zgarishda saqlanadi (imzo va roziliklarsiz) — keyin shu joydan davom etiladi
+  useEffect(() => {
+    if (editing || !account || done) return
+    const t = setTimeout(() => {
+      const { agreeTerms, agreeRights, signatureImg, ...rest } = f // eslint-disable-line no-unused-vars
+      try { localStorage.setItem(draftKey(account.id), JSON.stringify({ f: rest, step, savedAt: new Date().toISOString() })) } catch { /* */ }
+    }, 400)
+    return () => clearTimeout(t)
+  }, [f, step, editing, account, done])
+
+  const resetDraft = () => {
+    if (!confirm("Qoralama o'chirilsinmi? Kiritilgan ma'lumotlar yo'qoladi.")) return
+    try { localStorage.removeItem(draftKey(account.id)) } catch { /* */ }
+    setF(blank()); setStep(0); setErrors({}); setDraftRestored(false)
+  }
 
   const set = (k) => (e) => { const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value; setF((x) => ({ ...x, [k]: v })); setErrors((x) => ({ ...x, [k]: undefined })) }
   const setRel = (k) => (e) => { const v = e.target.value; setF((x) => ({ ...x, release: { ...x.release, [k]: v } })); setErrors((x) => ({ ...x, [k]: undefined })) }
@@ -189,11 +229,29 @@ export default function DistributionPage() {
     const data = { ...f, accountId: currentAccount()?.id ?? editing?.accountId ?? null, signedAt: new Date().toISOString(), releaseTitle: f.release.title }
     const rec = editing ? resubmitDist(editing.id, data) : addDist(data)
     if (rec.accountId) notify(rec.accountId, { type: 'dist', title: editing ? 'Ariza qayta yuborildi' : 'Ariza qabul qilindi 📨', text: `«${f.release.title}» — leybl ${D.reviewDays} ish kunida ko'rib chiqadi.`, link: '/studio/distribution' })
+    if (!editing && account) { try { localStorage.removeItem(draftKey(account.id)) } catch { /* */ } }
     setDone(rec)
     setBusy(false)
   }
 
   const download = async () => downloadContractPdf(doneRef.current.querySelector('.contract'), `Shartnoma-${done.id}.pdf`)
+
+  if (!account) {
+    return (
+      <div className="page">
+        <div className="empty dt-gate">
+          <Disc />
+          <b>Distributsiya uchun ijodkor akkaunti kerak</b>
+          <p>Akkaunt orqali arizangiz holatini kuzatasiz, shartnomani yuklab olasiz va daromadingizni ko'rasiz.</p>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center', marginTop: 6 }}>
+            <Link to="/signup?next=/distribution" className="btn btn-primary">Ro'yxatdan o'tish</Link>
+            <Link to="/login?next=/distribution" className="btn btn-ghost">Kirish</Link>
+          </div>
+          <p className="dt-gate-links"><Link to="/faq">Ko'p beriladigan savollar</Link> · <Link to="/terms">Foydalanish shartlari</Link></p>
+        </div>
+      </div>
+    )
+  }
 
   if (done) {
     return (
@@ -220,7 +278,8 @@ export default function DistributionPage() {
       <div className="dist-head">
         <span className="hero-eyebrow">{LABEL.name} distributsiyasi</span>
         <h1 className="page-title" style={{ margin: '6px 0 6px' }}>{editing ? `${editing.id} — tuzatish` : 'Relizingizni platformalarga chiqaring'}</h1>
-        {editing?.adminNote ? <p className="dt-note">Leybl izohi: {editing.adminNote}</p> : <p>Ariza to'ldiring, fayllarni yuklang, shartnomani imzolang — qolganini leybl qiladi.</p>}
+        {editing?.adminNote ? <p className="dt-note">Leybl izohi: {editing.adminNote}</p> : <p>Ariza to'ldiring, fayllarni yuklang, shartnomani imzolang — qolganini leybl qiladi. <Link to="/faq" className="dt-faq-link">Savollar bormi?</Link></p>}
+        {draftRestored && !editing && <p className="dt-draft">Saqlangan qoralama tiklandi. <button type="button" onClick={resetDraft}>Yangidan boshlash</button></p>}
       </div>
 
       <ol className="dist-steps">
@@ -249,10 +308,16 @@ export default function DistributionPage() {
               <Field label="Turi"><select value={r.type} onChange={setRel('type')}>{TYPES.map((t) => <option key={t}>{t}</option>)}</select></Field>
               <Field label="Janr"><select value={r.genre} onChange={setRel('genre')}>{GENRES.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}</select></Field>
               <Field label="Til"><select value={r.language} onChange={setRel('language')}>{D.languages.map((l) => <option key={l}>{l}</option>)}</select></Field>
-              <Field label="Chiqish sanasi *" error={errors.releaseDate} hint={`Kamida ${D.minLeadDays} kun keyin tavsiya etiladi`}><input value={r.releaseDate} onChange={setRel('releaseDate')} type="date" /></Field>
+              <Field label="Chiqish sanasi *" error={errors.releaseDate} hint={`Kamida ${D.minLeadDays} kun keyin tavsiya etiladi`}><input value={r.releaseDate} onChange={setRel('releaseDate')} type="date" min={tomorrow()} /></Field>
               <Field label="UPC" hint="Bo'lmasa bo'sh qoldiring — leybl beradi"><input value={r.upc} onChange={setRel('upc')} inputMode="numeric" /></Field>
+              <Field label="Tarqatish hududi"><select value={r.territory ?? TERRITORIES[0]} onChange={setRel('territory')}>{TERRITORIES.map((t) => <option key={t}>{t}</option>)}</select></Field>
               <Field label="℗ (ovoz yozuvi huquqi)"><input value={r.pLine} onChange={setRel('pLine')} /></Field>
               <Field label="© (muqova va reliz huquqi)"><input value={r.cLine} onChange={setRel('cLine')} /></Field>
+              <label className={`a-check${errors.coverRules ? ' err' : ''}`} style={{ gridColumn: '1 / -1' }}>
+                <input type="checkbox" checked={!!f.coverRules} onChange={set('coverRules')} />
+                Muqovada havola, QR kod, ijtimoiy tarmoq nomi, platforma logotipi va narx yo'q; rasm xira yoki cho'zilgan emas
+              </label>
+              {errors.coverRules && <em className="studio-err" style={{ gridColumn: '1 / -1' }}>{errors.coverRules}</em>}
             </div>
           </div>
         )}
@@ -304,7 +369,7 @@ export default function DistributionPage() {
           <>
             <div className="contract-box scrollbar"><Contract app={f} /></div>
             <div className="dist-agree">
-              <label className={`a-check${errors.agreeTerms ? ' err' : ''}`}><input type="checkbox" checked={f.agreeTerms} onChange={set('agreeTerms')} /> Shartnoma shartlarini o'qidim va roziman</label>
+              <label className={`a-check${errors.agreeTerms ? ' err' : ''}`}><input type="checkbox" checked={f.agreeTerms} onChange={set('agreeTerms')} /> <span>Shartnoma va <Link to="/terms" target="_blank">Foydalanish shartlari</Link>ni o'qidim, roziman</span></label>
               <label className={`a-check${errors.agreeRights ? ' err' : ''}`}><input type="checkbox" checked={f.agreeRights} onChange={set('agreeRights')} /> Relizdagi musiqa, matn va muqova huquqlari menga tegishli (yoki ruxsatim bor)</label>
               <div className="field">
                 <span>Elektron imzo *</span>
@@ -323,7 +388,7 @@ export default function DistributionPage() {
             <dl className="dist-summary-dl">
               <dt>Reliz</dt><dd>{r.title} · {r.type} · {GENRES.find((g) => g.id === r.genre)?.name} · {r.language}</dd>
               <dt>Ijodkor</dt><dd>{f.alias || f.name}</dd>
-              <dt>Chiqish sanasi</dt><dd>{r.releaseDate}</dd>
+              <dt>Chiqish sanasi</dt><dd>{r.releaseDate} · {r.territory ?? TERRITORIES[0]}</dd>
               <dt>Treklar</dt><dd>{f.tracks.map((t, i) => `${i + 1}. ${t.title}${t.info?.duration ? ` (${fmtTime(t.info.duration)})` : ''}`).join(' · ')}</dd>
               <dt>Ulushlar</dt><dd>{f.splits.map((s) => `${s.name} ${s.share}%`).join(' · ')}</dd>
               <dt>Platformalar</dt><dd>{f.platforms.length} ta{f.contentId ? ' + YouTube Content ID' : ''}</dd>
