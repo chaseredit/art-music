@@ -1,79 +1,3018 @@
 [
   {
-    "file": "Мот_Как_к_себе_домой_LA_LA_LA_LA_Премьера_трека_2019.m4a",
-    "title": "Как к себе домой (LA LA LA LA)",
-    "artist": "Мот",
-    "genre": "rap",
-    "duration": 159
-  },
-  {
-    "file": "AGA-XUSHLA-MANI.m4a",
-    "title": "Aga Xushla Mani",
-    "artist": "Art Music",
-    "genre": "uzpop",
-    "duration": 158
-  },
-  {
-    "file": "ATENTO-SLOWED-Leoseven-ARXF-BRAZILIAN-PHONK.m4a",
-    "title": "Atento (Slowed)",
-    "artist": "Leoseven, ARXF",
+    "file": "avelio-cuore-spezzato.m4a",
+    "title": "Cuore Spezzato",
+    "artist": "AVELIO",
     "genre": "electronic",
-    "duration": 100
+    "album": "AVELIO",
+    "duration": 199
   },
   {
-    "file": "BAILANDO-SLOWED.m4a",
-    "title": "Bailando (Slowed)",
-    "artist": "Art Music",
+    "file": "avelio-cuore-sul-mare.m4a",
+    "title": "Cuore sul Mare",
+    "artist": "AVELIO",
     "genre": "electronic",
-    "duration": 98
+    "album": "AVELIO",
+    "duration": 224
   },
   {
-    "file": "bxkq-LUZ-ROJA-Slowed-Official-Audio.m4a",
-    "title": "Luz Roja (Slowed)",
-    "artist": "bxkq",
+    "file": "avelio-dolce-vita-dreams.m4a",
+    "title": "Dolce Vita Dreams",
+    "artist": "AVELIO",
     "genre": "electronic",
-    "duration": 123
+    "album": "AVELIO",
+    "duration": 250
   },
   {
-    "file": "Flame-Runner-Jxndro-Pasos-De-Fuego-Ultra-Slowed.m4a",
-    "title": "Pasos De Fuego (Ultra Slowed)",
-    "artist": "Flame Runner, Jxndro",
+    "file": "avelio-l-ultimo-bacio.m4a",
+    "title": "L'Ultimo Bacio",
+    "artist": "AVELIO",
     "genre": "electronic",
-    "duration": 132
+    "album": "AVELIO",
+    "duration": 222
   },
   {
-    "file": "Funk-Destravado-Ultra-Slowed.m4a",
-    "title": "Funk Destravado (Ultra Slowed)",
-    "artist": "Art Music",
+    "file": "avelio-la-brezza-del-cuore.m4a",
+    "title": "La Brezza del Cuore",
+    "artist": "AVELIO",
     "genre": "electronic",
+    "album": "AVELIO",
+    "duration": 232
+  },
+  {
+    "file": "avelio-onde-di-luce.m4a",
+    "title": "Onde di Luce",
+    "artist": "AVELIO",
+    "genre": "electronic",
+    "album": "AVELIO",
+    "duration": 242
+  },
+  {
+    "file": "avelio-per-sempre.m4a",
+    "title": "Per Sempre",
+    "artist": "AVELIO",
+    "genre": "electronic",
+    "album": "AVELIO",
+    "duration": 225
+  },
+  {
+    "file": "avelio-resta-con-me.m4a",
+    "title": "Resta Con Me",
+    "artist": "AVELIO",
+    "genre": "electronic",
+    "album": "AVELIO",
+    "duration": 220
+  },
+  {
+    "file": "avelio-senza-te.m4a",
+    "title": "Senza Te",
+    "artist": "AVELIO",
+    "genre": "electronic",
+    "album": "AVELIO",
+    "duration": 188
+  },
+  {
+    "file": "avelio-sotto-il-sole.m4a",
+    "title": "Sotto Il Sole",
+    "artist": "AVELIO",
+    "genre": "electronic",
+    "album": "AVELIO",
+    "duration": 236
+  },
+  {
+    "file": "avelio-ti-aspettero.m4a",
+    "title": "Ti Aspetterò",
+    "artist": "AVELIO",
+    "genre": "electronic",
+    "album": "AVELIO",
+    "duration": 241
+  },
+  {
+    "file": "avelio-tra-cielo-e-mare.m4a",
+    "title": "Tra Cielo e Mare",
+    "artist": "AVELIO",
+    "genre": "electronic",
+    "album": "AVELIO",
+    "duration": 232
+  },
+  {
+    "file": "avelio-ultimo-respiro.m4a",
+    "title": "Ultimo Respiro",
+    "artist": "AVELIO",
+    "genre": "electronic",
+    "album": "AVELIO",
+    "duration": 194
+  },
+  {
+    "file": "azaar-forgive-me.m4a",
+    "title": "Forgive Me",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 268
+  },
+  {
+    "file": "azaar-remix.m4a",
+    "title": "Плакала По Ночам (Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 348
+  },
+  {
+    "file": "azaar-all-the-things-you.m4a",
+    "title": "All the things you",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 333
+  },
+  {
+    "file": "azaar-angels.m4a",
+    "title": "Angels",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 261
+  },
+  {
+    "file": "azaar-arabic-system-remix.m4a",
+    "title": "Arabic System (Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 470
+  },
+  {
+    "file": "azaar-away.m4a",
+    "title": "Away",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 331
+  },
+  {
+    "file": "azaar-believe-in-yourself.m4a",
+    "title": "Believe in yourself",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 386
+  },
+  {
+    "file": "azaar-bilionera-remix.m4a",
+    "title": "Bilionera (Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 227
+  },
+  {
+    "file": "azaar-brooklyn.m4a",
+    "title": "Brooklyn",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 353
+  },
+  {
+    "file": "azaar-canada.m4a",
+    "title": "Canada",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 468
+  },
+  {
+    "file": "azaar-come-one.m4a",
+    "title": "Come One",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 435
+  },
+  {
+    "file": "azaar-cry-now.m4a",
+    "title": "Cry Now",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 208
+  },
+  {
+    "file": "azaar-dido-remix.m4a",
+    "title": "Dido (Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 237
+  },
+  {
+    "file": "azaar-diyara.m4a",
+    "title": "Diyara",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 369
+  },
+  {
+    "file": "azaar-dolphin-fountain-remix.m4a",
+    "title": "Dolphin fountain (Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 203
+  },
+  {
+    "file": "azaar-duydumki-bensiz-remix.m4a",
+    "title": "Duydumki Bensiz (Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 427
+  },
+  {
+    "file": "azaar-emotions.m4a",
+    "title": "Emotions",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 412
+  },
+  {
+    "file": "azaar-enjoy.m4a",
+    "title": "Enjoy",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 341
+  },
+  {
+    "file": "azaar-enta-eih-remix.m4a",
+    "title": "Enta Eih (Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 257
+  },
+  {
+    "file": "azaar-git-diyemem-remix.m4a",
+    "title": "Git diyemem (Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 370
+  },
+  {
+    "file": "azaar-go-away-remix.m4a",
+    "title": "Go Away (Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 432
+  },
+  {
+    "file": "azaar-good-day-oriental-reggae.m4a",
+    "title": "Good day (Oriental Reggae)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 177
+  },
+  {
+    "file": "azaar-goodness.m4a",
+    "title": "Goodness",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 334
+  },
+  {
+    "file": "azaar-goodness-2.m4a",
+    "title": "Goodness 2",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 266
+  },
+  {
+    "file": "azaar-i-feel-you.m4a",
+    "title": "I feel you",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 386
+  },
+  {
+    "file": "azaar-i-gave-up-hope.m4a",
+    "title": "I gave up hope",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 310
+  },
+  {
+    "file": "azaar-kalbim-remix.m4a",
+    "title": "Kalbim (Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 412
+  },
+  {
+    "file": "azaar-leylayim-ben-sana-remix-minus.m4a",
+    "title": "Leylayim Ben Sana (Remix) (Minus)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 465
+  },
+  {
+    "file": "azaar-mama-eh-remix.m4a",
+    "title": "Mama Eh (Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 290
+  },
+  {
+    "file": "azaar-my-uzbekistan.m4a",
+    "title": "My Uzbekistan",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 370
+  },
+  {
+    "file": "azaar-na-na-na.m4a",
+    "title": "Na Na Na",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 501
+  },
+  {
+    "file": "azaar-nazli.m4a",
+    "title": "Nazli",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 409
+  },
+  {
+    "file": "azaar-no-love-remix.m4a",
+    "title": "No Love (Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 194
+  },
+  {
+    "file": "azaar-not-afraid.m4a",
+    "title": "Not afraid",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 253
+  },
+  {
+    "file": "azaar-one-the-edge.m4a",
+    "title": "One The Edge",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 261
+  },
+  {
+    "file": "azaar-rabiya.m4a",
+    "title": "Rabiya",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 386
+  },
+  {
+    "file": "azaar-relax.m4a",
+    "title": "Relax",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 466
+  },
+  {
+    "file": "azaar-remember-me.m4a",
+    "title": "Remember Me",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 318
+  },
+  {
+    "file": "azaar-sad-violin.m4a",
+    "title": "Sad Violin",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 235
+  },
+  {
+    "file": "azaar-seconds-remix.m4a",
+    "title": "Seconds (Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 197
+  },
+  {
+    "file": "azaar-sevmisham-remix.m4a",
+    "title": "Sevmisham (Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 486
+  },
+  {
+    "file": "azaar-sick-of-your-smile.m4a",
+    "title": "Sick of your smile",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 304
+  },
+  {
+    "file": "azaar-sky.m4a",
+    "title": "Sky",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 352
+  },
+  {
+    "file": "azaar-the-businnes-remix.m4a",
+    "title": "The Businnes (Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 357
+  },
+  {
+    "file": "azaar-unut-beni.m4a",
+    "title": "Unut Beni",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 389
+  },
+  {
+    "file": "azaar-yalan.m4a",
+    "title": "Yalan",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 409
+  },
+  {
+    "file": "azaar-yandim.m4a",
+    "title": "Yandim",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 370
+  },
+  {
+    "file": "azaar-you-are-strong.m4a",
+    "title": "You are strong",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 432
+  },
+  {
+    "file": "azaar-zamanla-remix.m4a",
+    "title": "Zamanla (Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 437
+  },
+  {
+    "file": "azaar-zerda.m4a",
+    "title": "Zerda",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 353
+  },
+  {
+    "file": "azaar-zhurek-remix.m4a",
+    "title": "Zhurek (Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 219
+  },
+  {
+    "file": "azaar-bam-bara.m4a",
+    "title": "Bam Bara",
+    "artist": "AZAAR, KEEXO",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 406
+  },
+  {
+    "file": "azaar-budapesht.m4a",
+    "title": "Budapesht",
+    "artist": "AZAAR, NAARA",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 453
+  },
+  {
+    "file": "azaar-flow-gangster-music.m4a",
+    "title": "Flow Gangster Music",
+    "artist": "AZAAR, NAARA",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 250
+  },
+  {
+    "file": "azaar-gravity.m4a",
+    "title": "Gravity",
+    "artist": "AZAAR, NAARA",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 253
+  },
+  {
+    "file": "azaar-lets-fly.m4a",
+    "title": "Lets Fly",
+    "artist": "AZAAR, NAARA",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 513
+  },
+  {
+    "file": "azaar-shake.m4a",
+    "title": "Shake",
+    "artist": "AZAAR, NAARA",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 389
+  },
+  {
+    "file": "azaar-watch-me.m4a",
+    "title": "Watch Me",
+    "artist": "AZAAR, NAARA",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 326
+  },
+  {
+    "file": "azaar-what-s-up.m4a",
+    "title": "What's Up",
+    "artist": "AZAAR, NAARA",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 410
+  },
+  {
+    "file": "azaar-work.m4a",
+    "title": "Work",
+    "artist": "AZAAR, NAARA",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 310
+  },
+  {
+    "file": "azaar-dinem.m4a",
+    "title": "Dinem",
+    "artist": "AZAAR, RONA",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 490
+  },
+  {
+    "file": "azaar-in-my-mind.m4a",
+    "title": "In My Mind",
+    "artist": "AZAAR, RONA",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 389
+  },
+  {
+    "file": "azaar-lie.m4a",
+    "title": "Lie",
+    "artist": "AZAAR, RONA",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 519
+  },
+  {
+    "file": "azaar-balkan.m4a",
+    "title": "Balkan",
+    "artist": "AZAAR, NAARA",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 478
+  },
+  {
+    "file": "azaar-hugs-remix.m4a",
+    "title": "Hugs (Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 298
+  },
+  {
+    "file": "azaar-hozan-hamid-haware-leyla-azaar-remix.m4a",
+    "title": "Hozan Hamid — Haware Leyla (AZAAR Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 444
+  },
+  {
+    "file": "azaar-janaga-azaar-remix.m4a",
+    "title": "Janaga — Удали Забудб Уходи (AZAAR Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 276
+  },
+  {
+    "file": "azaar-mawjouaa-galbi-azaar-remix.m4a",
+    "title": "Mawjouaa Galbi (AZAAR Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 285
+  },
+  {
+    "file": "azaar-poland.m4a",
+    "title": "Poland",
+    "artist": "AZAAR, NAARA",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 290
+  },
+  {
+    "file": "azaar-rafat-rafat-azaar-remix.m4a",
+    "title": "Rafat Rafat (AZAAR Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 189
+  },
+  {
+    "file": "azaar-se-bira-bu-havada-azaar-remix.m4a",
+    "title": "Se Bira — Bu Havada (AZAAR Remix)",
+    "artist": "AZAAR",
+    "genre": "electronic",
+    "album": "AZAAR",
+    "duration": 287
+  },
+  {
+    "file": "elira-heart.m4a",
+    "title": "HEART",
+    "artist": "ELIRA",
+    "genre": "electronic",
+    "album": "ELIRA",
+    "duration": 299
+  },
+  {
+    "file": "elira-butterfly-heart.m4a",
+    "title": "BUTTERFLY HEART",
+    "artist": "ELIRA",
+    "genre": "electronic",
+    "album": "ELIRA",
+    "duration": 270
+  },
+  {
+    "file": "elira-undertow.m4a",
+    "title": "UNDERTOW",
+    "artist": "ELIRA",
+    "genre": "electronic",
+    "album": "ELIRA",
+    "duration": 244
+  },
+  {
+    "file": "elno-remix.m4a",
+    "title": "На Грани (Remix)",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 184
+  },
+  {
+    "file": "elno-autumn.m4a",
+    "title": "Autumn",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 252
+  },
+  {
+    "file": "elno-ayda.m4a",
+    "title": "Ayda",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 183
+  },
+  {
+    "file": "elno-aylin.m4a",
+    "title": "Aylin",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 218
+  },
+  {
+    "file": "elno-ben-oldum-mix.m4a",
+    "title": "Ben Oldum (Mix)",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 205
+  },
+  {
+    "file": "elno-ben-oldum.m4a",
+    "title": "Ben Oldum",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 201
+  },
+  {
+    "file": "elno-black-coffee-afro-house.m4a",
+    "title": "Black Coffee (Afro House)",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 203
+  },
+  {
+    "file": "elno-breadth.m4a",
+    "title": "Breadth",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 219
+  },
+  {
+    "file": "elno-camelia.m4a",
+    "title": "Camelia",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 198
+  },
+  {
+    "file": "elno-come.m4a",
+    "title": "Come",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 220
+  },
+  {
+    "file": "elno-damla.m4a",
+    "title": "Damla",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 216
+  },
+  {
+    "file": "elno-down.m4a",
+    "title": "Down",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 178
+  },
+  {
+    "file": "elno-dream.m4a",
+    "title": "Dream",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 220
+  },
+  {
+    "file": "elno-endless.m4a",
+    "title": "Endless",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 208
+  },
+  {
+    "file": "elno-et-si-tu-n-existais-pas-remix.m4a",
+    "title": "Et si tu n'existais pas (Remix)",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 224
+  },
+  {
+    "file": "elno-euphoria.m4a",
+    "title": "Euphoria",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 205
+  },
+  {
+    "file": "elno-feriya.m4a",
+    "title": "Feriya",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 207
+  },
+  {
+    "file": "elno-for-you.m4a",
+    "title": "For You",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 186
+  },
+  {
+    "file": "elno-globs.m4a",
+    "title": "Globs",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 214
+  },
+  {
+    "file": "elno-gulgun.m4a",
+    "title": "Gulgun",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 206
+  },
+  {
+    "file": "elno-havana.m4a",
+    "title": "Havana",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 207
+  },
+  {
+    "file": "elno-help-me.m4a",
+    "title": "Help Me",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 202
+  },
+  {
+    "file": "elno-hope.m4a",
+    "title": "Hope",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 216
+  },
+  {
+    "file": "elno-istedim-deep-house-2024.m4a",
+    "title": "ISTEDIM (DEEP HOUSE 2024)",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 251
+  },
+  {
+    "file": "elno-laberind.m4a",
+    "title": "Laberind",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 199
+  },
+  {
+    "file": "elno-lale.m4a",
+    "title": "Lale",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 201
+  },
+  {
+    "file": "elno-last-night.m4a",
+    "title": "Last Night",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 203
+  },
+  {
+    "file": "elno-left-me.m4a",
+    "title": "Left Me",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 211
+  },
+  {
+    "file": "elno-mady-remix-minus.m4a",
+    "title": "MADY (Remix) (Minus)",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 181
+  },
+  {
+    "file": "elno-mady-remix.m4a",
+    "title": "MADY (Remix)",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 177
+  },
+  {
+    "file": "elno-mantana.m4a",
+    "title": "Mantana",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 215
+  },
+  {
+    "file": "elno-moments.m4a",
+    "title": "Moments",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 201
+  },
+  {
+    "file": "elno-mood.m4a",
+    "title": "Mood",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 214
+  },
+  {
+    "file": "elno-motive.m4a",
+    "title": "Motive",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 232
+  },
+  {
+    "file": "elno-my-dear.m4a",
+    "title": "My dear",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 231
+  },
+  {
+    "file": "elno-my-istanbul.m4a",
+    "title": "My Istanbul",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 236
+  },
+  {
+    "file": "elno-one-time.m4a",
+    "title": "One time",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 186
+  },
+  {
+    "file": "elno-ontem.m4a",
+    "title": "Ontem",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 209
+  },
+  {
+    "file": "elno-rainy-day.m4a",
+    "title": "Rainy day",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 224
+  },
+  {
+    "file": "elno-ride-it-remix.m4a",
+    "title": "Ride It (Remix)",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 160
+  },
+  {
+    "file": "elno-roe.m4a",
+    "title": "Roe",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 200
+  },
+  {
+    "file": "elno-sofia.m4a",
+    "title": "Sofía",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
     "duration": 169
   },
   {
-    "file": "Magic-Mamaliga.m4a",
-    "title": "Magic Mamaliga",
-    "artist": "Art Music",
+    "file": "elno-sorry-emotional-deep.m4a",
+    "title": "Sorry (Emotional Deep)",
+    "artist": "ELNO",
     "genre": "electronic",
-    "duration": 131
+    "album": "ELNO",
+    "duration": 198
   },
   {
-    "file": "Sad_Oriental_Boom_Bap_Type_Beat_2025_Küsüb_Getdi_Oriental_Bo.m4a",
-    "title": "Küsüb Getdi",
-    "artist": "Art Music",
+    "file": "elno-stereo-love.m4a",
+    "title": "Stereo Love",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 173
+  },
+  {
+    "file": "elno-sweet-dream-emotional-mix.m4a",
+    "title": "Sweet Dream (Emotional mix)",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 206
+  },
+  {
+    "file": "elno-swim.m4a",
+    "title": "Swim",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 209
+  },
+  {
+    "file": "elno-you.m4a",
+    "title": "You",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 196
+  },
+  {
+    "file": "elno-you-story-emotional-mix.m4a",
+    "title": "You Story (Emotional mix)",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 209
+  },
+  {
+    "file": "elno-night-lovell-polozhenie-elno-remix.m4a",
+    "title": "Night Lovell — Polozhenie (ELNO Remix)",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 197
+  },
+  {
+    "file": "elno-tayna-si-ai-elno-remix.m4a",
+    "title": "Tayna — Si Ai (ELNO Remix)",
+    "artist": "ELNO",
+    "genre": "electronic",
+    "album": "ELNO",
+    "duration": 167
+  },
+  {
+    "file": "ethnoman-kalbim-sende.m4a",
+    "title": "Kalbim Sende",
+    "artist": "EthnoMan",
+    "genre": "electronic",
+    "album": "EthnoMan",
+    "duration": 214
+  },
+  {
+    "file": "ethnoman-bir-kez-gel.m4a",
+    "title": "Bir Kez Gel",
+    "artist": "EthnoMan",
+    "genre": "electronic",
+    "album": "EthnoMan",
+    "duration": 165
+  },
+  {
+    "file": "ethnoman-deli-ettin.m4a",
+    "title": "Deli Ettin",
+    "artist": "EthnoMan",
+    "genre": "electronic",
+    "album": "EthnoMan",
+    "duration": 199
+  },
+  {
+    "file": "ethnoman-icimde-sen.m4a",
+    "title": "İçimde Sen",
+    "artist": "EthnoMan",
+    "genre": "electronic",
+    "album": "EthnoMan",
+    "duration": 245
+  },
+  {
+    "file": "ethnoman-kandin.m4a",
+    "title": "Kandin",
+    "artist": "EthnoMan",
+    "genre": "electronic",
+    "album": "EthnoMan",
+    "duration": 279
+  },
+  {
+    "file": "ethnoman-sessiz-gece.m4a",
+    "title": "Sessiz Gece",
+    "artist": "EthnoMan",
+    "genre": "electronic",
+    "album": "EthnoMan",
+    "duration": 205
+  },
+  {
+    "file": "ethnoman-sessiz-kalb.m4a",
+    "title": "Sessiz Kalb",
+    "artist": "EthnoMan",
+    "genre": "electronic",
+    "album": "EthnoMan",
+    "duration": 182
+  },
+  {
+    "file": "ethnoman-tutuldum-sana.m4a",
+    "title": "Tutuldum Sana",
+    "artist": "EthnoMan",
+    "genre": "electronic",
+    "album": "EthnoMan",
+    "duration": 118
+  },
+  {
+    "file": "ethnoman-yaln-zl-k.m4a",
+    "title": "Yalnızlık",
+    "artist": "EthnoMan",
+    "genre": "electronic",
+    "album": "EthnoMan",
+    "duration": 181
+  },
+  {
+    "file": "ethnoman-yollar-na-dustum.m4a",
+    "title": "Yollarına Düştüm",
+    "artist": "EthnoMan",
+    "genre": "electronic",
+    "album": "EthnoMan",
+    "duration": 192
+  },
+  {
+    "file": "fr-music-fr-music-remix.m4a",
+    "title": "Юрий Шатунов — Седая ночь (FR MUSIC Remix)",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 188
+  },
+  {
+    "file": "fr-music-azmeer-say-my-name.m4a",
+    "title": "AZMEER — Say My Name",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 215
+  },
+  {
+    "file": "fr-music-bones-loosescrew-fr-music-remix.m4a",
+    "title": "Bones — LooseScrew (FR MUSIC Remix)",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 181
+  },
+  {
+    "file": "fr-music-bones-timberlake-fr-music-remix.m4a",
+    "title": "Bones — Timberlake (FR MUSIC Remix)",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 159
+  },
+  {
+    "file": "fr-music-elman-trida-fr-music-remix.m4a",
+    "title": "ELMAN & TRIDA — Молю (FR MUSIC Remix)",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 163
+  },
+  {
+    "file": "fr-music-elman-mona-andro-toni-zari-fr-music-remix.m4a",
+    "title": "ELMAN, MONA, ANDRO, TONI — ZARI (FR MUSIC Remix)",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 161
+  },
+  {
+    "file": "fr-music-elyanna-enta-eih-fr-music-remix.m4a",
+    "title": "Elyanna — Enta Eih (FR MUSIC Remix)",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 145
+  },
+  {
+    "file": "fr-music-instrumental.m4a",
+    "title": "Доля Воровская Instrumental",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 150
+  },
+  {
+    "file": "fr-music-alone-in-dubai.m4a",
+    "title": "Alone in Dubai",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 173
+  },
+  {
+    "file": "fr-music-amor-mi-o-remix.m4a",
+    "title": "AMOR MI O (Remix)",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 194
+  },
+  {
+    "file": "fr-music-cruise-105.m4a",
+    "title": "CRUISE 105",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 176
+  },
+  {
+    "file": "fr-music-deep-nights.m4a",
+    "title": "Deep Nights",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 174
+  },
+  {
+    "file": "fr-music-dilam-mesuzad.m4a",
+    "title": "DILAM MESUZAD",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 163
+  },
+  {
+    "file": "fr-music-horizon.m4a",
+    "title": "HORIZON",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 174
+  },
+  {
+    "file": "fr-music-jaguar.m4a",
+    "title": "JAGUAR",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 140
+  },
+  {
+    "file": "fr-music-la-ansak.m4a",
+    "title": "La Ansak",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 158
+  },
+  {
+    "file": "fr-music-luna.m4a",
+    "title": "LUNA",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 206
+  },
+  {
+    "file": "fr-music-maria.m4a",
+    "title": "MARIA",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 211
+  },
+  {
+    "file": "fr-music-my-rules.m4a",
+    "title": "My Rules",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 170
+  },
+  {
+    "file": "fr-music-no-way-back.m4a",
+    "title": "No Way Back",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 237
+  },
+  {
+    "file": "fr-music-trauma.m4a",
+    "title": "TRAUMA",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 210
+  },
+  {
+    "file": "fr-music-voiceless-goodbye.m4a",
+    "title": "Voiceless Goodbye",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 194
+  },
+  {
+    "file": "fr-music-wtf.m4a",
+    "title": "WTF",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 155
+  },
+  {
+    "file": "fr-music-ask-m-z-unuttun.m4a",
+    "title": "Aşkımızı Unuttun",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 178
+  },
+  {
+    "file": "fr-music-belalim-broken-heart.m4a",
+    "title": "BELALIM Broken Heart",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 169
+  },
+  {
+    "file": "fr-music-fuck-the-fake.m4a",
+    "title": "Fuck The Fake",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 154
+  },
+  {
+    "file": "fr-music-no-phobia.m4a",
+    "title": "NO PHOBIA",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 151
+  },
+  {
+    "file": "fr-music-haneen-elshater-sayidat-qalbi-fr-music-remix.m4a",
+    "title": "Haneen Elshater — Sayidat Qalbi (FR MUSIC Remix)",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 177
+  },
+  {
+    "file": "fr-music-jah-khalib-leyla-fr-music-remix.m4a",
+    "title": "Jah Khalib — Leyla (FR MUSIC Remix)",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 163
+  },
+  {
+    "file": "fr-music-jah-khalib-medina-fr-music-remix.m4a",
+    "title": "Jah Khalib — Medina (FR MUSIC Remix)",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 180
+  },
+  {
+    "file": "fr-music-jaman-t-alaya-fr-music-remix.m4a",
+    "title": "Jaman T — Alaya (FR MUSIC Remix)",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 179
+  },
+  {
+    "file": "fr-music-mona-fr-music-remix.m4a",
+    "title": "MONA — Иордан (FR MUSIC Remix)",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 155
+  },
+  {
+    "file": "fr-music-soul-adios-fr-music-remix.m4a",
+    "title": "SOUL — ADIOS (FR MUSIC Remix)",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 196
+  },
+  {
+    "file": "fr-music-tayna-johnny-fr-music-remix.m4a",
+    "title": "TAYNA — JOHNNY (FR MUSIC Remix)",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 177
+  },
+  {
+    "file": "fr-music-toni-andro-tuman-fr-music-remix.m4a",
+    "title": "Toni Andro — Tuman (FR MUSIC Remix)",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 188
+  },
+  {
+    "file": "fr-music-v-x-v-prince-x-de-lacure-fr-music-remix.m4a",
+    "title": "V $ X V PRiNCE x DE LACURE — СУ (FR MUSIC Remix)",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 175
+  },
+  {
+    "file": "fr-music-xcho-uydu-fr-music-remix.m4a",
+    "title": "XCHO — UYDU (FR MUSIC Remix)",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 258
+  },
+  {
+    "file": "fr-music-zakhid-cold-inside.m4a",
+    "title": "Zakhid — Cold Inside",
+    "artist": "FR MUSIC",
+    "genre": "electronic",
+    "album": "FR MUSIC",
+    "duration": 143
+  },
+  {
+    "file": "halid-trek.m4a",
+    "title": "Базовый минимум",
+    "artist": "Halid",
+    "genre": "estrada",
+    "album": "Halid",
+    "duration": 203
+  },
+  {
+    "file": "halid-trek-2.m4a",
+    "title": "Давай-давай",
+    "artist": "Halid",
+    "genre": "estrada",
+    "album": "Halid",
+    "duration": 160
+  },
+  {
+    "file": "halid-trek-3.m4a",
+    "title": "Поехали со мной",
+    "artist": "Halid",
+    "genre": "estrada",
+    "album": "Halid",
+    "duration": 203
+  },
+  {
+    "file": "halid-trek-4.m4a",
+    "title": "Я — проблема",
+    "artist": "Halid",
+    "genre": "estrada",
+    "album": "Halid",
+    "duration": 181
+  },
+  {
+    "file": "mzeed-no-escape.m4a",
+    "title": "No Escape",
+    "artist": "MZEED",
+    "genre": "electronic",
+    "album": "MZEED",
+    "duration": 189
+  },
+  {
+    "file": "mzeel-gone.m4a",
+    "title": "Gone",
+    "artist": "MZEEL, De Armas",
+    "genre": "electronic",
+    "album": "MZEEL",
+    "duration": 185
+  },
+  {
+    "file": "mzeel-eyes-on-me-mzeel-remix.m4a",
+    "title": "Eyes On Me (MZEEL Remix)",
+    "artist": "MZEEL",
+    "genre": "electronic",
+    "album": "MZEEL",
+    "duration": 205
+  },
+  {
+    "file": "mzeel-eternal.m4a",
+    "title": "Eternal",
+    "artist": "MZEEL",
+    "genre": "electronic",
+    "album": "MZEEL",
+    "duration": 439
+  },
+  {
+    "file": "no-name-still-in-my-dreams.m4a",
+    "title": "Still In My Dreams",
+    "artist": "No Name",
+    "genre": "electronic",
+    "album": "No Name",
+    "duration": 200
+  },
+  {
+    "file": "norvix-alone.m4a",
+    "title": "Alone",
+    "artist": "NORVIX",
+    "genre": "electronic",
+    "album": "NORVIX",
+    "duration": 173
+  },
+  {
+    "file": "norvix-riding-shadows.m4a",
+    "title": "Riding Shadows",
+    "artist": "NORVIX",
+    "genre": "electronic",
+    "album": "NORVIX",
+    "duration": 197
+  },
+  {
+    "file": "norvix-ta-ta-ta.m4a",
+    "title": "Ta Ta Ta",
+    "artist": "NORVIX",
+    "genre": "electronic",
+    "album": "NORVIX",
+    "duration": 133
+  },
+  {
+    "file": "norvix-toma-toma.m4a",
+    "title": "Toma Toma",
+    "artist": "NORVIX",
+    "genre": "electronic",
+    "album": "NORVIX",
+    "duration": 128
+  },
+  {
+    "file": "nuvex-mr-millionaire.m4a",
+    "title": "Mr Millionaire",
+    "artist": "NUVEX",
+    "genre": "electronic",
+    "album": "NUVEX",
+    "duration": 218
+  },
+  {
+    "file": "nuvex-bad-boy.m4a",
+    "title": "Bad Boy",
+    "artist": "NUVEX",
+    "genre": "electronic",
+    "album": "NUVEX",
+    "duration": 208
+  },
+  {
+    "file": "nuvex-big-prince.m4a",
+    "title": "Big Prince",
+    "artist": "NUVEX",
+    "genre": "electronic",
+    "album": "NUVEX",
+    "duration": 479
+  },
+  {
+    "file": "nuvex-dance-monkey.m4a",
+    "title": "Dance Monkey",
+    "artist": "NUVEX",
+    "genre": "electronic",
+    "album": "NUVEX",
+    "duration": 166
+  },
+  {
+    "file": "nuvex-gladiator.m4a",
+    "title": "Gladiator",
+    "artist": "NUVEX",
+    "genre": "electronic",
+    "album": "NUVEX",
+    "duration": 193
+  },
+  {
+    "file": "nuvex-hands-up.m4a",
+    "title": "Hands Up",
+    "artist": "NUVEX",
+    "genre": "electronic",
+    "album": "NUVEX",
+    "duration": 192
+  },
+  {
+    "file": "nuvex-i-like-to-move-it.m4a",
+    "title": "I Like To Move It",
+    "artist": "NUVEX",
+    "genre": "electronic",
+    "album": "NUVEX",
+    "duration": 157
+  },
+  {
+    "file": "nuvex-maniac.m4a",
+    "title": "Maniac",
+    "artist": "NUVEX",
+    "genre": "electronic",
+    "album": "NUVEX",
+    "duration": 170
+  },
+  {
+    "file": "nuvex-monster-bass.m4a",
+    "title": "Monster Bass",
+    "artist": "NUVEX",
+    "genre": "electronic",
+    "album": "NUVEX",
+    "duration": 144
+  },
+  {
+    "file": "nuvex-night-vibes.m4a",
+    "title": "Night Vibes",
+    "artist": "NUVEX",
+    "genre": "electronic",
+    "album": "NUVEX",
+    "duration": 214
+  },
+  {
+    "file": "nuvex-panterra.m4a",
+    "title": "Panterra",
+    "artist": "NUVEX",
+    "genre": "electronic",
+    "album": "NUVEX",
+    "duration": 208
+  },
+  {
+    "file": "nuvex-ragga-clap.m4a",
+    "title": "Ragga Clap",
+    "artist": "NUVEX",
+    "genre": "electronic",
+    "album": "NUVEX",
+    "duration": 129
+  },
+  {
+    "file": "nuvex-ride-it.m4a",
+    "title": "Ride It",
+    "artist": "NUVEX",
+    "genre": "electronic",
+    "album": "NUVEX",
+    "duration": 175
+  },
+  {
+    "file": "nuvex-shake-it.m4a",
+    "title": "Shake It",
+    "artist": "NUVEX",
+    "genre": "electronic",
+    "album": "NUVEX",
+    "duration": 183
+  },
+  {
+    "file": "nuvex-touch-it.m4a",
+    "title": "Touch It",
+    "artist": "NUVEX",
+    "genre": "electronic",
+    "album": "NUVEX",
+    "duration": 161
+  },
+  {
+    "file": "rivano-anime-perdute.m4a",
+    "title": "Anime Perdute",
+    "artist": "RIVANO",
+    "genre": "electronic",
+    "album": "RIVANO",
+    "duration": 177
+  },
+  {
+    "file": "rivano-cuore-di-cristallo.m4a",
+    "title": "Cuore di cristallo",
+    "artist": "RIVANO",
+    "genre": "electronic",
+    "album": "RIVANO",
+    "duration": 200
+  },
+  {
+    "file": "rivano-dove-sei-amore-mio.m4a",
+    "title": "Dove Sei, Amore Mio",
+    "artist": "RIVANO",
+    "genre": "electronic",
+    "album": "RIVANO",
+    "duration": 201
+  },
+  {
+    "file": "rivano-l-ultimo-ballo.m4a",
+    "title": "L'Ultimo Ballo",
+    "artist": "RIVANO",
+    "genre": "electronic",
+    "album": "RIVANO",
+    "duration": 212
+  },
+  {
+    "file": "rivano-la-nostra-estate.m4a",
+    "title": "La nostra estate",
+    "artist": "RIVANO",
+    "genre": "electronic",
+    "album": "RIVANO",
+    "duration": 184
+  },
+  {
+    "file": "rivano-luce-nella-notte.m4a",
+    "title": "Luce nella notte",
+    "artist": "RIVANO",
+    "genre": "electronic",
+    "album": "RIVANO",
+    "duration": 192
+  },
+  {
+    "file": "rivano-mai-senza-te.m4a",
+    "title": "Mai Senza Te",
+    "artist": "RIVANO",
+    "genre": "electronic",
+    "album": "RIVANO",
+    "duration": 208
+  },
+  {
+    "file": "rivano-notti-d-argento.m4a",
+    "title": "Notti d'argento",
+    "artist": "RIVANO",
+    "genre": "electronic",
+    "album": "RIVANO",
+    "duration": 305
+  },
+  {
+    "file": "rivano-oltre-il-mare.m4a",
+    "title": "Oltre il Mare",
+    "artist": "RIVANO",
+    "genre": "electronic",
+    "album": "RIVANO",
+    "duration": 182
+  },
+  {
+    "file": "rivano-sogni-di-vetro.m4a",
+    "title": "Sogni di Vetro",
+    "artist": "RIVANO",
+    "genre": "electronic",
+    "album": "RIVANO",
+    "duration": 239
+  },
+  {
+    "file": "rivano-sotto-la-pioggia.m4a",
+    "title": "Sotto la Pioggia",
+    "artist": "RIVANO",
+    "genre": "electronic",
+    "album": "RIVANO",
+    "duration": 180
+  },
+  {
+    "file": "rivano-un-giorno-tornerai.m4a",
+    "title": "Un giorno tornerai",
+    "artist": "RIVANO",
+    "genre": "electronic",
+    "album": "RIVANO",
+    "duration": 212
+  },
+  {
+    "file": "rivano-un-altra-notte.m4a",
+    "title": "Un'altra notte",
+    "artist": "RIVANO",
+    "genre": "electronic",
+    "album": "RIVANO",
+    "duration": 204
+  },
+  {
+    "file": "rivano-vento-d-estate.m4a",
+    "title": "Vento d'estate",
+    "artist": "RIVANO",
+    "genre": "electronic",
+    "album": "RIVANO",
+    "duration": 196
+  },
+  {
+    "file": "rooze-bones-7.m4a",
+    "title": "Bones 7",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 302
+  },
+  {
+    "file": "rooze-amor-mio-rooze-remix.m4a",
+    "title": "Amor Mio (ROOZE Remix)",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 263
+  },
+  {
+    "file": "rooze-blockz.m4a",
+    "title": "Blockz",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 347
+  },
+  {
+    "file": "rooze-cyrine-abdel-nour-law-bass-fe-eyne-rooze-remix.m4a",
+    "title": "Cyrine Abdel Nour — Law bass fe eyne (ROOZE Remix)",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 168
+  },
+  {
+    "file": "rooze-enta-eh.m4a",
+    "title": "Enta Eh",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 224
+  },
+  {
+    "file": "rooze-haneen-elshater-sayidat-qaldi-rooze-remix.m4a",
+    "title": "Haneen Elshater — Sayidat Qaldi (ROOZE Remix)",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 215
+  },
+  {
+    "file": "rooze-iordan-rooze-remix.m4a",
+    "title": "Iordan (ROOZE Remix)",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 265
+  },
+  {
+    "file": "rooze-law-bass-fe-eyne-7.m4a",
+    "title": "Law Bass Fe Eyne 7+",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 225
+  },
+  {
+    "file": "rooze-oksi-shuter-rooze-remix.m4a",
+    "title": "Oksi Shuter (ROOZE Remix)",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 221
+  },
+  {
+    "file": "rooze-trek.m4a",
+    "title": "Алая",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 182
+  },
+  {
+    "file": "rooze-trek-2.m4a",
+    "title": "караван",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 142
+  },
+  {
+    "file": "rooze-remix.m4a",
+    "title": "Трава у дома (Remix)",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 237
+  },
+  {
+    "file": "rooze-ahlam.m4a",
+    "title": "Ahlam",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 238
+  },
+  {
+    "file": "rooze-arabic-mashup.m4a",
+    "title": "Arabic mashup",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 261
+  },
+  {
+    "file": "rooze-aurora.m4a",
+    "title": "Aurora",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 231
+  },
+  {
+    "file": "rooze-awwal-matar.m4a",
+    "title": "Awwal Matar",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 218
+  },
+  {
+    "file": "rooze-ba-eed.m4a",
+    "title": "Ba‘eed",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 249
+  },
+  {
+    "file": "rooze-babyxayo.m4a",
+    "title": "Babyxayo",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 240
+  },
+  {
+    "file": "rooze-blue-moon.m4a",
+    "title": "Blue Moon",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 304
+  },
+  {
+    "file": "rooze-corduroy-ft-bones.m4a",
+    "title": "CORDUROY (FT BONES)",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 301
+  },
+  {
+    "file": "rooze-crimson-dust.m4a",
+    "title": "Crimson Dust",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 316
+  },
+  {
+    "file": "rooze-derin.m4a",
+    "title": "Derin",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 303
+  },
+  {
+    "file": "rooze-drift-gangster-remix.m4a",
+    "title": "Drift (gangster Remix)",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 307
+  },
+  {
+    "file": "rooze-endless.m4a",
+    "title": "Endless",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 223
+  },
+  {
+    "file": "rooze-enty-remix.m4a",
+    "title": "Enty (Remix)",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 221
+  },
+  {
+    "file": "rooze-ethnic.m4a",
+    "title": "Ethnic",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 305
+  },
+  {
+    "file": "rooze-faded.m4a",
+    "title": "Faded",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 189
+  },
+  {
+    "file": "rooze-fi-hawaak.m4a",
+    "title": "Fi Hawaak",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 267
+  },
+  {
+    "file": "rooze-habibi-yalla-yalla.m4a",
+    "title": "Habibi , Yalla Yalla",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 203
+  },
+  {
+    "file": "rooze-habibi.m4a",
+    "title": "Habibi",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 245
+  },
+  {
+    "file": "rooze-habibi-2.m4a",
+    "title": "Habibi",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 236
+  },
+  {
+    "file": "rooze-hanin.m4a",
+    "title": "Hanin",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 232
+  },
+  {
+    "file": "rooze-horizon-vibes.m4a",
+    "title": "Horizon Vibes",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 555
+  },
+  {
+    "file": "rooze-kamelia.m4a",
+    "title": "Kamelia",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 114
+  },
+  {
+    "file": "rooze-khudni.m4a",
+    "title": "Khudni",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 170
+  },
+  {
+    "file": "rooze-laa-ansak.m4a",
+    "title": "Laa Ansak",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 223
+  },
+  {
+    "file": "rooze-lahza.m4a",
+    "title": "Lahza",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 164
+  },
+  {
+    "file": "rooze-layali.m4a",
+    "title": "Layali",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 250
+  },
+  {
+    "file": "rooze-leil.m4a",
+    "title": "Leil",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 288
+  },
+  {
+    "file": "rooze-lili.m4a",
+    "title": "Lili",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 415
+  },
+  {
+    "file": "rooze-lissa.m4a",
+    "title": "LISSA",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 273
+  },
+  {
+    "file": "rooze-lora.m4a",
+    "title": "Lora",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 324
+  },
+  {
+    "file": "rooze-ma-benna.m4a",
+    "title": "Ma Benna",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 186
+  },
+  {
+    "file": "rooze-makanak.m4a",
+    "title": "Makanak",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 157
+  },
+  {
+    "file": "rooze-mashaer.m4a",
+    "title": "MASHAER",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 271
+  },
+  {
+    "file": "rooze-mawj.m4a",
+    "title": "Mawj",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 258
+  },
+  {
+    "file": "rooze-meduza.m4a",
+    "title": "MEDUZA",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 342
+  },
+  {
+    "file": "rooze-mhayo.m4a",
+    "title": "Mhayo",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 345
+  },
+  {
+    "file": "rooze-min-ba-eed.m4a",
+    "title": "Min Ba‘eed",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 156
+  },
+  {
+    "file": "rooze-my-rose.m4a",
+    "title": "My Rose",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 214
+  },
+  {
+    "file": "rooze-nefes.m4a",
+    "title": "Nefes",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 237
+  },
+  {
+    "file": "rooze-noor.m4a",
+    "title": "Noor",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 238
+  },
+  {
+    "file": "rooze-oliver.m4a",
+    "title": "Oliver",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 494
+  },
+  {
+    "file": "rooze-qara-habar-remix.m4a",
+    "title": "Qara Habar (Remix)",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 307
+  },
+  {
+    "file": "rooze-risaala.m4a",
+    "title": "Risaala",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 183
+  },
+  {
+    "file": "rooze-rose.m4a",
+    "title": "Rose",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 235
+  },
+  {
+    "file": "rooze-sa-a.m4a",
+    "title": "Sa‘a",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 172
+  },
+  {
+    "file": "rooze-sahara.m4a",
+    "title": "Sahara",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 196
+  },
+  {
+    "file": "rooze-silent-love-instrumental.m4a",
+    "title": "Silent Love (Instrumental)",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 227
+  },
+  {
+    "file": "rooze-sugar.m4a",
+    "title": "Sugar",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 183
+  },
+  {
+    "file": "rooze-tokyo.m4a",
+    "title": "Tokyo",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 202
+  },
+  {
+    "file": "rooze-velora.m4a",
+    "title": "Velora",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 265
+  },
+  {
+    "file": "rooze-ya-rouhi.m4a",
+    "title": "Ya Rouhi",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 196
+  },
+  {
+    "file": "rooze-yakt-n-beni.m4a",
+    "title": "Yaktın Beni",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 223
+  },
+  {
+    "file": "rooze-yasmin.m4a",
+    "title": "Yasmin",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 200
+  },
+  {
+    "file": "rooze-your-eyes.m4a",
+    "title": "Your Eyes",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 172
+  },
+  {
+    "file": "rooze-zehir-gibi.m4a",
+    "title": "Zehir Gibi",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 288
+  },
+  {
+    "file": "rooze-baddaltak.m4a",
+    "title": "Baddaltak",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 314
+  },
+  {
+    "file": "rooze-night-feelings.m4a",
+    "title": "Night Feelings",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 235
+  },
+  {
+    "file": "rooze-awwal-nazar.m4a",
+    "title": "Awwal Nazar",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 246
+  },
+  {
+    "file": "rooze-ba-eed-shwaya.m4a",
+    "title": "Ba‘eed Shwaya",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 157
+  },
+  {
+    "file": "rooze-desert.m4a",
+    "title": "Desert",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 287
+  },
+  {
+    "file": "rooze-divane.m4a",
+    "title": "Divane",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 345
+  },
+  {
+    "file": "rooze-gone.m4a",
+    "title": "Gone",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 211
+  },
+  {
+    "file": "rooze-la-t-gheeb.m4a",
+    "title": "La T’gheeb",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 197
+  },
+  {
+    "file": "rooze-ma-byennaam.m4a",
+    "title": "Ma Byennaam",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 151
+  },
+  {
+    "file": "rooze-meshtaqlek.m4a",
+    "title": "Meshtaqlek",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 156
+  },
+  {
+    "file": "rooze-nadak.m4a",
+    "title": "Nadak",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 270
+  },
+  {
+    "file": "rooze-out-of-time.m4a",
+    "title": "Out Of Time",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 193
+  },
+  {
+    "file": "rooze-qareeb.m4a",
+    "title": "Qareeb",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 265
+  },
+  {
+    "file": "rooze-sahran.m4a",
+    "title": "Sahran (سهران)",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 187
+  },
+  {
+    "file": "rooze-stay-tonight.m4a",
+    "title": "Stay Tonight",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 181
+  },
+  {
+    "file": "rooze-wain.m4a",
+    "title": "Wain",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 172
+  },
+  {
+    "file": "rooze-without-you.m4a",
+    "title": "Without You",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 172
+  },
+  {
+    "file": "rooze-wrong-time.m4a",
+    "title": "Wrong Time",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 212
+  },
+  {
+    "file": "rooze-you-never-knew.m4a",
+    "title": "You Never Knew",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 198
+  },
+  {
+    "file": "rooze-sherine-sabri-aailil-rooze-remix.m4a",
+    "title": "Sherine — Sabri Aailil (ROOZE Remix)",
+    "artist": "ROOZE",
+    "genre": "electronic",
+    "album": "ROOZE",
+    "duration": 244
+  },
+  {
+    "file": "rox-velvet-mirage-minus.m4a",
+    "title": "Velvet Mirage (Minus)",
+    "artist": "ROX",
+    "genre": "electronic",
+    "album": "ROX",
+    "duration": 352
+  },
+  {
+    "file": "zakhid-silent-power.m4a",
+    "title": "Silent Power",
+    "artist": "ZAKHID",
     "genre": "rap",
+    "album": "ZAKHID",
+    "duration": 210
+  },
+  {
+    "file": "zakhid-city-lights.m4a",
+    "title": "City Lights",
+    "artist": "ZAKHID",
+    "genre": "rap",
+    "album": "ZAKHID",
+    "duration": 135
+  },
+  {
+    "file": "zakhid-come-back-to-me.m4a",
+    "title": "Come back to me",
+    "artist": "ZAKHID",
+    "genre": "rap",
+    "album": "ZAKHID",
+    "duration": 308
+  },
+  {
+    "file": "zakhid-concrete-blood.m4a",
+    "title": "Concrete Blood",
+    "artist": "ZAKHID",
+    "genre": "rap",
+    "album": "ZAKHID",
+    "duration": 155
+  },
+  {
+    "file": "zakhid-dark.m4a",
+    "title": "DARK",
+    "artist": "ZAKHID",
+    "genre": "rap",
+    "album": "ZAKHID",
+    "duration": 184
+  },
+  {
+    "file": "zakhid-feel-the-light.m4a",
+    "title": "Feel the Light",
+    "artist": "ZAKHID",
+    "genre": "rap",
+    "album": "ZAKHID",
+    "duration": 225
+  },
+  {
+    "file": "zakhid-gansta-rap.m4a",
+    "title": "Gansta rap",
+    "artist": "ZAKHID",
+    "genre": "rap",
+    "album": "ZAKHID",
+    "duration": 176
+  },
+  {
+    "file": "zakhid-intro-remix.m4a",
+    "title": "Intro (Remix)",
+    "artist": "ZAKHID",
+    "genre": "rap",
+    "album": "ZAKHID",
+    "duration": 176
+  },
+  {
+    "file": "zakhid-love-me.m4a",
+    "title": "Love me",
+    "artist": "ZAKHID",
+    "genre": "rap",
+    "album": "ZAKHID",
+    "duration": 146
+  },
+  {
+    "file": "zakhid-olivia.m4a",
+    "title": "Olivia",
+    "artist": "ZAKHID",
+    "genre": "rap",
+    "album": "ZAKHID",
+    "duration": 210
+  },
+  {
+    "file": "zakhid-rowdy-city.m4a",
+    "title": "Rowdy City",
+    "artist": "ZAKHID",
+    "genre": "rap",
+    "album": "ZAKHID",
+    "duration": 116
+  },
+  {
+    "file": "zakhid-yuyuuy.m4a",
+    "title": "yuyuuy",
+    "artist": "ZAKHID",
+    "genre": "rap",
+    "album": "ZAKHID",
+    "duration": 115
+  },
+  {
+    "file": "zakhid-fake-friends.m4a",
+    "title": "Fake Friends",
+    "artist": "ZAKHID",
+    "genre": "rap",
+    "album": "ZAKHID",
+    "duration": 161
+  },
+  {
+    "file": "zivert-jony-sura-iskenderli-x-bazen-fr-music-mashup.m4a",
+    "title": "Jony & Sura Iskenderli — Помню x Bazen (FR MUSIC Mashup)",
+    "artist": "ZIVERT",
+    "genre": "electronic",
+    "album": "ZIVERT",
+    "duration": 148
+  },
+  {
+    "file": "zivert-life-fr-music-remix.m4a",
+    "title": "LIFE (FR MUSIC Remix)",
+    "artist": "ZIVERT",
+    "genre": "electronic",
+    "album": "ZIVERT",
+    "duration": 213
+  },
+  {
+    "file": "zxeer-23.m4a",
+    "title": "23",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 150
+  },
+  {
+    "file": "zxeer-700.m4a",
+    "title": "700",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 123
+  },
+  {
+    "file": "zxeer-alone.m4a",
+    "title": "ALONE",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 47
+  },
+  {
+    "file": "zxeer-alpha.m4a",
+    "title": "ALPHA",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
     "duration": 141
   },
   {
-    "file": "Succession-Soundtrack-Succession-Main-Title-Nicholas-Britell.m4a",
-    "title": "Succession (Main Title)",
-    "artist": "Nicholas Britell",
-    "genre": "instrumental",
-    "duration": 101
+    "file": "zxeer-arabian-ghost.m4a",
+    "title": "Arabian Ghost",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 143
   },
   {
-    "file": "VEM-PERE-REKA-SLOWED-DJ-KINN.m4a",
-    "title": "Vem Pere Reka (Slowed)",
-    "artist": "DJ Kinn",
-    "genre": "electronic",
-    "duration": 128
+    "file": "zxeer-asphalt.m4a",
+    "title": "Asphalt",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 112
+  },
+  {
+    "file": "zxeer-bad-guy.m4a",
+    "title": "BAD GUY",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 76
+  },
+  {
+    "file": "zxeer-black-crown.m4a",
+    "title": "BLACK CROWN",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 148
+  },
+  {
+    "file": "zxeer-black-mask.m4a",
+    "title": "BLACK MASK",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 157
+  },
+  {
+    "file": "zxeer-black-suit.m4a",
+    "title": "Black Suit",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 86
+  },
+  {
+    "file": "zxeer-black.m4a",
+    "title": "BLACK",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 204
+  },
+  {
+    "file": "zxeer-blacklist.m4a",
+    "title": "BLACKLIST",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 114
+  },
+  {
+    "file": "zxeer-blackout.m4a",
+    "title": "BLACKOUT",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 112
+  },
+  {
+    "file": "zxeer-criminal.m4a",
+    "title": "CRIMINAL",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 131
+  },
+  {
+    "file": "zxeer-danger.m4a",
+    "title": "DANGER",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 154
+  },
+  {
+    "file": "zxeer-dark.m4a",
+    "title": "DARK",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 105
+  },
+  {
+    "file": "zxeer-darkside.m4a",
+    "title": "darkside",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 168
+  },
+  {
+    "file": "zxeer-fake-love.m4a",
+    "title": "Fake Love",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 177
+  },
+  {
+    "file": "zxeer-fearless.m4a",
+    "title": "Fearless",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 184
+  },
+  {
+    "file": "zxeer-gang.m4a",
+    "title": "GANG",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 74
+  },
+  {
+    "file": "zxeer-gangsta.m4a",
+    "title": "GANGSTA",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 176
+  },
+  {
+    "file": "zxeer-ghost.m4a",
+    "title": "GHOST",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 143
+  },
+  {
+    "file": "zxeer-impact.m4a",
+    "title": "IMPACT",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 149
+  },
+  {
+    "file": "zxeer-last-warning.m4a",
+    "title": "Last Warning",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 98
+  },
+  {
+    "file": "zxeer-lonely.m4a",
+    "title": "LONELY",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 113
+  },
+  {
+    "file": "zxeer-low.m4a",
+    "title": "LOW",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 56
+  },
+  {
+    "file": "zxeer-mafia.m4a",
+    "title": "MAFIA",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 124
+  },
+  {
+    "file": "zxeer-makaveli.m4a",
+    "title": "MAKAVELI",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 131
+  },
+  {
+    "file": "zxeer-medina.m4a",
+    "title": "Medina",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 159
+  },
+  {
+    "file": "zxeer-mission.m4a",
+    "title": "MISSION",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 103
+  },
+  {
+    "file": "zxeer-money.m4a",
+    "title": "MONEY",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 66
+  },
+  {
+    "file": "zxeer-montana.m4a",
+    "title": "MONTANA",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 132
+  },
+  {
+    "file": "zxeer-narod.m4a",
+    "title": "Narod",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 151
+  },
+  {
+    "file": "zxeer-narod-2.m4a",
+    "title": "NAROD 2",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 171
+  },
+  {
+    "file": "zxeer-never.m4a",
+    "title": "NEVER",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 135
+  },
+  {
+    "file": "zxeer-night-run.m4a",
+    "title": "Night Run",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 133
+  },
+  {
+    "file": "zxeer-pablo.m4a",
+    "title": "PABLO !",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 136
+  },
+  {
+    "file": "zxeer-pulse.m4a",
+    "title": "PULSE",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 127
+  },
+  {
+    "file": "zxeer-redzone.m4a",
+    "title": "Redzone",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 97
+  },
+  {
+    "file": "zxeer-rogue.m4a",
+    "title": "Rogue",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 177
+  },
+  {
+    "file": "zxeer-savage.m4a",
+    "title": "Savage",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 213
+  },
+  {
+    "file": "zxeer-slow.m4a",
+    "title": "SLOW",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 92
+  },
+  {
+    "file": "zxeer-smoke-ride.m4a",
+    "title": "SMOKE RIDE",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 126
+  },
+  {
+    "file": "zxeer-stop.m4a",
+    "title": "STOP",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 85
+  },
+  {
+    "file": "zxeer-the-end.m4a",
+    "title": "The END",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 57
+  },
+  {
+    "file": "zxeer-vortex.m4a",
+    "title": "vortex",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 177
+  },
+  {
+    "file": "zxeer-yeah.m4a",
+    "title": "YEAH",
+    "artist": "ZXEER",
+    "genre": "rap",
+    "album": "ZXEER",
+    "duration": 102
   }
 ]

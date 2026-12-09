@@ -52,6 +52,7 @@ export const tracks = []
 export const realTrackIds = []
 if (MUSIC.length) {
   const realArtist = new Map()
+  const artistById0 = (id) => artists.find((a) => a.id === id)
   const artistFor = (name, genre) => {
     if (!realArtist.has(name)) {
       const a = {
@@ -63,25 +64,32 @@ if (MUSIC.length) {
     }
     return realArtist.get(name)
   }
-  const label = artistFor('Art Music', 'uzpop')
-  const album = {
-    id: 'al-new', title: "Yangi qo'shiqlar", artistId: label.id, genre: 'uzpop', year: 2026, type: 'Albom',
-    cover: coverStyle(4242, 275), trackIds: [],
-  }
+  // Har bir ijodkor papkasi = bitta reliz (albom), ijodkor sahifasida chiqadi
+  const albumFor = new Map()
   MUSIC.forEach((m, i) => {
     const ids = m.artist.split(/\s*,\s*/).filter(Boolean).map((n) => artistFor(n, m.genre).id)
-    const id = `r${i + 1}`
+    const owner = artistById0(ids[0])
+    const key = m.album || owner.name
+    if (!albumFor.has(key)) {
+      const al = {
+        id: `al-${owner.id}`, title: key, artistId: owner.id, genre: m.genre, year: 2026, type: 'Albom',
+        cover: coverStyle(4242 + albumFor.size * 31), trackIds: [],
+      }
+      albumFor.set(key, al)
+      albums.push(al)
+    }
+    const album = albumFor.get(key)
+    const id = m.file.replace(/\.[^.]+$/, '')
     const t = {
       id, title: m.title, artistIds: ids, albumId: album.id, genre: m.genre,
       duration: m.duration ?? 180, plays: getPlays(id), year: 2026, real: true,
-      cover: coverStyle(6000 + i * 13),
+      cover: album.cover,
       audio: fileUrl(m.file),
     }
     tracks.push(t)
     album.trackIds.push(t.id)
     realTrackIds.push(t.id)
   })
-  albums.push(album)
 }
 
 // Admin paneldagi tahrirlar (demo — shu brauzerda saqlangan)

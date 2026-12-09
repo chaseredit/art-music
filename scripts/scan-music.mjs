@@ -49,6 +49,7 @@ const list = files.map((file) => {
     title: old?.title ?? prettify(file),
     artist: old?.artist ?? 'Art Music',
     genre: old?.genre ?? 'uzpop',
+    album: old?.album,
     duration,
   }
 })
