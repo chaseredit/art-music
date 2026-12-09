@@ -939,7 +939,7 @@ p { margin: 0; }
   --accent-pale: #d1fae5; --tint-1: #0a1a15; --tint-2: #06110d; --wave-hue: -120deg;
   --bg: #050b09; --panel: #0a1310; --panel-2: #0f1a16;
 }
-.wave-glow { filter: hue-rotate(var(--wave-hue)); }
+.wave-glow { filter: blur(26px) saturate(135%) hue-rotate(var(--wave-hue)); }
 ::selection { background: rgba(var(--a-rgb), .45); }
 
 /* ============ Yangi yil: qor va chiroqlar ============ */
