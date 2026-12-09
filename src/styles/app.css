@@ -445,7 +445,7 @@ p { margin: 0; }
     linear-gradient(180deg, hsl(var(--h1) 50% 18% / .5), transparent);
 }
 .coll-head > .cover { width: 220px; flex: none; border-radius: var(--r-lg); box-shadow: 0 24px 60px -18px hsl(var(--h1) 80% 40% / .9), 0 0 0 1px rgba(255,255,255,.08); }
-.coll-head > .cover.round { border-radius: 50%; }
+.coll-head > .cover.round { border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
 .coll-info { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .coll-type { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-2); }
 .coll-info h1 { font-size: clamp(30px, 4.6vw, 60px); line-height: 1.02; font-weight: 800; letter-spacing: -0.035em; overflow-wrap: anywhere; }
