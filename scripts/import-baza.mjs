@@ -108,7 +108,7 @@ for (const dir of readdirSync(SRC).sort((a, b) => a.localeCompare(b))) {
   const full = join(SRC, dir)
   if (!statSync(full).isDirectory()) continue
   const [owner, genre] = NAMES[dir.toLowerCase()] ?? [dir.toUpperCase(), 'electronic']
-  const files = readdirSync(full).filter((f) => AUDIO.has(extname(f).toLowerCase())).sort((a, b) => a.localeCompare(b))
+  const files = readdirSync(full).filter((f) => AUDIO.has(extname(f).toLowerCase()) && !/minus/i.test(f)).sort((a, b) => a.localeCompare(b)) // minus versiyalar kiritilmaydi
   const used = new Set()
   for (const f of files) {
     const parsed = parse(f, owner)
