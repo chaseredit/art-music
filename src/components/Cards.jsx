@@ -103,7 +103,7 @@ export function VerifiedName({ artist }) {
   return (
     <>
       {artist.name}
-      {artist.verified && <span title="Tasdiqlangan ijodkor" style={{ display: 'inline-block', width: '0.6em', height: '0.6em', marginLeft: 10, verticalAlign: 'middle' }}><Verified /></span>}
+      {artist.verified && <span title="Tasdiqlangan ijodkor" style={{ display: 'inline-block', width: '0.38em', height: '0.38em', marginLeft: 6, verticalAlign: 'baseline', position: 'relative', top: '-0.36em' }}><Verified /></span>}
     </>
   )
 }
