@@ -92,10 +92,45 @@ if (MUSIC.length) {
   })
 }
 
-// Admin paneldagi tahrirlar (demo — shu brauzerda saqlangan)
-const OV = typeof localStorage === 'undefined' ? { tracks: {}, artists: {} } : loadOverrides()
-for (const t of tracks) if (OV.tracks?.[t.id]) Object.assign(t, OV.tracks[t.id])
-for (const a of artists) if (OV.artists?.[a.id]) Object.assign(a, OV.artists[a.id])
+// Admin paneldagi tahrirlar: e'lon qilingan (site-data.json) + shu brauzerdagi qoralama
+export const imgUrl = (v) => (v && !/^(data:|https?:|blob:|\/)/.test(v) ? `${import.meta.env.BASE_URL}${v}` : v)
+const OV = typeof localStorage === 'undefined' ? { tracks: {}, artists: {}, albums: {} } : loadOverrides()
+for (const t of tracks) {
+  const o = OV.tracks?.[t.id]
+  if (!o) continue
+  const { cover, ...rest } = o
+  Object.assign(t, rest)
+  if (cover) t.cover = { ...(t.cover ?? {}), src: imgUrl(cover) }
+}
+for (const a of artists) {
+  const o = OV.artists?.[a.id]
+  if (!o) continue
+  const { photo, banner, ...rest } = o
+  Object.assign(a, rest)
+  if (photo) a.cover = { ...a.cover, src: imgUrl(photo) }
+  if (banner) a.banner = imgUrl(banner)
+}
+for (const al of albums) {
+  const o = OV.albums?.[al.id]
+  if (!o) continue
+  if (o.title) al.title = o.title
+  if (o.cover) {
+    al.cover = { ...al.cover, src: imgUrl(o.cover) }
+    for (const id of al.trackIds) { const t = tracks.find((x) => x.id === id); if (t && !OV.tracks?.[id]?.cover) t.cover = al.cover }
+  }
+}
+// Yashirilganlar saytda ko'rinmaydi (ijodkor yashirilsa — uning qo'shiqlari ham)
+export const hiddenArtistList = artists.filter((a) => a.hidden).map((a) => ({ id: a.id, name: a.name }))
+const hiddenArtists = new Set(hiddenArtistList.map((a) => a.id))
+const isHidden = (t) => t.hidden || hiddenArtists.has(t.artistIds[0])
+for (let i = tracks.length - 1; i >= 0; i--) if (isHidden(tracks[i])) tracks.splice(i, 1)
+for (let i = artists.length - 1; i >= 0; i--) if (artists[i].hidden) artists.splice(i, 1)
+const visible = new Set(tracks.map((t) => t.id))
+for (const al of albums) al.trackIds = al.trackIds.filter((id) => visible.has(id))
+for (let i = albums.length - 1; i >= 0; i--) if (!albums[i].trackIds.length) albums.splice(i, 1)
+for (let i = realTrackIds.length - 1; i >= 0; i--) if (!visible.has(realTrackIds[i])) realTrackIds.splice(i, 1)
+// Admin uchun: yashirilganlarni ham ko'rsatish (qayta ochish uchun)
+export const hiddenTracks = MUSIC.map((m) => { const id = m.file.replace(/\.[^.]+$/, ''); return { id, title: OV.tracks?.[id]?.title ?? m.title, artist: m.artist } }).filter((t) => !visible.has(t.id))
 
 export const trackById = new Map(tracks.map((t) => [t.id, t]))
 export const artistById = new Map(artists.map((a) => [a.id, a]))

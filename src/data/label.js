@@ -48,9 +48,18 @@ export const LABEL = {
   },
 }
 
-// Admin paneldan kiritilgan kontaktlar (demo — shu brauzerda saqlangan)
-const ovLabel = typeof localStorage === 'undefined' ? {} : loadOverrides().label ?? {}
+// Bosh sahifa matnlari va sayt sozlamalari (bo'sh bo'lsa — standart matn, tarjima bilan)
+LABEL.site = {
+  heroEyebrow: '', heroTitle: '', heroText: '',
+  announcement: '', // sayt tepasidagi e'lon (bo'sh — ko'rinmaydi)
+  defaultTheme: 'purple', snow: true,
+}
+
+// Admin paneldan kiritilganlar: e'lon qilingan + shu brauzerdagi qoralama
+const ov = typeof localStorage === 'undefined' ? {} : loadOverrides()
+const ovLabel = ov.label ?? {}
 Object.assign(LABEL.contacts, ovLabel.contacts ?? {})
-if (ovLabel.tagline) LABEL.tagline = ovLabel.tagline
-if (ovLabel.about) LABEL.about = ovLabel.about
-if (ovLabel.founded) LABEL.founded = ovLabel.founded
+for (const k of ['name', 'tagline', 'about', 'founded']) if (ovLabel[k]) LABEL[k] = ovLabel[k]
+if (ovLabel.services?.length) LABEL.services = ovLabel.services
+Object.assign(LABEL.distribution, ovLabel.distribution ?? {})
+Object.assign(LABEL.site, ov.site ?? {})

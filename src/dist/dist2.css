@@ -9,7 +9,7 @@
 .dt-release { display: grid; grid-template-columns: 220px 1fr; gap: 22px; align-items: start; }
 .dt-cover { display: flex; flex-direction: column; gap: 6px; align-items: center; }
 .dt-cover small { color: var(--text-3); font-size: 12px; }
-.dt-cover-box { position: relative; width: 100%; aspect-ratio: 1; border-radius: var(--r-lg); overflow: hidden; display: grid; place-items: center; cursor: pointer; background: rgba(139,92,246,.06); border: 1.5px dashed rgba(167,139,250,.45); }
+.dt-cover-box { position: relative; width: 100%; aspect-ratio: 1; border-radius: var(--r-lg); overflow: hidden; display: grid; place-items: center; cursor: pointer; background: rgba(var(--a-rgb),.06); border: 1.5px dashed rgba(var(--a2-rgb),.45); }
 .dt-cover-box.err { border-color: #f87171; }
 .dt-cover-box img { width: 100%; height: 100%; object-fit: cover; }
 .dt-cover-box span { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--accent-3); font-weight: 700; font-size: 13px; }
@@ -103,7 +103,7 @@
 .rl-artist { color: var(--text-2); font-weight: 700; margin-top: -6px; }
 .rl-links { width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
 .rl-link { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: var(--r-md); background: rgba(255,255,255,.05); border: 1px solid var(--line); transition: background .15s, border-color .15s; }
-.rl-link:hover { background: rgba(139,92,246,.14); border-color: rgba(167,139,250,.4); }
+.rl-link:hover { background: rgba(var(--a-rgb),.14); border-color: rgba(var(--a2-rgb),.4); }
 .rl-link b { color: var(--text); }
 .rl-link span { font-size: 12.5px; font-weight: 800; color: #fff; padding: 6px 12px; border-radius: 100px; background: var(--accent-grad); }
 .rl-count { display: flex; gap: 10px; }

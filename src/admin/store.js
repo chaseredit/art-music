@@ -15,18 +15,114 @@ const write = (key, value) => {
 }
 
 // ---------- tahrirlar ----------
-export const loadOverrides = () => read(KEY, { tracks: {}, artists: {}, label: {} })
+// Ikki qatlam:
+//  1) e'lon qilingan (hamma ko'radi) — public/site-data.json, sayt ochilganda yuklanadi
+//  2) qoralama (faqat shu brauzer) — localStorage 'am.admin'; "E'lon qilish" bosilganda 1-ga yoziladi
+const EMPTY = () => ({ tracks: {}, artists: {}, albums: {}, label: {}, site: {} })
+let published = EMPTY()
 
-export function saveOverride(kind, id, patch) {
-  const o = loadOverrides()
-  o[kind] ??= {}
-  if (kind === 'label') o.label = { ...o.label, ...patch }
-  else o[kind][id] = { ...o[kind][id], ...patch }
-  write(KEY, o)
+export async function loadPublished() {
+  try {
+    const res = await fetch(`${import.meta.env.BASE_URL}site-data.json?t=${Date.now()}`, { cache: 'no-store' })
+    if (res.ok) published = { ...EMPTY(), ...(await res.json()) }
+  } catch { /* fayl yo'q yoki internet yo'q — standart qiymatlar */ }
+  return published
+}
+export const getPublished = () => published
+
+const merge = (a, b) => {
+  const out = { ...a }
+  for (const [k, v] of Object.entries(b ?? {})) out[k] = v && typeof v === 'object' && !Array.isArray(v) && a?.[k] && typeof a[k] === 'object' && !Array.isArray(a[k]) ? merge(a[k], v) : v
+  return out
+}
+export const loadDraft = () => ({ ...EMPTY(), ...read(KEY, {}) })
+export const loadOverrides = () => merge(published, loadDraft())
+
+// Qoralamada nechta o'zgarish bor (e'lon qilinmagan)
+export function draftCount() {
+  const d = read(KEY, {})
+  return ['tracks', 'artists', 'albums'].reduce((n, k) => n + Object.keys(d[k] ?? {}).length, 0) + (Object.keys(d.label ?? {}).length ? 1 : 0) + (Object.keys(d.site ?? {}).length ? 1 : 0)
 }
 
+export function saveOverride(kind, id, patch) {
+  const o = read(KEY, {})
+  o[kind] ??= {}
+  if (kind === 'label' || kind === 'site') o[kind] = merge(o[kind], patch)
+  else o[kind][id] = { ...o[kind][id], ...patch }
+  write(KEY, o)
+  window.dispatchEvent(new Event('am-draft'))
+}
+
+// Qoralamani bekor qilish (e'lon qilingan holat qoladi)
 export function resetOverrides() {
   try { localStorage.removeItem(KEY) } catch { /* */ }
+  window.dispatchEvent(new Event('am-draft'))
+}
+
+// ---------- E'lon qilish: GitHub orqali (server kerak emas) ----------
+// Admin o'z GitHub tokenini kiritadi (faqat shu brauzerda saqlanadi). E'lon qilinganda
+// rasmlar public/uploads/ ga, o'zgarishlar public/site-data.json ga yoziladi; GitHub Actions saytni 1–2 daqiqada yangilaydi.
+const GH = 'am.github'
+export const loadGithub = () => read(GH, { repo: 'chaseredit/art-music', branch: 'main', token: '' })
+export const saveGithub = (v) => write(GH, v)
+
+async function gh(cfg, path, init = {}) {
+  const res = await fetch(`https://api.github.com/repos/${cfg.repo}/${path}`, {
+    ...init,
+    headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${cfg.token}`, 'X-GitHub-Api-Version': '2022-11-28', ...init.headers },
+  })
+  if (!res.ok && res.status !== 404) {
+    const msg = res.status === 401 ? "Token noto'g'ri yoki muddati o'tgan" : res.status === 403 ? "Tokenga repoga yozish ruxsati berilmagan" : `GitHub xatosi ${res.status}`
+    throw new Error(msg)
+  }
+  return res
+}
+
+const b64 = (text) => btoa(unescape(encodeURIComponent(text)))
+
+async function putFile(cfg, path, base64, message) {
+  const cur = await gh(cfg, `contents/${path}?ref=${cfg.branch}`)
+  const sha = cur.status === 200 ? (await cur.json()).sha : undefined
+  await gh(cfg, `contents/${path}`, { method: 'PUT', body: JSON.stringify({ message, content: base64, branch: cfg.branch, ...(sha && { sha }) }) })
+}
+
+export async function checkGithub(cfg) {
+  const res = await fetch(`https://api.github.com/repos/${cfg.repo}`, { headers: { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json' } })
+  if (!res.ok) throw new Error(res.status === 401 ? "Token noto'g'ri" : `Repo topilmadi (${res.status})`)
+  const j = await res.json()
+  if (!j.permissions?.push) throw new Error("Tokenga yozish (Contents: write) ruxsati yo'q")
+  return true
+}
+
+// data: URL rasmlarni fayl qilib yuklaydi va o'rniga yo'l qo'yadi
+async function uploadImages(cfg, obj, onStep) {
+  const walk = async (o) => {
+    for (const [k, v] of Object.entries(o)) {
+      if (typeof v === 'string' && v.startsWith('data:image/')) {
+        const ext = v.slice(11, v.indexOf(';')).replace('jpeg', 'jpg')
+        const name = `uploads/${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}.${ext}`
+        onStep?.(`Rasm yuklanmoqda: ${name}`)
+        await putFile(cfg, `public/${name}`, v.slice(v.indexOf(',') + 1), `Admin: rasm ${name}`)
+        o[k] = name
+      } else if (v && typeof v === 'object') await walk(v)
+    }
+  }
+  await walk(obj)
+}
+
+export async function publishSite(onStep) {
+  const cfg = loadGithub()
+  if (!cfg.token) throw new Error('Avval GitHub tokenini kiriting')
+  onStep?.("GitHub bilan bog'lanilmoqda…")
+  await checkGithub(cfg)
+  const data = loadOverrides()
+  await uploadImages(cfg, data, onStep)
+  data.updatedAt = new Date().toISOString()
+  onStep?.("O'zgarishlar yozilmoqda…")
+  await putFile(cfg, 'public/site-data.json', b64(JSON.stringify(data, null, 2) + '\n'), "Admin: sayt ma'lumotlari yangilandi")
+  published = data
+  resetOverrides()
+  return data
 }
 
 // ---------- demo arizalar ----------

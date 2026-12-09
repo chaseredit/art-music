@@ -324,7 +324,7 @@ export default function Studio() {
   const name = acc.alias || acc.name
 
   return (
-    <div className="page studio">
+    <div className="page studio" data-no-i18n>
       <header className="studio-head">
         <Cover art={{ h1: 275, h2: 320, h3: 210, pattern: 0, ...(acc.avatar && { src: acc.avatar }) }} round initials={initialsOf(name)} initialsSize="26px" />
         <div>

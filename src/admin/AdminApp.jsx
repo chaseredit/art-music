@@ -15,13 +15,16 @@ import {
 } from './store.js'
 import './admin.css'
 import { DistPage, MoneyPage } from './AdminDistribution.jsx'
+import { AlbumsPage, ImagePick, PublishBadge, PublishPage, SitePage } from './AdminSite.jsx'
+import { hiddenArtistList, hiddenTracks, imgUrl } from '../data/catalog.js'
+import { loadOverrides } from './store.js'
 
 // ---------------- Kirish ----------------
 function Login({ onDone }) {
   const [pw, setPw] = useState('')
   const [err, setErr] = useState(false)
   return (
-    <div className="a-login">
+    <div className="a-login" data-no-i18n>
       <form className="a-login-card panel" onSubmit={(e) => { e.preventDefault(); login(pw) ? onDone() : setErr(true) }}>
         <Logo />
         <h1>Admin panel</h1>
@@ -44,10 +47,13 @@ const NAV = [
   { to: '/admin', label: 'Boshqaruv', icon: Home, end: true },
   { to: '/admin/tracks', label: "Qo'shiqlar", icon: Note },
   { to: '/admin/artists', label: 'Ijodkorlar', icon: Users },
+  { to: '/admin/albums', label: 'Relizlar', icon: Disc },
+  { to: '/admin/site', label: 'Sayt', icon: Home },
   { to: '/admin/distribution', label: 'Distributsiya', icon: Share },
   { to: '/admin/money', label: "Daromad va to'lovlar", icon: Disc },
   { to: '/admin/demos', label: 'Demo arizalar', icon: Mic },
-  { to: '/admin/settings', label: 'Sozlamalar', icon: Grid },
+  { to: '/admin/settings', label: 'Leybl', icon: Grid },
+  { to: '/admin/publish', label: "E'lon qilish", icon: Check },
 ]
 
 function Modal({ title, onClose, children }) {
@@ -203,12 +209,18 @@ function UploadCard({ onUploaded }) {
 function TrackEdit({ track, onClose }) {
   const [title, setTitle] = useState(track.title)
   const [genre, setGenre] = useState(track.genre)
+  const [cover, setCover] = useState(loadOverrides().tracks?.[track.id]?.cover ?? '')
+  const [hidden, setHidden] = useState(false)
   const save = async () => {
     Object.assign(track, { title, genre })
     if (track.uploaded) {
       const rec = (await listUploads()).find((r) => r.id === track.id)
       if (rec) await saveUpload({ ...rec, title, genre })
-    } else saveOverride('tracks', track.id, { title, genre })
+    } else {
+      saveOverride('tracks', track.id, { title, genre, cover, ...(hidden && { hidden: true }) })
+      if (cover) track.cover = { ...(track.cover ?? {}), src: imgUrl(cover) }
+      if (hidden && !confirm("Qo'shiq saytdan yashiriladi (fayl o'chmaydi, keyin qaytarish mumkin). Davom etilsinmi?")) return
+    }
     onClose(true)
   }
   return (
@@ -216,8 +228,29 @@ function TrackEdit({ track, onClose }) {
       <div className="a-edit-top"><Cover art={trackCover(track)} /><div><b>{track.title}</b><small>{trackArtists(track).map((a) => a.name).join(', ')} · {getAlbum(track.albumId)?.title}</small></div></div>
       <label className="field"><span>Nomi</span><input value={title} onChange={(e) => setTitle(e.target.value)} /></label>
       <label className="field"><span>Janr</span><GenreSelect value={genre} onChange={setGenre} /></label>
+      {!track.uploaded && <ImagePick label="Muqova (bo'sh — reliz muqovasi)" value={cover} onChange={setCover} max={800} />}
+      {!track.uploaded && <label className="a-check"><input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} /> Saytdan yashirish</label>}
       <div className="a-modal-foot"><button className="btn btn-ghost" onClick={() => onClose(false)}>Bekor qilish</button><button className="btn btn-primary" onClick={save}>Saqlash</button></div>
     </Modal>
+  )
+}
+
+function HiddenList() {
+  const [, bump] = useState(0)
+  const restore = (t) => { saveOverride('tracks', t.id, { hidden: false }); t.restored = true; bump((x) => x + 1) }
+  if (!hiddenTracks.length) return <div className="a-card"><p className="a-empty">Yashirilgan qo'shiq yo'q</p></div>
+  return (
+    <div className="a-card a-table-wrap">
+      <table className="a-table">
+        <thead><tr><th>Nomi</th><th /></tr></thead>
+        <tbody>
+          {hiddenTracks.map((t) => (
+            <tr key={t.id}><td><b>{t.title}</b><small>{t.artist}</small></td>
+              <td className="a-actions">{t.restored ? <span className="a-saved">Qaytarildi — sahifani yangilang</span> : <button className="btn btn-ghost btn-sm" onClick={() => restore(t)}>Saytga qaytarish</button>}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -250,11 +283,12 @@ function TracksPage({ uploads, reloadUploads }) {
       <div className="a-toolbar">
         <label className="search-box"><Search /><input value={q} onChange={(e) => { setQ(e.target.value); setLimit(50) }} placeholder="Nomi yoki ijodkor bo'yicha qidirish" /></label>
         <div className="chips" style={{ margin: 0 }}>
-          {[['all', 'Hammasi'], ['real', 'Leybl fayllari'], ['uploaded', `Yuklangan · ${uploads.length}`]].map(([id, label]) => (
+          {[['all', 'Hammasi'], ['real', 'Leybl fayllari'], ['uploaded', `Yuklangan · ${uploads.length}`], ['hidden', `Yashirilgan · ${hiddenTracks.length}`]].map(([id, label]) => (
             <button key={id} className={`chip${filter === id ? ' active' : ''}`} onClick={() => { setFilter(id); setLimit(50) }}>{label}</button>
           ))}
         </div>
       </div>
+      {filter === 'hidden' ? <HiddenList /> : <>
       <div className="a-card a-table-wrap">
         <table className="a-table">
           <thead><tr><th /><th>Nomi</th><th>Janr</th><th className="a-right">Vaqt</th><th className="a-right">Tinglash</th><th /></tr></thead>
@@ -280,6 +314,7 @@ function TracksPage({ uploads, reloadUploads }) {
         {!list.length && <p className="a-empty">Hech narsa topilmadi</p>}
       </div>
       {limit < list.length && <div className="more-row"><button className="btn btn-ghost" onClick={() => setLimit((l) => l + 50)}>Yana 50 ta</button></div>}
+      </>}
       {editing && <TrackEdit track={editing} onClose={(changed) => { setEditing(null); if (changed) bump((x) => x + 1) }} />}
     </>
   )
@@ -287,25 +322,45 @@ function TracksPage({ uploads, reloadUploads }) {
 
 // ---------------- Ijodkorlar ----------------
 function ArtistEdit({ artist, onClose }) {
+  const ov = loadOverrides().artists?.[artist.id] ?? {}
   const [name, setName] = useState(artist.name)
   const [bio, setBio] = useState(artist.bio)
   const [verified, setVerified] = useState(artist.verified)
+  const [photo, setPhoto] = useState(ov.photo ?? '')
+  const [banner, setBanner] = useState(ov.banner ?? '')
+  const [links, setLinks] = useState({ instagram: '', telegram: '', youtube: '', ...(artist.links ?? {}) })
+  const [hidden, setHidden] = useState(false)
   const save = () => {
-    Object.assign(artist, { name, bio, verified })
-    saveOverride('artists', artist.id, { name, bio, verified })
+    if (hidden && !confirm("Ijodkor va uning barcha qo'shiqlari saytdan yashiriladi. Davom etilsinmi?")) return
+    const clean = Object.fromEntries(Object.entries(links).map(([k, v]) => [k, v.trim()]))
+    Object.assign(artist, { name, bio, verified, links: clean })
+    if (photo) artist.cover = { ...artist.cover, src: imgUrl(photo) }
+    if (banner) artist.banner = imgUrl(banner)
+    saveOverride('artists', artist.id, { name, bio, verified, links: clean, photo, banner, ...(hidden && { hidden: true }) })
     onClose(true)
   }
   return (
     <Modal title="Ijodkorni tahrirlash" onClose={() => onClose(false)}>
       <label className="field"><span>Ism / taxallus</span><input value={name} onChange={(e) => setName(e.target.value)} /></label>
       <label className="field"><span>Bio</span><textarea rows={4} value={bio} onChange={(e) => setBio(e.target.value)} /></label>
+      <div className="a-img-row">
+        <ImagePick label="Rasm" value={photo} onChange={setPhoto} max={600} />
+        <ImagePick label="Banner (sahifa tepasi)" value={banner} onChange={setBanner} wide max={1600} />
+      </div>
+      <div className="field-row">
+        <label className="field"><span>Instagram</span><input value={links.instagram} onChange={(e) => setLinks({ ...links, instagram: e.target.value })} placeholder="https://instagram.com/…" /></label>
+        <label className="field"><span>Telegram</span><input value={links.telegram} onChange={(e) => setLinks({ ...links, telegram: e.target.value })} placeholder="https://t.me/…" /></label>
+      </div>
+      <label className="field"><span>YouTube</span><input value={links.youtube} onChange={(e) => setLinks({ ...links, youtube: e.target.value })} placeholder="https://youtube.com/@…" /></label>
       <label className="a-check"><input type="checkbox" checked={verified} onChange={(e) => setVerified(e.target.checked)} /> Tasdiqlangan ijodkor belgisi</label>
+      <label className="a-check"><input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} /> Saytdan yashirish</label>
       <div className="a-modal-foot"><button className="btn btn-ghost" onClick={() => onClose(false)}>Bekor qilish</button><button className="btn btn-primary" onClick={save}>Saqlash</button></div>
     </Modal>
   )
 }
 
 function ArtistsPage() {
+  const [, bumpA] = useState(0)
   const [q, setQ] = useState('')
   const [limit, setLimit] = useState(50)
   const [editing, setEditing] = useState(null)
@@ -333,6 +388,12 @@ function ArtistsPage() {
         </table>
       </div>
       {limit < list.length && <div className="more-row"><button className="btn btn-ghost" onClick={() => setLimit((l) => l + 50)}>Yana 50 ta</button></div>}
+      {hiddenArtistList.length > 0 && (
+        <div className="a-card" style={{ marginTop: 14 }}>
+          <div className="a-card-head"><h3>Yashirilgan ijodkorlar</h3></div>
+          <ul className="a-list">{hiddenArtistList.map((a) => <li key={a.id}><div><b>{a.name}</b></div>{a.restored ? <span className="a-saved">Qaytarildi — sahifani yangilang</span> : <button className="btn btn-ghost btn-sm" onClick={() => { saveOverride('artists', a.id, { hidden: false }); a.restored = true; bumpA((x) => x + 1) }}>Saytga qaytarish</button>}</li>)}</ul>
+        </div>
+      )}
       {editing && <ArtistEdit artist={editing} onClose={() => setEditing(null)} />}
     </>
   )
@@ -437,7 +498,7 @@ export default function AdminApp() {
   if (!authed) return <Login onDone={() => setAuthed(true)} />
 
   return (
-    <div className="admin">
+    <div className="admin" data-no-i18n>
       <aside className="a-side panel">
         <div className="a-brand"><Logo /><span className="a-tag">Admin</span></div>
         <nav className="nav">
@@ -448,7 +509,7 @@ export default function AdminApp() {
         <div className="a-side-foot">
           <Link to="/" className="nav-link"><Star /><span>Saytni ochish</span></Link>
           <button className="nav-link" onClick={() => { logout(); setAuthed(false); navigate('/admin') }}><Close /><span>Chiqish</span></button>
-          <p className="a-demo-note">Demo rejim: o'zgarishlar faqat shu brauzerda saqlanadi.</p>
+          <PublishBadge />
         </div>
       </aside>
       <main className="a-main panel scrollbar">
@@ -460,6 +521,9 @@ export default function AdminApp() {
           <Route path="distribution" element={<DistPage />} />
           <Route path="money" element={<MoneyPage />} />
           <Route path="settings" element={<SettingsPage />} />
+          <Route path="albums" element={<AlbumsPage />} />
+          <Route path="site" element={<SitePage />} />
+          <Route path="publish" element={<PublishPage />} />
           <Route path="*" element={<Navigate to="/admin" replace />} />
         </Routes>
       </main>

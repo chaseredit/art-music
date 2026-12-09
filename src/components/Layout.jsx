@@ -10,6 +10,9 @@ import Cover, { initialsOf } from './Cover.jsx'
 import { useAccount } from '../artist/accounts.js'
 import NotificationBell from '../artist/NotificationBell.jsx'
 import { Toaster } from './share.jsx'
+import PrefsMenu from './PrefsMenu.jsx'
+import Snow, { Garland } from './Snow.jsx'
+import { LABEL } from '../data/label.js'
 
 function AccountButton() {
   const acc = useAccount()
@@ -65,6 +68,7 @@ function Topbar({ scrolled }) {
         {value && <button type="button" onClick={() => change('')} aria-label="Tozalash" style={{ display: 'grid' }}><Close /></button>}
       </label>
       <span className="topbar-spacer" />
+      <PrefsMenu />
       <AccountButton />
     </div>
   )
@@ -131,8 +135,10 @@ export default function Layout() {
     <div className="app">
       <Sidebar />
       <main className="main panel">
+        <Garland />
         <div className="main-scroll scrollbar" ref={ref} onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 8)}>
           <Topbar scrolled={scrolled} />
+          {LABEL.site.announcement && <div className="announce">{LABEL.site.announcement}</div>}
           <Outlet />
           <div className="page" style={{ paddingTop: 0 }}><Footer /></div>
         </div>
@@ -142,6 +148,7 @@ export default function Layout() {
       <MobilePlayer />
       <MobileNav />
       <Toaster />
+      <Snow />
     </div>
   )
 }

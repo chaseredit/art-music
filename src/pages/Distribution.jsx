@@ -274,7 +274,7 @@ export default function DistributionPage() {
 
   const r = f.release
   return (
-    <div className="page">
+    <div className="page" data-no-i18n>
       <div className="dist-head">
         <span className="hero-eyebrow">{LABEL.name} distributsiyasi</span>
         <h1 className="page-title" style={{ margin: '6px 0 6px' }}>{editing ? `${editing.id} — tuzatish` : 'Relizingizni platformalarga chiqaring'}</h1>

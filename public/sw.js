@@ -2,7 +2,7 @@
 // Sahifalar — avval tarmoqdan (yangilanishlar darhol), uzilsa keshdan.
 // JS/CSS/rasmlar — keshdan darhol, fonda yangilanadi.
 // Audio fayllar keshlanmaydi (katta, va brauzer ularni qismlab — Range so'rov bilan yuklaydi).
-const CACHE = 'am-v1'
+const CACHE = 'am-v2'
 const SCOPE = self.registration.scope // masalan https://chaseredit.github.io/art-music/
 
 self.addEventListener('install', (e) => {
@@ -19,6 +19,9 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return
   const url = new URL(req.url)
   if (req.headers.has('range') || /\.(m4a|mp3|wav|ogg|flac|aac)$/i.test(url.pathname)) return // audio — to'g'ridan-to'g'ri
+
+  // Admin e'lon qilgan sozlamalar — har doim tarmoqdan (yangilanish darhol ko'rinsin)
+  if (url.pathname.endsWith('/site-data.json')) return
 
   // Sahifa (navigatsiya): tarmoq, uzilsa — keshdagi bosh sahifa (SPA)
   if (req.mode === 'navigate') {

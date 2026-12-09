@@ -9,6 +9,7 @@ import {
   GENRES, STATS, fmtNum, getPlaylist, newAlbums, playlistsByKind, randomTracks, realTrackIds, toTracks, userUploads, topArtists, genreArtists,
 } from '../data/api.js'
 import { usePlayer } from '../player/PlayerContext.jsx'
+import { LABEL } from '../data/label.js'
 
 // "Art Mix" — butun katalogdan tasodifiy 50 ta trek (sessiya davomida bir xil)
 let mixCache = null
@@ -18,6 +19,7 @@ function MixHero() {
   const vibe = (mixCache ??= randomTracks(50))
   const vibeOn = vibe.length > 0 && queue.length === vibe.length && queue[0] === vibe[0].id
   const heroRef = useRef(null)
+  const S = LABEL.site
   useAudioReactive(heroRef)
   return (
     <section ref={heroRef} className={`hero hero--stars reactive${playing ? ' playing' : ''}`}>
@@ -26,9 +28,9 @@ function MixHero() {
       <div className="hero-shade" />
       <div className="hero-grid" />
       <div className="hero-content">
-        <span className="hero-eyebrow">Shaxsiy aralashma</span>
-        <h1>Art Mix</h1>
-        <p>Cheksiz oqim: {fmtNum(STATS.tracks)} qo'shiq ichidan siz uchun tanlab, to'xtovsiz ijro etamiz.</p>
+        <span className="hero-eyebrow">{S.heroEyebrow || 'Shaxsiy aralashma'}</span>
+        <h1>{S.heroTitle || 'Art Mix'}</h1>
+        {S.heroText ? <p>{S.heroText}</p> : <p>Cheksiz oqim: {fmtNum(STATS.tracks)} qo'shiq ichidan siz uchun tanlab, to'xtovsiz ijro etamiz.</p>}
         {/* Bitta tugma: hozir nima chalayotgan bo'lsa, shuni pauza/davom ettiradi */}
         <button className="btn btn-primary hero-play" onClick={() => (playing || vibeOn ? toggle() : playList(vibe, 0))}>
           {playing ? <><Pause /> Pauza</> : vibeOn ? <><Play /> Davom ettirish</> : <><Sparkle /> Tinglashni boshlash</>}
