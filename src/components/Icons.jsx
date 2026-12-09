@@ -33,7 +33,7 @@ export const Plus = () => <svg {...base}><path d="M12 5v14M5 12h14" /></svg>
 export const Check = () => <svg {...base}><path d="M20 6 9 17l-5-5" /></svg>
 export const Share = () => <svg {...base}><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
 export const Clock = () => <svg {...base}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
-export const Verified = () => <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" style={{ fill: 'var(--accent)' }} /><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+export const Verified = () => <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#2f8ff5"><circle cx="12" cy="12" r="8" /><circle cx="18.60" cy="12.00" r="4.4" /><circle cx="16.67" cy="16.67" r="4.4" /><circle cx="12.00" cy="18.60" r="4.4" /><circle cx="7.33" cy="16.67" r="4.4" /><circle cx="5.40" cy="12.00" r="4.4" /><circle cx="7.33" cy="7.33" r="4.4" /><circle cx="12.00" cy="5.40" r="4.4" /><circle cx="16.67" cy="7.33" r="4.4" /></g><path d="m8 12.2 2.8 2.8 5.2-5.6" fill="none" stroke="#fff" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
 export const Wave = () => <svg {...base}><path d="M2 12h2M6 8v8M10 4v16M14 7v10M18 10v4M22 12h-2" /></svg>
 export const Sparkle = () => <svg {...solid}><path d="M12 2c.4 4.6 2.4 6.6 7 7-4.6.4-6.6 2.4-7 7-.4-4.6-2.4-6.6-7-7 4.6-.4 6.6-2.4 7-7zM19 15c.2 2.1 1 2.9 3 3-2 .2-2.8 1-3 3-.2-2-1-2.8-3-3 2-.1 2.8-.9 3-3z" /></svg>
 export const Close = () => <svg {...base}><path d="M18 6 6 18M6 6l12 12" /></svg>
