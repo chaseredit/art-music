@@ -45,24 +45,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="land-sec" id="shartlar">
-        <h2>Shartlar oddiy</h2>
-        <div className="land-terms">
-          <div className="dist-split">
-            <div className="dist-split-bar" aria-hidden="true"><i style={{ width: `${D.artistShare}%` }} /></div>
-            <div className="dist-split-legend">
-              <span><b>{`${D.artistShare}%`}</b><em>sizning ulushingiz</em></span>
-              <span><b>{`${100 - D.artistShare}%`}</b><em>leybl ulushi</em></span>
-            </div>
-          </div>
-          <ul className="dist-facts">
-            <li><b>Oldindan to'lov yo'q</b><small>Leybl ulushini faqat daromaddan oladi</small></li>
-            <li><b>Mualliflik huquqi sizda</b><small>{`Shartnoma ${D.termYears} yilga tuziladi`}</small></li>
-            <li><b>{`${D.reviewDays} ish kunida javob`}</b><small>Holatni kabinetingizda ko'rasiz</small></li>
-          </ul>
-        </div>
-      </section>
-
       <section className="land-sec">
         <h2>Qaysi platformalarga chiqaramiz</h2>
         <ul className="dist-stores" data-no-i18n>{D.platforms.map((n) => <li key={n}><i className="pf-ghost" aria-hidden="true"><PlatformLogo name={n} /></i><PlatformLogo name={n} /><span>{n}</span></li>)}</ul>
@@ -108,6 +90,24 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      <section className="land-sec" id="shartlar">
+        <h2>Shartlar oddiy</h2>
+        <div className="land-terms">
+          <div className="dist-split">
+            <div className="dist-split-bar" aria-hidden="true"><i style={{ width: `${D.artistShare}%` }} /></div>
+            <div className="dist-split-legend">
+              <span><b>{`${D.artistShare}%`}</b><em>sizning ulushingiz</em></span>
+              <span><b>{`${100 - D.artistShare}%`}</b><em>leybl ulushi</em></span>
+            </div>
+          </div>
+          <ul className="dist-facts">
+            <li><b>Oldindan to'lov yo'q</b><small>Leybl ulushini faqat daromaddan oladi</small></li>
+            <li><b>Mualliflik huquqi sizda</b><small>{`Shartnoma ${D.termYears} yilga tuziladi`}</small></li>
+            <li><b>{`${D.reviewDays} ish kunida javob`}</b><small>Holatni kabinetingizda ko'rasiz</small></li>
+          </ul>
+        </div>
+      </section>
 
       <section className="land-sec land-two" id="savollar">
         <div>

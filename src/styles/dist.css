@@ -173,13 +173,13 @@
 @media (max-width: 767px) { .app--land { --side: 16px; } }
 /* Bo'limlar bir-biridan ajralib tursin: har ikkinchisi — o'z fonidagi to'liq enli tasma */
 .land > .land-sec { margin: 0; padding: 76px var(--side); }
-.land > .land-sec:nth-of-type(odd) {
+.land > .land-sec:nth-of-type(even) {
   background: linear-gradient(rgba(var(--a-rgb), .13), rgba(var(--a-rgb), .07));
   border-block: 1px solid rgba(var(--a2-rgb), .28);
 }
 .land > .land-hero { margin-bottom: 0; }
-.land > .land-end { margin-block: 0 56px; }
-.land > .land-sec:nth-of-type(odd) .land-need > div { border-color: rgba(var(--a2-rgb), .24); }
+.land > .land-end { margin-block: 64px 56px; }
+.land > .land-sec:nth-of-type(even) .land-need > div { border-color: rgba(var(--a2-rgb), .24); }
 @media (max-width: 767px) { .land > .land-sec { padding-block: 48px; } }
 /* Platformalar: rasmiy belgi + nom */
 .pf-logo { display: inline-flex; align-items: center; gap: 8px; flex: none; }
