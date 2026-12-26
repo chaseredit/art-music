@@ -1,7 +1,7 @@
 import { NavLink, useNavigate } from 'react-router-dom'
 import Logo from './Logo.jsx'
 import Cover from './Cover.jsx'
-import { Disc, Grid, Heart, Home, Library, Mic, Note, Plus, Search, Share, Star, Users } from './Icons.jsx'
+import { Disc, Grid, Heart, Home, Library, Mic, Note, Play, Plus, Search, Share, Star, Users } from './Icons.jsx'
 import { createMyPlaylist, useMyPlaylists } from '../data/myPlaylists.js'
 import { getTrack, playlistsByKind, toTracks, trackCover, STATS, fmtNum } from '../data/api.js'
 import { useLibrary } from '../player/PlayerContext.jsx'
@@ -9,7 +9,8 @@ import { useLibrary } from '../player/PlayerContext.jsx'
 // mobile: pastki menyuda ko'rinadimi (5 tadan oshmasin)
 export const NAV = [
   { to: '/', label: 'Bosh sahifa', short: 'Bosh', icon: Home, end: true, mobile: true },
-  { to: '/search', label: 'Qidiruv', icon: Search, mobile: true },
+  { to: '/music', label: 'Tinglash', icon: Play, mobile: true },
+  { to: '/search', label: 'Qidiruv', icon: Search },
   { to: '/releases', label: 'Relizlar', icon: Disc, mobile: true },
   { to: '/artists', label: 'Ijodkorlar', icon: Users, mobile: true },
   { to: '/genres', label: 'Janrlar', icon: Grid },

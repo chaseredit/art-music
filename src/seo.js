@@ -6,17 +6,18 @@ import { FAQ } from './data/faq.js'
 import { LABEL } from './data/label.js'
 
 const D = LABEL.distribution
-const HOME_TITLE = 'Art Music — musiqa leybli'
-const HOME_DESC = () => `${tracks.length} ta qo'shiq va ${artists.length} ijodkor bir joyda. Relizingizni ${D.platforms.slice(0, 3).join(', ')} va boshqa platformalarga chiqaramiz: daromadning ${D.artistShare}% sizniki.`
+const HOME_TITLE = 'Musiqa distributsiyasi va leybl | Art Music'
+const HOME_DESC = () => `Qo'shig'ingizni ${D.platforms.slice(0, 4).join(', ')} va boshqa platformalarga chiqaring. Oldindan to'lov yo'q, daromadning ${D.artistShare}% sizniki, javob ${D.reviewDays} ish kunida.`
 
 const STATIC = {
   '/': [HOME_TITLE, HOME_DESC],
+  '/music': ['Musiqa tinglash', () => `Art Music katalogi: ${tracks.length} ta qo'shiq va ${artists.length} ijodkor. Yangi relizlar, pleylistlar va janrlar.`],
   '/artists': ['Ijodkorlar', () => `Art Music leyblining ${artists.length} ijodkori: qo'shiqlari, relizlari va sahifalari.`],
   '/releases': ['Relizlar', () => 'Art Music leyblining albomlari va yangi relizlari.'],
   '/genres': ['Janrlar', () => "Qo'shiqlarni janr bo'yicha tinglang: elektron, pop, rep, lo-fi va boshqalar."],
   '/tracks': ['Barcha treklar', () => `Art Music katalogidagi barcha ${tracks.length} ta qo'shiq.`],
   '/label': ['Leybl haqida', () => LABEL.about],
-  '/distribution': ['Musiqa distributsiyasi', () => `Qo'shig'ingizni ${D.platforms.slice(0, 5).join(', ')} va boshqa platformalarga chiqaring. Oldindan to'lov yo'q, daromadning ${D.artistShare}% sizniki.`],
+  '/distribution': ['Ariza topshirish', () => `Relizingizni ${D.platforms.slice(0, 5).join(', ')} va boshqa platformalarga chiqarish uchun onlayn ariza. Shartnomani saytda elektron imzolaysiz.`],
   '/demo': ['Demo yuborish', () => "Qo'shig'ingizni Art Music leybliga yuboring."],
   '/faq': ["Ko'p beriladigan savollar", () => "Distributsiya, to'lovlar, ISRC va UPC, muqova va audio talablari haqida javoblar."],
   '/terms': ['Foydalanish shartlari', () => 'Art Music saytidan foydalanish shartlari.'],
@@ -35,7 +36,7 @@ export function seoFor(pathname) {
   const path = decodeURI(pathname).replace(/\/+$/, '') || '/'
   const st = STATIC[path]
   if (st) {
-    const out = { title: path === '/' ? st[0] : `${st[0]} | Art Music`, heading: st[0], desc: st[1](), index: true }
+    const out = { title: path === '/' ? st[0] : `${st[0]} | Art Music`, heading: path === '/' ? 'Musiqa distributsiyasi va leybl' : st[0], desc: st[1](), index: true }
     if (path === '/') out.ld = (url) => ({ '@type': 'Organization', name: LABEL.name, url, logo: `${url}logo.png`, description: LABEL.about })
     if (path === '/faq') out.ld = () => ({ '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
     return out

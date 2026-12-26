@@ -101,9 +101,9 @@ export function SitePage() {
       <form className="a-settings-grid" onSubmit={save}>
         <section className="a-card a-settings">
           <h3>Bosh sahifa</h3>
-          <label className="field"><span>Kichik sarlavha</span><input value={f.heroEyebrow} onChange={set('heroEyebrow')} placeholder="Shaxsiy aralashma" /></label>
-          <label className="field"><span>Katta sarlavha</span><input value={f.heroTitle} onChange={set('heroTitle')} placeholder="Art Mix" /></label>
-          <label className="field"><span>Matn</span><textarea rows={3} value={f.heroText} onChange={set('heroText')} placeholder="Cheksiz oqim: … qo'shiq ichidan siz uchun tanlab, to'xtovsiz ijro etamiz." /></label>
+          <label className="field"><span>Kichik sarlavha</span><input value={f.heroEyebrow} onChange={set('heroEyebrow')} placeholder="Musiqa distributsiyasi va leybl" /></label>
+          <label className="field"><span>Katta sarlavha</span><input value={f.heroTitle} onChange={set('heroTitle')} placeholder="Qo'shig'ingizni butun dunyoga chiqaring" /></label>
+          <label className="field"><span>Matn</span><textarea rows={3} value={f.heroText} onChange={set('heroText')} placeholder="Spotify, Apple Music va boshqa platformalar. Daromadning 80% sizniki." /></label>
           <label className="field"><span>E'lon (sayt tepasida, bo'sh — ko'rinmaydi)</span><input value={f.announcement} onChange={set('announcement')} placeholder="Masalan: Yangi yil bilan! 🎄 Yangi relizlar har juma" /></label>
           <small className="a-hint">Bo'sh maydonlarda standart matn chiqadi va u rus/ingliz tiliga avtomatik tarjima qilinadi. O'zingiz yozgan matn tarjima qilinmaydi.</small>
         </section>

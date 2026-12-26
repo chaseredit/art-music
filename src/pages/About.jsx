@@ -42,7 +42,7 @@ export default function AboutPage() {
           <h1>{LABEL.name}</h1>
           <p>{LABEL.tagline}. {fmtNum(STATS.tracks)} qo'shiq, {STATS.artists} ijodkor — hammasi shu yerda.</p>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
-            <Link to="/" className="btn btn-primary"><Play /> Musiqa tinglash</Link>
+            <Link to="/music" className="btn btn-primary"><Play /> Musiqa tinglash</Link>
             <Link to="/demo" className="btn btn-ghost"><Note /> Demo yuborish</Link>
           </div>
         </div>

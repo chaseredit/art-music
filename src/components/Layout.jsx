@@ -13,6 +13,7 @@ import { Toaster } from './share.jsx'
 import PrefsMenu from './PrefsMenu.jsx'
 import Snow, { Garland } from './Snow.jsx'
 import { LABEL } from '../data/label.js'
+import { usePlayer } from '../player/PlayerContext.jsx'
 
 function AccountButton() {
   const acc = useAccount()
@@ -74,6 +75,20 @@ function Topbar({ scrolled }) {
   )
 }
 
+// Bosh sahifa tepasi: qidiruv o'rniga oddiy havolalar
+const LAND_NAV = [['/distribution', 'Distributsiya'], ['/label', 'Leybl haqida'], ['/artists', 'Ijodkorlar'], ['/music', 'Tinglash']]
+function LandTopbar({ scrolled }) {
+  return (
+    <div className={`topbar land-top${scrolled ? ' scrolled' : ''}`}>
+      <Logo />
+      <nav aria-label="Asosiy menyu">{LAND_NAV.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}</nav>
+      <span className="topbar-spacer" />
+      <PrefsMenu />
+      <AccountButton />
+    </div>
+  )
+}
+
 function Footer() {
   return (
     <footer className="footer">
@@ -123,6 +138,12 @@ export default function Layout() {
   const ref = useRef(null)
   const { pathname, hash } = useLocation()
   const [scrolled, setScrolled] = useState(false)
+  // Bosh sahifada pleyer faqat shu safar musiqa qo'yilgan bo'lsa ko'rinadi
+  const { playing } = usePlayer()
+  const [used, setUsed] = useState(false)
+  useEffect(() => { if (playing) setUsed(true) }, [playing])
+  const landing = pathname === '/'
+  const showPlayer = !landing || used
 
   useEffect(() => {
     if (!ref.current) return
@@ -132,20 +153,20 @@ export default function Layout() {
   }, [pathname, hash])
 
   return (
-    <div className="app">
-      <Sidebar />
+    <div className={`app${landing ? ` app--land${used ? ' with-player' : ''}` : ''}`}>
+      {!landing && <Sidebar />}
       <main className="main panel">
         <Garland />
         <div className="main-scroll scrollbar" ref={ref} onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 8)}>
-          <Topbar scrolled={scrolled} />
+          {landing ? <LandTopbar scrolled={scrolled} /> : <Topbar scrolled={scrolled} />}
           {LABEL.site.announcement && <div className="announce">{LABEL.site.announcement}</div>}
           <Outlet />
           <div className="page" style={{ paddingTop: 0 }}><Footer /></div>
         </div>
       </main>
-      <RightPanel />
-      <PlayerBar />
-      <MobilePlayer />
+      {!landing && <RightPanel />}
+      {showPlayer && <PlayerBar />}
+      {showPlayer && <MobilePlayer />}
       <MobileNav />
       <Toaster />
       <Snow />

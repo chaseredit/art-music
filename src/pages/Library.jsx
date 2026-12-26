@@ -65,7 +65,7 @@ export default function LibraryPage() {
           <Heart />
           <b>{tab === 'liked' ? "Hali sevimli qo'shiqlar yo'q" : "Hali hech narsa tinglamadingiz"}</b>
           <p>{tab === 'liked' ? "Qo'shiq yonidagi ♡ belgisini bosing — u shu yerda saqlanadi." : "Tinglagan qo'shiqlaringiz shu yerda paydo bo'ladi."}</p>
-          <Link to="/" className="btn btn-primary" style={{ marginTop: 8 }}>Musiqa topish</Link>
+          <Link to="/music" className="btn btn-primary" style={{ marginTop: 8 }}>Musiqa topish</Link>
         </div>
       )}
     </div>

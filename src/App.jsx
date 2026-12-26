@@ -12,6 +12,7 @@ import AuthPage from './artist/AuthPage.jsx'
 import Studio from './artist/Studio.jsx'
 import Layout from './components/Layout.jsx'
 import Home from './pages/Home.jsx'
+import MusicPage from './pages/Music.jsx'
 import SearchPage from './pages/Search.jsx'
 import { AlbumPage, PlaylistPage, GenrePage } from './pages/Collection.jsx'
 import ArtistPage from './pages/Artist.jsx'
@@ -30,6 +31,7 @@ export default function App() {
       <Route path="admin/*" element={<AdminApp />} />
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+        <Route path="music" element={<MusicPage />} />
         <Route path="search" element={<SearchPage />} />
         <Route path="album/:id" element={<AlbumPage />} />
         <Route path="playlist/:id" element={<PlaylistPage />} />
