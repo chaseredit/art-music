@@ -314,11 +314,24 @@ export const DICT = {
   'Bosh sahifaga': ['На главную', 'Go home'],
   'Art Music — bosh sahifa': ['Art Music — главная', 'Art Music — home'],
   'Art Music — musiqa leybli': ['Art Music — музыкальный лейбл', 'Art Music — music label'],
+  'sizning ulushingiz': ['ваша доля', 'your share'],
+  'leybl ulushi': ['доля лейбла', 'label share'],
+  "Oldindan to'lov yo'q": ['Без предоплаты', 'No upfront fee'],
+  'Leybl ulushini faqat daromaddan oladi': ['Лейбл берёт долю только с дохода', 'The label only takes its share from revenue'],
+  'Mualliflik huquqi sizda': ['Авторские права у вас', 'You keep your copyright'],
+  "Holatni kabinetingizda ko'rasiz": ['Статус виден в вашем кабинете', 'Track the status in your studio'],
+  'Distributsiya haqida savollar': ['Вопросы о дистрибуции', 'Distribution questions'],
+  'Relizingiz tayyormi?': ['Релиз готов?', 'Is your release ready?'],
+  'Musiqa distributsiyasi': ['Музыкальная дистрибуция', 'Music distribution'],
   'Havola nusxalandi': ['Ссылка скопирована', 'Link copied'],
 }
 
 // Raqamli va o'zgaruvchan matnlar uchun qoliplar: [regex, ru, en] ($1, $2 — topilgan qismlar)
 export const PATTERNS = [
+  [/^(.+) \| Art Music$/, '{$1} | Art Music', '{$1} | Art Music'],
+  [/^(.+) — barcha qo'shiqlari$/, '$1 — все треки', '$1 — all songs'],
+  [/^Shartnoma (\d+) yilga tuziladi$/, 'Срок договора: $1 г.', 'Contract term: $1 year(s)'],
+  [/^(\d+) ish kunida javob$/, 'Ответ за $1 раб. дней', 'Reply within $1 business days'],
   [/^(.+) — ijro etish$/, '{$1} — слушать', 'Play {$1}'],
   [/^(\d[\d\s]*) ta trek$/, '$1 треков', '$1 tracks'],
   [/^(\d[\d\s]*) ta qo'shiq$/, '$1 треков', '$1 songs'],

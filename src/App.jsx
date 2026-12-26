@@ -1,4 +1,6 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { applySeo } from './seo.js'
 import ReleasesPage from './pages/Releases.jsx'
 import DemoPage from './pages/Demo.jsx'
 import AdminApp from './admin/AdminApp.jsx'
@@ -21,6 +23,8 @@ import AboutPage from './pages/About.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
+  const { pathname } = useLocation()
+  useEffect(() => applySeo(pathname), [pathname])
   return (
     <Routes>
       <Route path="admin/*" element={<AdminApp />} />

@@ -1,4 +1,5 @@
 import { useMemo, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { useAudioReactive } from '../player/useAudioReactive.js'
 import WaveGlow from '../components/WaveGlow.jsx'
 import { AlbumCard, ArtistCard, PlaylistCard, Section, Tile } from '../components/Cards.jsx'
@@ -10,6 +11,7 @@ import {
 } from '../data/api.js'
 import { usePlayer } from '../player/PlayerContext.jsx'
 import { LABEL } from '../data/label.js'
+import { FaqList } from './Info.jsx'
 
 // "Art Mix" — butun katalogdan tasodifiy 50 ta trek (sessiya davomida bir xil)
 let mixCache = null
@@ -71,7 +73,7 @@ export default function Home() {
 
       {fresh.length > 0 && (
         <Section title="Art Music tanlovi" to="/playlist/fresh" sub="Leybl yuklagan eng yangi qo'shiqlar">
-          <TrackList tracks={fresh} showAlbum={false} head={false} />
+          <TrackList tracks={fresh.slice(0, 10)} queue={fresh} showAlbum={false} head={false} />
         </Section>
       )}
 
@@ -138,6 +140,11 @@ export default function Home() {
               arts={[0, 1, 2].map((k) => ({ h1: (g.hue + k * 25) % 360, h2: (g.hue + 60) % 360, h3: (g.hue + 200) % 360, pattern: (i + k) % 5 }))} />
           ))}
         </div>
+      </Section>
+
+      <Section title="Distributsiya haqida savollar" to="/faq">
+        <FaqList limit={5} />
+        <div className="info-cta"><b>Relizingiz tayyormi?</b><Link to="/distribution" className="btn btn-primary">Ariza topshirish</Link></div>
       </Section>
     </div>
   )

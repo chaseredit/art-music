@@ -28,6 +28,22 @@ export default function DistributionPromo() {
           <li key={t}><span>{i + 1}</span><div><b>{t}</b><small>{s}</small></div></li>
         ))}
       </ol>
+
+      <div className="dist-promo-more">
+        <div className="dist-split">
+          <div className="dist-split-bar" aria-hidden="true"><i style={{ width: `${d.artistShare}%` }} /></div>
+          <div className="dist-split-legend">
+            <span><b>{d.artistShare}%</b><em>sizning ulushingiz</em></span>
+            <span><b>{100 - d.artistShare}%</b><em>leybl ulushi</em></span>
+          </div>
+        </div>
+        <ul className="dist-facts">
+          <li><b>Oldindan to'lov yo'q</b><small>Leybl ulushini faqat daromaddan oladi</small></li>
+          <li><b>Mualliflik huquqi sizda</b><small>{`Shartnoma ${d.termYears} yilga tuziladi`}</small></li>
+          <li><b>{`${d.reviewDays} ish kunida javob`}</b><small>Holatni kabinetingizda ko'rasiz</small></li>
+        </ul>
+        <ul className="dist-stores" aria-label="Platformalar" data-no-i18n>{d.platforms.map((n) => <li key={n}>{n}</li>)}</ul>
+      </div>
     </section>
   )
 }
