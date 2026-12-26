@@ -5,6 +5,7 @@ import SignaturePad from '../components/SignaturePad.jsx'
 import { downloadContractPdf } from '../components/contractPdf.js'
 import { Check, ChevronLeft, ChevronRight, Close, Disc, Plus } from '../components/Icons.jsx'
 import { GENRES, fmtTime } from '../data/api.js'
+import PlatformLogo from '../components/PlatformLogo.jsx'
 import { LABEL } from '../data/label.js'
 import { addDist, loadDist, resubmitDist } from '../admin/store.js'
 import { currentAccount, useAccount } from '../artist/accounts.js'
@@ -357,7 +358,7 @@ export default function DistributionPage() {
             <div className="field">
               <span>Platformalar * <button type="button" className="dist-all" onClick={() => setF((x) => ({ ...x, platforms: x.platforms.length === D.platforms.length ? [] : [...D.platforms] }))}>{f.platforms.length === D.platforms.length ? 'Hammasini olib tashlash' : 'Hammasini tanlash'}</button></span>
               <div className="dist-platforms">
-                {D.platforms.map((p) => <button type="button" key={p} className={`chip${f.platforms.includes(p) ? ' active' : ''}`} onClick={() => togglePlatform(p)} aria-pressed={f.platforms.includes(p)}>{p}</button>)}
+                {D.platforms.map((p) => <button type="button" key={p} className={`chip${f.platforms.includes(p) ? ' active' : ''}`} onClick={() => togglePlatform(p)} aria-pressed={f.platforms.includes(p)}><PlatformLogo name={p} />{p}</button>)}
               </div>
               {errors.platforms && <em>{errors.platforms}</em>}
             </div>

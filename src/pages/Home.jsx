@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import WaveGlow from '../components/WaveGlow.jsx'
 import Cover, { initialsOf } from '../components/Cover.jsx'
+import PlatformLogo from '../components/PlatformLogo.jsx'
 import { ChevronRight } from '../components/Icons.jsx'
 import { artistTrackCount, fmtNum, STATS, topArtists } from '../data/api.js'
 import { LABEL } from '../data/label.js'
@@ -64,7 +65,7 @@ export default function Home() {
 
       <section className="land-sec">
         <h2>Qaysi platformalarga chiqaramiz</h2>
-        <ul className="dist-stores" data-no-i18n>{D.platforms.map((n) => <li key={n}>{n}</li>)}</ul>
+        <ul className="dist-stores" data-no-i18n>{D.platforms.map((n) => <li key={n}><PlatformLogo name={n} />{n}</li>)}</ul>
       </section>
 
       <section className="land-sec">

@@ -76,8 +76,6 @@
 .dist-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .dist-facts b { display: block; color: var(--text); font-size: 14px; line-height: 1.35; }
 .dist-facts small { display: block; margin-top: 3px; color: var(--text-2); font-size: 12.5px; line-height: 1.4; }
-.dist-stores { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
-.dist-stores li { padding: 7px 13px; border-radius: 100px; font-size: 13px; font-weight: 700; color: var(--text-2); background: rgba(255,255,255,.05); border: 1px solid var(--line); }
 @media (max-width: 767px) { .dist-facts { grid-template-columns: 1fr; gap: 12px; } }
 
 /* ============ Bosh sahifa (distributsiya va leybl) ============ */
@@ -111,7 +109,6 @@
 .land .dist-split-legend b { font-size: 40px; }
 .land .dist-facts b { font-size: 16px; }
 .land .dist-facts small { font-size: 14px; }
-.land .dist-stores li { padding: 11px 18px; font-size: 15px; color: var(--text); }
 .land-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .land-steps li { position: relative; }
 .land-steps li:not(:last-child)::before { content: ''; position: absolute; left: 46px; right: -14px; top: 18px; height: 2px; background: rgba(var(--a2-rgb),.3); }
@@ -182,6 +179,21 @@
 }
 .land > .land-hero { margin-bottom: 0; }
 .land > .land-end { margin-block: 0 56px; }
-.land > .land-sec:nth-of-type(odd) .dist-stores li { background: rgba(255,255,255,.08); border-color: rgba(var(--a2-rgb), .3); }
 .land > .land-sec:nth-of-type(odd) .land-need > div { border-color: rgba(var(--a2-rgb), .24); }
 @media (max-width: 767px) { .land > .land-sec { padding-block: 48px; } }
+/* Platformalar: rasmiy belgi + nom */
+.pf-logo { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.pf-logo svg, .pf-logo img { width: 30px; height: 30px; display: block; }
+.pf-logo img { border-radius: 7px; }
+.dist-stores { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.dist-stores li { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 20px 18px; border-radius: var(--r-lg); font-size: 15px; font-weight: 700; line-height: 1.25; color: var(--text); background: rgba(8, 7, 14, .55); border: 1px solid rgba(var(--a2-rgb), .22); }
+.dist-platforms .pf-logo { gap: 4px; margin-right: 8px; }
+.dist-platforms .pf-logo svg, .dist-platforms .pf-logo img { width: 17px; height: 17px; }
+.dist-platforms .pf-logo img { border-radius: 4px; }
+@media (max-width: 1100px) { .dist-stores { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 767px) {
+  .dist-stores { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .dist-stores li { flex-direction: row; align-items: center; gap: 11px; padding: 13px 12px; font-size: 13.5px; }
+  .pf-logo { gap: 5px; }
+  .dist-stores .pf-logo svg, .dist-stores .pf-logo img { width: 23px; height: 23px; }
+}
