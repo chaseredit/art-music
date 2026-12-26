@@ -1,4 +1,4 @@
-/* ============ Ijodkor: kirish / ro'yxatdan o'tish ============ */
+﻿/* ============ Ijodkor: kirish / ro'yxatdan o'tish ============ */
 .auth-wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: start; padding-top: 16px; max-width: 1000px; }
 .auth-intro h1 { font-family: 'Unbounded', var(--font); font-size: clamp(24px, 3vw, 34px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin: 8px 0 12px; }
 .auth-intro p { font-size: 15px; margin-bottom: 18px; }
@@ -111,6 +111,18 @@
 @media (max-width: 767px) {
   .coll-head.has-banner { padding-top: calc(66px + 31.25%); }
   .coll-head.has-banner::before { top: 54px; aspect-ratio: 16 / 5; }
+}
+
+/* Keng joyda banner butun sarlavhaning foni bo'ladi */
+.coll-head-wrap { container-type: inline-size; }
+@container (min-width: 1150px) {
+  .coll-head.has-banner { min-height: 395px; padding-top: 150px; }
+  .coll-head.has-banner::before {
+    top: 0; bottom: 0; aspect-ratio: auto; background-position: 46% center;
+    -webkit-mask: linear-gradient(180deg, #000 45%, transparent); mask: linear-gradient(180deg, #000 45%, transparent);
+    opacity: .85;
+  }
+  .coll-head.has-banner .coll-info { text-shadow: 0 2px 18px rgba(0,0,0,.7); }
 }
 
 /* Bio va ijtimoiy tarmoqlar — sarlavhaning o'ng tomonida, kartochkasiz */

@@ -13,7 +13,7 @@ import { useIsListPlaying, useLibrary, usePlayer } from '../player/PlayerContext
 import NotFound from './NotFound.jsx'
 
 export function CollectionHeader({ art, type, title, desc, meta, round, initials, banner, aside, under }) {
-  return (
+  const head = (
     <header className={`coll-head${banner ? ' has-banner' : ''}`} style={{ '--h1': art.h1, '--h2': art.h2, ...(banner && { '--banner': `url("${banner}")` }) }}>
       <Cover art={art} round={round} initials={initials} initialsSize="72px" />
       <div className="coll-info">
@@ -26,6 +26,8 @@ export function CollectionHeader({ art, type, title, desc, meta, round, initials
       {aside}
     </header>
   )
+  // O'ram — banner ko'rinishi ekran emas, sahifa ustunining kengligiga qarab tanlanishi uchun
+  return banner ? <div className="coll-head-wrap">{head}</div> : head
 }
 
 export function PlayActions({ tracks, children, shareTitle }) {
