@@ -4,6 +4,7 @@
 // Pleylistlar va chartlar shu qo'shiqlardan avtomatik tuziladi (refreshPlaylists).
 
 import MUSIC from './music.json'
+import LISTENERS from './listeners.json'
 import { loadOverrides } from '../admin/store.js'
 import { getPlays } from '../artist/accounts.js'
 
@@ -51,6 +52,13 @@ const ARTIST_LOGOS = new Set(['avelio', 'azaar', 'keexo', 'naara', 'rona', 'elir
 const NO_BANNER = new Set(['naara'])
 const artistImg = (file) => `${import.meta.env.BASE_URL}artists/${file}.jpg`
 
+// Oylik tinglovchilar: platformalardagi haqiqiy sonlarning umumiysi (listeners.json: [son, sahifa id])
+const monthlyOf = (name) => {
+  const l = LISTENERS.artists[name]
+  return l && Object.values(l).reduce((sum, [n]) => sum + n, 0)
+}
+export const MIN_LISTENERS = 50 // bundan kichik son saytda ko'rsatilmaydi
+
 export const artists = []
 export const albums = []
 export const tracks = []
@@ -63,7 +71,7 @@ if (MUSIC.length) {
   const artistFor = (name, genre) => {
     if (!realArtist.has(name)) {
       const a = {
-        id: `ra${realArtist.size + 1}`, name, genre, listeners: 0, verified: true,
+        id: `ra${realArtist.size + 1}`, name, genre, listeners: 0, monthly: monthlyOf(name), verified: true,
         bio: `${name} — Art Music leybli ijodkori.`,
         cover: { ...coverStyle(5000 + realArtist.size, 270), ...(ARTIST_LOGOS.has(slug(name)) && { src: artistImg(slug(name)) }) },
         ...(ARTIST_LOGOS.has(slug(name)) && !NO_BANNER.has(slug(name)) && { banner: artistImg(`${slug(name)}-banner`) }),
@@ -162,8 +170,8 @@ export const playlists = []
 export const playlistById = new Map()
 
 export function refreshPlaylists() {
-  // ijodkor "tinglovchilari" — uning qo'shiqlari tinglangan soni (demo hisob)
-  for (const a of artists) a.listeners = tracks.reduce((s, t) => s + (t.artistIds.includes(a.id) ? t.plays || 0 : 0), 0)
+  // platformadagi son bo'lmasa — saytning o'zida tinglangan soni
+  for (const a of artists) a.listeners = a.monthly ?? tracks.reduce((s, t) => s + (t.artistIds.includes(a.id) ? t.plays || 0 : 0), 0)
 
   const byPlays = [...tracks].sort((a, b) => b.plays - a.plays)
   const newest = [...tracks].sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? '') || b.year - a.year)

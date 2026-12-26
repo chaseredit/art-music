@@ -7,6 +7,7 @@ import { CollectionHeader, PlayActions } from './Collection.jsx'
 import {
   artistAlbums, artistTopTracks, artistTrackCount, fmtNum, getArtist, getGenre, similarArtists,
 } from '../data/api.js'
+import { MIN_LISTENERS } from '../data/catalog.js'
 import { Instagram, Telegram, YouTube } from '../components/Icons.jsx'
 import NotFound from './NotFound.jsx'
 
@@ -30,8 +31,9 @@ export default function ArtistPage() {
         type={artist.verified ? 'Tasdiqlangan ijodkor' : 'Ijodkor'}
         title={<VerifiedName artist={artist} />}
         meta={<>
-          <span>{fmtNum(artist.listeners)} oylik tinglovchi</span>
-          <span className="dot">{genre.name}</span>
+          {artist.listeners >= MIN_LISTENERS && <span>{fmtNum(artist.listeners)} oylik tinglovchi</span>}
+          {artist.listeners >= MIN_LISTENERS && artist.monthly && <span className="dot">Yandex Musiqa + Spotify</span>}
+          <span className={artist.listeners >= MIN_LISTENERS ? 'dot' : undefined}>{genre.name}</span>
           <span className="dot">{artistTrackCount(artist.id)} ta qo'shiq</span>
         </>}
         under={

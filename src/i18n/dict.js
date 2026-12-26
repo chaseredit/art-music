@@ -207,6 +207,7 @@ export const DICT = {
   'A–Z': ['А–Я', 'A–Z'],
   'ta (': ['(', '('],
   'qoldi)': ['осталось)', 'left)'],
+  'Yandex Musiqa + Spotify': ['Яндекс Музыка + Spotify', 'Yandex Music + Spotify'],
   'oylik tinglovchi': ['слушателей в месяц', 'monthly listeners'],
   'Elektron': ['Электроника', 'Electronic'],
 

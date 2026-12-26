@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom'
 import Cover, { initialsOf } from './Cover.jsx'
 import { ArtistLinks, LikeButton } from './TrackList.jsx'
 import { Check } from './Icons.jsx'
-import { fmtNum, fmtShort, fmtTime, getAlbum, getTrack, STATS, topArtists, trackArtists, trackCover } from '../data/api.js'
+import { artistTrackCount, fmtNum, fmtShort, fmtTime, getAlbum, getTrack, STATS, topArtists, trackArtists, trackCover } from '../data/api.js'
+import { MIN_LISTENERS } from '../data/catalog.js'
 import { usePlayer } from '../player/PlayerContext.jsx'
 
 function Welcome() {
@@ -23,7 +24,7 @@ function Welcome() {
         {topArtists(6).map((a) => (
           <Link key={a.id} to={`/artist/${a.id}`} className="queue-item">
             <Cover art={a.cover} round initials={initialsOf(a.name)} initialsSize="14px" />
-            <div><b>{a.name}</b><small>{fmtShort(a.listeners)} tinglovchi</small></div>
+            <div><b>{a.name}</b>{a.listeners >= MIN_LISTENERS ? <small>{fmtShort(a.listeners)} tinglovchi</small> : <small>{`${artistTrackCount(a.id)} ta qo'shiq`}</small>}</div>
           </Link>
         ))}
       </div>
@@ -59,7 +60,7 @@ export default function RightPanel() {
         <Link to={`/artist/${artist.id}`} className="np-card">
           <div className="np-artist">
             <Cover art={artist.cover} round initials={initialsOf(artist.name)} initialsSize="17px" />
-            <div><b>{artist.name}</b><small>{fmtShort(artist.listeners)} oylik tinglovchi</small></div>
+            <div><b>{artist.name}</b>{artist.listeners >= MIN_LISTENERS ? <small>{fmtShort(artist.listeners)} oylik tinglovchi</small> : <small>{`${artistTrackCount(artist.id)} ta qo'shiq`}</small>}</div>
           </div>
           <p style={{ fontSize: 13 }}>{artist.bio}</p>
         </Link>

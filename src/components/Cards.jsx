@@ -2,7 +2,8 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import Cover, { artVars, initialsOf } from './Cover.jsx'
 import { ChevronLeft, ChevronRight, Pause, Play, Verified } from './Icons.jsx'
-import { fmtShort, getArtist, toTracks } from '../data/api.js'
+import { artistTrackCount, fmtShort, getArtist, toTracks } from '../data/api.js'
+import { MIN_LISTENERS } from '../data/catalog.js'
 import { useIsListPlaying, usePlayer } from '../player/PlayerContext.jsx'
 
 function CardPlay({ tracks, label }) {
@@ -54,7 +55,7 @@ export function ArtistCard({ artist }) {
     <Link to={`/artist/${artist.id}`} className="artist-card">
       <Cover art={artist.cover} round initials={initialsOf(artist.name)} />
       <b>{artist.name}</b>
-      <small>{fmtShort(artist.listeners)} tinglovchi</small>
+      {artist.listeners >= MIN_LISTENERS ? <small>{fmtShort(artist.listeners)} tinglovchi</small> : <small>{`${artistTrackCount(artist.id)} ta qo'shiq`}</small>}
     </Link>
   )
 }
