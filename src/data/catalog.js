@@ -79,6 +79,7 @@ if (MUSIC.length) {
     ...s, listeners: 0, monthly: monthlyOf(s.name), sources: sourcesOf(s.name), youtube: LISTENERS.artists[s.name]?.youtube?.[0] ?? 0, verified: true,
     cover: { ...coverStyle(6000 + i, 270), src: artistImg(s.id) },
     ...(s.songs && { songs: s.songs.map((x) => ({ ...x, cover: { ...coverStyle(6100 + i, 270), src: `${import.meta.env.BASE_URL}covers/yt-${x.id}.webp` } })) }),
+    ...(s.songs && { hero: { photo: `${import.meta.env.BASE_URL}artists/${s.id}-hero.webp`, word: `${import.meta.env.BASE_URL}artists/${s.id}-word.webp` } }),
     ...(s.videos && { art: Object.fromEntries(['word', 'cut', 'night'].map((k) => [k, `${import.meta.env.BASE_URL}artists/${s.id}-${k}.webp`])) }),
   }))
   own.forEach((a) => { realArtist.set(a.name, a); artists.push(a) })

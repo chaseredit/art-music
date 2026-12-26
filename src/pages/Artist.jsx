@@ -10,6 +10,7 @@ import {
 import { MIN_LISTENERS, MIN_SUBS } from '../data/catalog.js'
 import { Instagram, Telegram, YouTube } from '../components/Icons.jsx'
 import ArtistShowcase from './ArtistShowcase.jsx'
+import ArtistHero from '../components/ArtistHero.jsx'
 import SongLinks from '../components/SongLinks.jsx'
 import NotFound from './NotFound.jsx'
 
@@ -24,22 +25,26 @@ export default function ArtistPage() {
   if (artist.videos) return <ArtistShowcase key={artist.id} artist={artist} />
   const albums = artistAlbums(artist.id)
   const genre = getGenre(artist.genre)
+  const type = artist.verified ? 'Tasdiqlangan ijodkor' : 'Ijodkor'
+  const meta = (
+    <>
+      {artist.listeners >= MIN_LISTENERS && <span>{fmtNum(artist.listeners)} oylik tinglovchi</span>}
+      {artist.listeners >= MIN_LISTENERS && artist.monthly && <span className="dot">{artist.sources}</span>}
+      {artist.youtube >= MIN_SUBS && <span className={artist.listeners >= MIN_LISTENERS ? 'dot' : undefined}>{fmtShort(artist.youtube)} YouTube obunachi</span>}
+      <span className={artist.listeners >= MIN_LISTENERS || artist.youtube >= MIN_SUBS ? 'dot' : undefined}>{genre.name}</span>
+      <span className="dot">{artistTrackCount(artist.id)} ta qo'shiq</span>
+    </>
+  )
   return (
     <div className="page">
-      <CollectionHeader
+      {artist.hero ? <ArtistHero artist={artist} type={type} meta={meta} /> : <CollectionHeader
         art={artist.cover}
         banner={artist.banner}
         round
         initials={initialsOf(artist.name)}
-        type={artist.verified ? 'Tasdiqlangan ijodkor' : 'Ijodkor'}
+        type={type}
         title={<VerifiedName artist={artist} />}
-        meta={<>
-          {artist.listeners >= MIN_LISTENERS && <span>{fmtNum(artist.listeners)} oylik tinglovchi</span>}
-          {artist.listeners >= MIN_LISTENERS && artist.monthly && <span className="dot">{artist.sources}</span>}
-          {artist.youtube >= MIN_SUBS && <span className={artist.listeners >= MIN_LISTENERS ? 'dot' : undefined}>{fmtShort(artist.youtube)} YouTube obunachi</span>}
-          <span className={artist.listeners >= MIN_LISTENERS || artist.youtube >= MIN_SUBS ? 'dot' : undefined}>{genre.name}</span>
-          <span className="dot">{artistTrackCount(artist.id)} ta qo'shiq</span>
-        </>}
+        meta={meta}
         under={
           <div className="artist-about">
             <p>{artist.bio}</p>
@@ -52,7 +57,7 @@ export default function ArtistPage() {
             )}
           </div>
         }
-      />
+      />}
       {top.length > 0 && <PlayActions tracks={top} shareTitle={artist.name} />}
 
       {top.length > 0 && <Section title="Mashhur qo'shiqlar">

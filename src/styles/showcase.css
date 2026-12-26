@@ -56,3 +56,18 @@
 .song-links .t-acts svg { width: 20px; height: 20px; }
 .song-links .track:hover .t-num > span { opacity: 1; }
 .song-links .track:hover .t-acts { color: var(--text); }
+
+/* Ijodkorning o'z surati va yozuvi: surat o'ngda fonga singib ketadi */
+.ah { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 470px; margin: -84px -26px 24px; padding: 84px 26px 12px; }
+.ah-photo { position: absolute; z-index: -1; right: 0; top: 0; height: 100%; aspect-ratio: 1; object-fit: cover; }
+.ah-info { max-width: 56%; text-shadow: 0 1px 14px rgba(0,0,0,.6); }
+.ah-info h1 { display: flex; align-items: flex-start; margin: 14px 0 18px; font-size: 48px; line-height: 1; }
+.ah-info h1 img { max-width: min(100%, 460px); max-height: 170px; min-width: 0; object-fit: contain; object-position: left; }
+.ah-info h1 > span { top: 0 !important; flex: none; }
+.ah-info p { margin: 0 0 8px; color: rgba(255,255,255,.82); font-size: 14.5px; }
+@media (max-width: 767px) {
+  .ah { min-height: 0; margin: -76px -16px 18px; padding: 78vw 16px 6px; }
+  .ah-photo { right: auto; left: 50%; top: 44px; height: auto; width: 92vw; transform: translateX(-50%); }
+  .ah-info { max-width: none; }
+  .ah-info h1 img { max-width: 66vw; max-height: 118px; }
+}

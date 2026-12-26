@@ -37,6 +37,7 @@ STYLE = {
 }
 DEFAULT = ('Montserrat-Light.ttf', True, .16)
 _cmap = {}
+OWN = None  # --own <papka>: <muqova nomi>.jpg bo'lsa, o'sha qo'shiqqa ijodkorning o'z surati qo'yiladi
 
 def cmap(name):
     if name not in _cmap: _cmap[name] = set(TTFont(FONTS / name, lazy=True).getBestCmap())
@@ -76,11 +77,12 @@ def split(title, artist):
 def background(photo, seed):
     rnd = random.Random(seed)
     im = ImageOps.exif_transpose(Image.open(photo)).convert('L')
+    own = OWN and Path(photo).parent == OWN  # tayyor kesilgan surat: boshqa kesilmaydi, aylantirilmaydi
     side = min(im.size) * rnd.uniform(.82, 1)
     cx = im.width / 2 + rnd.uniform(-.05, .05) * im.width
     x = min(max(0, cx - side / 2), im.width - side); y = (im.height - side) * rnd.uniform(.2, .8)
-    im = im.crop((int(x), int(y), int(x + side), int(y + side))).resize((S, S), Image.LANCZOS)
-    if rnd.random() < .5: im = ImageOps.mirror(im)
+    im = (im if own else im.crop((int(x), int(y), int(x + side), int(y + side)))).resize((S, S), Image.LANCZOS)
+    if not own and rnd.random() < .5: im = ImageOps.mirror(im)
     im = ImageEnhance.Contrast(im).enhance(1.08)
     # pastga qarab qorayish: yozuv o'qilsin, yuz ochiq qolsin
     grad = Image.new('L', (1, S)); grad.putdata([int(205 - 185 * max(0, (i / S - .38) / .62) ** 1.1) for i in range(S)])
@@ -113,7 +115,9 @@ def make(track, photo, seed):
     return im
 
 def main():
-    args = sys.argv[1:]; photos = sorted(p for p in Path(args[0]).iterdir() if p.suffix.lower() in ('.png', '.jpg', '.jpeg'))
+    global OWN
+    args = sys.argv[1:]; OWN = Path(args[args.index('--own') + 1]) if '--own' in args else None
+    photos = sorted(p for p in Path(args[0]).iterdir() if p.suffix.lower() in ('.png', '.jpg', '.jpeg'))
     music = json.loads((ROOT / 'src/data/music.json').read_text(encoding='utf8'))
     for ar in json.loads((ROOT / 'src/data/label-artists.json').read_text(encoding='utf8')):  # audiosi hali yo'q qo'shiqlar
         for x in ar['songs']: music.append({'file': f"yt-{x['id']}.x", 'title': x['title'] + (f" (ft. {x['with']})" if 'with' in x else ''), 'artist': ar['name']})
@@ -121,7 +125,8 @@ def main():
     for t in music:  # har ijodkorda fotolar aralashtirilgan tartibda, ketma-ket takrorlanmaydi
         k = t['artist'].split(',')[0].strip(); i = count.get(k, 0); count[k] = i + 1
         order = photos[:]; random.Random(f'{k}{i // len(photos)}').shuffle(order)
-        jobs.append((t, order[i % len(order)], f"{t['file']}"))
+        mine = OWN and OWN / (Path(t['file']).stem + '.jpg')
+        jobs.append((t, mine if mine and mine.exists() else order[i % len(order)], f"{t['file']}"))
     if '--sample' in args:
         seen, pickd = {}, []
         for j in jobs:
