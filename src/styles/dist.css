@@ -109,9 +109,10 @@
 .land .dist-split-legend b { font-size: 40px; }
 .land .dist-facts b { font-size: 16px; }
 .land .dist-facts small { font-size: 14px; }
-.land-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-.land-steps li { position: relative; }
-.land-steps li:not(:last-child)::before { content: ''; position: absolute; left: 46px; right: -14px; top: 18px; height: 2px; background: rgba(var(--a2-rgb),.3); }
+.land-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.land-steps li { position: relative; overflow: hidden; padding: 24px 22px 26px; border-radius: var(--r-lg); background: rgba(var(--a-rgb), .07); border: 1px solid rgba(var(--a2-rgb), .22); }
+.land-steps li > :not(i) { position: relative; }
+.land-steps i { position: absolute; right: -6px; top: 50%; translate: 0 -50%; font: 800 170px/1 'Unbounded', var(--font); color: var(--accent-2); opacity: .1; filter: blur(5px); pointer-events: none; }
 .land-steps span { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; background: var(--accent-grad); margin-bottom: 16px; }
 .land-steps b { display: block; color: var(--text); font-size: 17px; margin-bottom: 6px; }
 .land-two { display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px 44px; align-items: start; }
@@ -137,7 +138,6 @@
 .land-end h2 { margin: 0; }
 @media (max-width: 1000px) {
   .land-steps, .land-artists { grid-template-columns: 1fr 1fr; }
-  .land-steps li::before { display: none; }
   .land-terms, .land-two { grid-template-columns: 1fr; }
 }
 @media (max-width: 767px) {
@@ -146,7 +146,9 @@
   .land-top .brand img.brand-logo { width: 96px; }
   .land-hero { min-height: 540px; margin: -64px 0 32px; padding: 90px 18px 60px; }
   .land-sec { margin-bottom: 52px; }
-  .land-steps { grid-template-columns: 1fr; gap: 20px; }
+  .land-steps { grid-template-columns: 1fr; gap: 8px; }
+  .land-steps li { padding: 18px 16px; }
+  .land-steps i { font-size: 120px; }
   .land-steps li { display: grid; grid-template-columns: 36px 1fr; column-gap: 14px; }
   .land-steps span { grid-row: 1 / 3; margin: 0; }
   .land-need > div { grid-template-columns: 1fr; gap: 3px; }

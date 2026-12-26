@@ -53,7 +53,7 @@ export default function Home() {
       <section className="land-sec">
         <h2>Arizadan relizgacha</h2>
         <ol className="land-steps">
-          {STEPS.map(([t, s], i) => <li key={t}><span>{i + 1}</span><b>{t}</b><p>{s}</p></li>)}
+          {STEPS.map(([t, s], i) => <li key={t}><i aria-hidden="true">{i + 1}</i><span>{i + 1}</span><b>{t}</b><p>{s}</p></li>)}
         </ol>
       </section>
 
