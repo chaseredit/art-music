@@ -44,6 +44,13 @@ export function coverStyle(seed, hue) {
 
 const fileUrl = (file) => `${import.meta.env.BASE_URL}music/${encodeURIComponent(file)}`
 
+// Ijodkor logotiplari va bannerlari: public/artists/<nom>.jpg, <nom>-banner.jpg (Figma: "Art Music — ijodkorlar logotiplari").
+// Admin panelda rasm qo'yilsa, o'sha ustun turadi.
+const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+const ARTIST_LOGOS = new Set(['avelio', 'azaar', 'keexo', 'naara', 'rona', 'elira', 'elno', 'ethnoman', 'fr-music', 'halid', 'mzeed', 'mzeel', 'de-armas', 'no-name', 'norvix', 'nuvex', 'rivano', 'rooze', 'zakhid', 'zivert', 'zxeer'])
+const NO_BANNER = new Set(['naara'])
+const artistImg = (file) => `${import.meta.env.BASE_URL}artists/${file}.jpg`
+
 export const artists = []
 export const albums = []
 export const tracks = []
@@ -57,7 +64,9 @@ if (MUSIC.length) {
     if (!realArtist.has(name)) {
       const a = {
         id: `ra${realArtist.size + 1}`, name, genre, listeners: 0, verified: true,
-        bio: `${name} — Art Music leybli ijodkori.`, cover: coverStyle(5000 + realArtist.size, 270),
+        bio: `${name} — Art Music leybli ijodkori.`,
+        cover: { ...coverStyle(5000 + realArtist.size, 270), ...(ARTIST_LOGOS.has(slug(name)) && { src: artistImg(slug(name)) }) },
+        ...(ARTIST_LOGOS.has(slug(name)) && !NO_BANNER.has(slug(name)) && { banner: artistImg(`${slug(name)}-banner`) }),
       }
       realArtist.set(name, a)
       artists.push(a)
