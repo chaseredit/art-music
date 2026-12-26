@@ -14,9 +14,11 @@ export default function ArtistsPage() {
     const n = normalize(q)
     return all.filter((a) => (genre === 'all' || a.genre === genre) && (!n || normalize(a.name).includes(n)))
   }, [genre, q])
+  const own = list.filter((a) => !a.label)
+  const prime = list.filter((a) => a.label)
   return (
     <div className="page">
-      <h1 className="page-title">Bizning ijodkorlar <span style={{ color: 'var(--text-3)', fontSize: '0.6em' }}>{list.length}</span></h1>
+      <h1 className="page-title">Bizning ijodkorlar <span style={{ color: 'var(--text-3)', fontSize: '0.6em' }}>{own.length}</span></h1>
       <label className="search-box" style={{ marginBottom: 16 }}>
         <Search /><input value={q} onChange={(e) => { setQ(e.target.value); setLimit(48) }} placeholder="Ijodkor ismini yozing" />
       </label>
@@ -28,10 +30,16 @@ export default function ArtistsPage() {
       </div>
       {genre === 'all' && !q && <FeaturedArtist />}
       <div className="grid-cards">
-        {list.slice(0, limit).map((a) => <ArtistCard key={a.id} artist={a} />)}
+        {own.slice(0, limit).map((a) => <ArtistCard key={a.id} artist={a} />)}
       </div>
+      {prime.length > 0 && (
+        <>
+          <h2 className="page-title" style={{ marginTop: 48 }}><span data-no-i18n>PRIME Records</span> <span style={{ color: 'var(--text-3)', fontSize: '0.6em' }}>{prime.length}</span></h2>
+          <div className="grid-cards">{prime.map((a) => <ArtistCard key={a.id} artist={a} />)}</div>
+        </>
+      )}
       {!list.length && <div className="empty"><b>Ijodkor topilmadi</b></div>}
-      {limit < list.length && (
+      {limit < own.length && (
         <div className="more-row"><button className="btn btn-ghost" onClick={() => setLimit((l) => l + 48)}>Yana ko'rsatish</button></div>
       )}
     </div>

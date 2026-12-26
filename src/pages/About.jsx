@@ -80,7 +80,7 @@ export default function AboutPage() {
       </Section>
 
       <Section title="Bizning ijodkorlar" to="/artists" carousel col="150px">
-        {topArtists(16).map((a) => <ArtistCard key={a.id} artist={a} />)}
+        {topArtists(16, null).map((a) => <ArtistCard key={a.id} artist={a} />)}
       </Section>
 
       <Section title="So'nggi relizlar" to="/releases" carousel>

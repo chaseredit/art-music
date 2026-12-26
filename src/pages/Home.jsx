@@ -28,7 +28,7 @@ const NEED = [
 
 export default function Home() {
   const S = LABEL.site
-  const artists = topArtists(STATS.artists).filter((a) => !a.videos).map((a) => [a, artistTrackCount(a.id)]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]).slice(0, 12)
+  const artists = topArtists(STATS.artists, null).filter((a) => !a.videos).map((a) => [a, artistTrackCount(a.id)]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]).slice(0, 12)
   return (
     <div className="page land">
       <section className="hero hero--stars land-hero">
@@ -87,6 +87,15 @@ export default function Home() {
               <Link key={a.id} to={`/artist/${a.id}`}>
                 <Cover art={a.cover} round initials={initialsOf(a.name)} initialsSize="18px" />
                 <div><b data-no-i18n>{a.name}</b><small>{`${n} ta qo'shiq`}</small></div>
+              </Link>
+            ))}
+          </div>
+          <h3 className="land-sub" data-no-i18n>PRIME Records</h3>
+          <div className="land-artists">
+            {topArtists(12, 'PRIME Records').map((a) => (
+              <Link key={a.id} to={`/artist/${a.id}`}>
+                <Cover art={a.cover} round initials={initialsOf(a.name)} initialsSize="18px" />
+                <div><b data-no-i18n>{a.name}</b><small>{`${artistTrackCount(a.id)} ta qo'shiq`}</small></div>
               </Link>
             ))}
           </div>

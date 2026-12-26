@@ -74,8 +74,8 @@ export const realTrackIds = []
 if (MUSIC.length) {
   const realArtist = new Map()
   // O'z manzili (id) bor ijodkorlar: ra1, ra2... tartibiga ta'sir qilmaydi, shuning uchun eski havolalar o'zgarmaydi
-  const own = [...SHOWCASE, ...LABEL_ARTISTS].map((s, i) => ({
-    bio: `${s.name} — Art Music leybli ijodkori.`,
+  const own = [...SHOWCASE, ...LABEL_ARTISTS.map((a) => ({ ...a, label: 'PRIME Records' }))].map((s, i) => ({
+    bio: `${s.name} — ${s.label ?? 'Art Music'} leybli ijodkori.`,
     ...s, listeners: 0, monthly: monthlyOf(s.name), sources: sourcesOf(s.name), youtube: LISTENERS.artists[s.name]?.youtube?.[0] ?? 0, verified: true,
     cover: { ...coverStyle(6000 + i, 270), src: artistImg(s.id) },
     ...(s.songs && { songs: s.songs.map((x) => ({ ...x, cover: { ...coverStyle(6100 + i, 270), src: `${import.meta.env.BASE_URL}covers/yt-${x.id}.webp` } })) }),

@@ -372,6 +372,7 @@ export const PATTERNS = [
   [/^(\d+) daqiqa$/, '$1 мин', '$1 min'],
   [/^Eng yaxshi: (.+)$/, 'Лучшее: {$1}', 'Best of {$1}'],
   [/^Qo'shiq, ijodkor yoki albom — (.+) ta trek ichidan$/, 'Трек, артист или альбом — среди $1 треков', 'Song, artist or album — search $1 tracks'],
+  [/^(.+) — PRIME Records leybli ijodkori\.$/, '$1 — артист лейбла PRIME Records.', '$1 — a PRIME Records artist.'],
   [/^(.+) — Art Music leybli ijodkori\.$/, '$1 — артист лейбла Art Music.', '$1 — an Art Music label artist.'],
   [/^(.+): boshqa relizlar$/, '$1: другие релизы', 'More from $1'],
   [/^«(.+)» ga qo'shildi ✓$/, 'Добавлено в «$1» ✓', 'Added to «$1» ✓'],

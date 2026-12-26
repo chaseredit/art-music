@@ -51,7 +51,7 @@ export default function Music() {
   const charts = playlistsByKind('chart')
   const genrePl = playlistsByKind('genre')
   const albumsNew = useMemo(() => newAlbums(18), [])
-  const artists = useMemo(() => topArtists(16), [])
+  const artists = useMemo(() => topArtists(16, null), [])
   const maqomArtists = useMemo(() => genreArtists('maqom', 12), [])
 
   return (
@@ -100,6 +100,10 @@ export default function Music() {
           {artists.map((a) => <ArtistCard key={a.id} artist={a} />)}
         </Section>
       )}
+
+      <Section title="PRIME Records" to="/artists" carousel col="150px">
+        {topArtists(100, 'PRIME Records').map((a) => <ArtistCard key={a.id} artist={a} />)}
+      </Section>
 
       {charts.length + moods.length > 0 && (
         <Section title="Pleylistlar" sub="Qo'shiqlardan avtomatik tuzilgan to'plamlar" carousel>

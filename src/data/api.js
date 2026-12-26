@@ -18,8 +18,9 @@ export const trackCover = (t) => t.cover ?? albumById.get(t.albumId).cover
 
 export const playlistsByKind = (kind) => playlists.filter((p) => p.kind === kind)
 
-export function topArtists(n = 20) {
-  return [...artists].sort((a, b) => b.listeners - a.listeners).slice(0, n)
+// label: undefined — hammasi, null — faqat Art Music, 'PRIME Records' — faqat o'sha leybl
+export function topArtists(n = 20, label) {
+  return artists.filter((a) => label === undefined || (a.label ?? null) === label).sort((a, b) => b.listeners - a.listeners).slice(0, n)
 }
 
 export function newAlbums(n = 20) {
