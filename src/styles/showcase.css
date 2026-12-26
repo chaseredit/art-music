@@ -29,10 +29,10 @@
 .sc-clip small { color: var(--text-2); font-size: 13px; }
 
 /* Ro'yxatdagi kartochka: ramkasiz, past, fonga singib ketadi */
-.sc-feature { display: flex; align-items: center; gap: 22px; height: 116px; margin-bottom: 22px; padding-right: 20px; overflow: hidden; }
-.sc-feature .sc-cut, .sc-feature .sc-word { position: static; z-index: auto; transform: none; flex: none; }
-.sc-feature .sc-cut { align-self: flex-end; height: 108px; margin-left: 14px; }
-.sc-feature .sc-word { width: 168px; }
+.sc-feature { display: flex; align-items: center; gap: 0; height: 150px; margin-bottom: 22px; padding-right: 20px; }
+.sc-feature .sc-word { position: static; z-index: auto; transform: none; flex: none; }
+.sc-feature .sc-night { height: 100%; flex: none; margin-left: -22px; }
+.sc-feature .sc-word { width: 176px; margin: 0 22px 0 -14px; }
 .sc-feature small { color: var(--text-2); font-size: 13.5px; }
 .sc-feature svg { width: 20px; height: 20px; margin-left: auto; flex: none; color: var(--text-3); transition: transform .2s, color .2s; }
 .sc-feature:hover svg { transform: translateX(4px); color: #fff; }
@@ -45,9 +45,8 @@
   .sc-info { max-width: none; }
   .sc-screen { border-radius: var(--r-md); }
   .sc-grid { grid-template-columns: 1fr 1fr; gap: 16px 10px; }
-  .sc-feature { height: 84px; gap: 10px; padding-right: 0; }
-  .sc-feature .sc-cut { height: 78px; margin-left: 0; }
-  .sc-feature .sc-word { width: 88px; }
+  .sc-feature { height: 118px; padding-right: 0; }
+  .sc-feature .sc-word { width: 92px; margin: 0 12px 0 -16px; }
   .sc-feature small { font-size: 12px; white-space: nowrap; }
   .sc-feature svg { display: none; }
 }

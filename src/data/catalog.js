@@ -117,7 +117,7 @@ if (MUSIC.length) {
 SHOWCASE.forEach((s, i) => artists.push({
   ...s, listeners: 0, monthly: monthlyOf(s.name), youtube: LISTENERS.artists[s.name]?.youtube?.[0] ?? 0, verified: true,
   cover: { ...coverStyle(6000 + i, 0), src: artistImg(s.id) },
-  art: { word: `${import.meta.env.BASE_URL}artists/${s.id}-word.webp`, cut: `${import.meta.env.BASE_URL}artists/${s.id}-cut.webp` },
+  art: { word: `${import.meta.env.BASE_URL}artists/${s.id}-word.webp`, cut: `${import.meta.env.BASE_URL}artists/${s.id}-cut.webp`, night: `${import.meta.env.BASE_URL}artists/${s.id}-night.webp` },
 }))
 
 // Admin paneldagi tahrirlar: e'lon qilingan (site-data.json) + shu brauzerdagi qoralama
