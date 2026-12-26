@@ -5,9 +5,9 @@ import { AlbumCard, ArtistCard, Section, VerifiedName } from '../components/Card
 import { initialsOf } from '../components/Cover.jsx'
 import { CollectionHeader, PlayActions } from './Collection.jsx'
 import {
-  artistAlbums, artistTopTracks, artistTrackCount, fmtNum, getArtist, getGenre, similarArtists,
+  artistAlbums, artistTopTracks, artistTrackCount, fmtNum, fmtShort, getArtist, getGenre, similarArtists,
 } from '../data/api.js'
-import { MIN_LISTENERS } from '../data/catalog.js'
+import { MIN_LISTENERS, MIN_SUBS } from '../data/catalog.js'
 import { Instagram, Telegram, YouTube } from '../components/Icons.jsx'
 import NotFound from './NotFound.jsx'
 
@@ -33,7 +33,8 @@ export default function ArtistPage() {
         meta={<>
           {artist.listeners >= MIN_LISTENERS && <span>{fmtNum(artist.listeners)} oylik tinglovchi</span>}
           {artist.listeners >= MIN_LISTENERS && artist.monthly && <span className="dot">Yandex Musiqa + Spotify</span>}
-          <span className={artist.listeners >= MIN_LISTENERS ? 'dot' : undefined}>{genre.name}</span>
+          {artist.youtube >= MIN_SUBS && <span className={artist.listeners >= MIN_LISTENERS ? 'dot' : undefined}>{fmtShort(artist.youtube)} YouTube obunachi</span>}
+          <span className={artist.listeners >= MIN_LISTENERS || artist.youtube >= MIN_SUBS ? 'dot' : undefined}>{genre.name}</span>
           <span className="dot">{artistTrackCount(artist.id)} ta qo'shiq</span>
         </>}
         under={

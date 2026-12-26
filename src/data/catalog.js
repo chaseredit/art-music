@@ -55,8 +55,9 @@ const artistImg = (file) => `${import.meta.env.BASE_URL}artists/${file}.jpg`
 // Oylik tinglovchilar: platformalardagi haqiqiy sonlarning umumiysi (listeners.json: [son, sahifa id])
 const monthlyOf = (name) => {
   const l = LISTENERS.artists[name]
-  return l && Object.values(l).reduce((sum, [n]) => sum + n, 0)
+  return l?.yandex || l?.spotify ? (l.yandex?.[0] ?? 0) + (l.spotify?.[0] ?? 0) : undefined
 }
+export const MIN_SUBS = 500 // YouTube obunachilari uchun shunday chegara
 export const MIN_LISTENERS = 50 // bundan kichik son saytda ko'rsatilmaydi
 
 export const artists = []
@@ -71,7 +72,7 @@ if (MUSIC.length) {
   const artistFor = (name, genre) => {
     if (!realArtist.has(name)) {
       const a = {
-        id: `ra${realArtist.size + 1}`, name, genre, listeners: 0, monthly: monthlyOf(name), verified: true,
+        id: `ra${realArtist.size + 1}`, name, genre, listeners: 0, monthly: monthlyOf(name), youtube: LISTENERS.artists[name]?.youtube?.[0] ?? 0, verified: true,
         bio: `${name} — Art Music leybli ijodkori.`,
         cover: { ...coverStyle(5000 + realArtist.size, 270), ...(ARTIST_LOGOS.has(slug(name)) && { src: artistImg(slug(name)) }) },
         ...(ARTIST_LOGOS.has(slug(name)) && !NO_BANNER.has(slug(name)) && { banner: artistImg(`${slug(name)}-banner`) }),

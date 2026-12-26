@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "tinglovchilar": "node scripts/update-listeners.mjs",
     "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "music": "node scripts/scan-music.mjs"
