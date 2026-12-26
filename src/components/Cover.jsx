@@ -10,7 +10,7 @@ export default function Cover({ art, src, label, initials, round, className = ''
     >
       {img && <img src={img} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
       {!img && initials && <span className="cover-initials">{initials}</span>}
-      {!img && label && <span className="cover-label">{label}</span>}
+      {(!img || art?.bare) && label && <span className="cover-label">{label}</span>}
     </div>
   )
 }

@@ -99,7 +99,7 @@ export function AlbumPage() {
       <PlayActions tracks={tracks} shareTitle={`${album.title} — ${artist.name}`}>
         {likedCount > 0 && <span className="free-chip"><Heart filled /> {likedCount} sevimli</span>}
       </PlayActions>
-      <TrackList tracks={tracks} showAlbum={false} showCover={false} />
+      <TrackList tracks={tracks} showAlbum={false} />
       {more.length > 0 && (
         <div style={{ marginTop: 40 }}>
           <Section title={`${artist.name}: boshqa relizlar`} to={`/artist/${artist.id}`} carousel>

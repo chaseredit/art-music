@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import TrackList from '../components/TrackList.jsx'
 import { AlbumCard, ArtistCard, Section, Tile } from '../components/Cards.jsx'
 import { Search as SearchIcon } from '../components/Icons.jsx'
-import { GENRES, fmtNum, playlistsByKind, search, toTracks } from '../data/api.js'
+import { GENRES, fmtNum, playlistsByKind, search, toTracks, trackCover } from '../data/api.js'
 
 export default function SearchPage() {
   const [params] = useSearchParams()
@@ -25,7 +25,7 @@ export default function SearchPage() {
           <div className="tiles">
             {moods.map((p) => (
               <Tile key={p.id} to={`/playlist/${p.id}`} title={p.title} sub={p.desc} hue={p.cover.h1}
-                arts={toTracks(p.trackIds.slice(0, 3)).map((t, i) => ({ ...p.cover, pattern: (p.cover.pattern + i + 1) % 5, h1: (p.cover.h1 + i * 30) % 360 }))} />
+                arts={toTracks(p.trackIds.slice(0, 3)).map(trackCover)} />
             ))}
           </div>
         </Section>

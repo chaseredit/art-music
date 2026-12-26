@@ -46,7 +46,7 @@ export default function RightPanel() {
       <div className="rpanel-scroll scrollbar">
         <div className="rp-title">Hozir ijroda <small>{album.title}</small></div>
         <div className="np-cover">
-          <i className="np-glow" style={{ background: `hsl(${art.h1} 85% 55%)` }} />
+          {!art.src && <i className="np-glow" style={{ background: `hsl(${art.h1} 85% 55%)` }} />}
           <Cover art={art} />
         </div>
         <div className="np-meta">

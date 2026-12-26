@@ -5,6 +5,7 @@
 
 import MUSIC from './music.json'
 import LISTENERS from './listeners.json'
+import COVERS from './covers.json' // scripts/make-covers.py yozadi
 import { loadOverrides } from '../admin/store.js'
 import { getPlays } from '../artist/accounts.js'
 
@@ -57,6 +58,7 @@ const monthlyOf = (name) => {
   const l = LISTENERS.artists[name]
   return l?.yandex || l?.spotify ? (l.yandex?.[0] ?? 0) + (l.spotify?.[0] ?? 0) : undefined
 }
+const HAS_COVER = new Set(COVERS)
 export const MIN_SUBS = 500 // YouTube obunachilari uchun shunday chegara
 export const MIN_LISTENERS = 50 // bundan kichik son saytda ko'rsatilmaydi
 
@@ -91,7 +93,7 @@ if (MUSIC.length) {
     if (!albumFor.has(key)) {
       const al = {
         id: `al-${owner.id}`, title: key, artistId: owner.id, genre: m.genre, year: 2026, type: 'Albom',
-        cover: coverStyle(4242 + albumFor.size * 31), trackIds: [],
+        cover: { ...coverStyle(4242 + albumFor.size * 31, 270), ...(owner.cover.src && { src: owner.cover.src }) }, trackIds: [],
       }
       albumFor.set(key, al)
       albums.push(al)
@@ -101,7 +103,7 @@ if (MUSIC.length) {
     const t = {
       id, title: m.title, artistIds: ids, albumId: album.id, genre: m.genre,
       duration: m.duration ?? 180, plays: getPlays(id), year: 2026, real: true,
-      cover: album.cover,
+      cover: HAS_COVER.has(id) ? { ...album.cover, src: `${import.meta.env.BASE_URL}covers/${encodeURIComponent(id)}.webp` } : album.cover,
       audio: fileUrl(m.file),
     }
     tracks.push(t)
@@ -170,6 +172,9 @@ const MOODS = [
 export const playlists = []
 export const playlistById = new Map()
 
+// Pleylist muqovasi: yozuvsiz qora-oq foto, nomi ustidan yoziladi (bare)
+const plCover = (i, hue) => ({ ...coverStyle(9000 + i, hue), bare: true, src: `${import.meta.env.BASE_URL}covers/pl-${i % 24}.webp` })
+
 export function refreshPlaylists() {
   // platformadagi son bo'lmasa — saytning o'zida tinglangan soni
   for (const a of artists) a.listeners = a.monthly ?? tracks.reduce((s, t) => s + (t.artistIds.includes(a.id) ? t.plays || 0 : 0), 0)
@@ -177,15 +182,15 @@ export function refreshPlaylists() {
   const byPlays = [...tracks].sort((a, b) => b.plays - a.plays)
   const newest = [...tracks].sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? '') || b.year - a.year)
   const list = [
-    { id: 'fresh', title: 'Art Music tanlovi', kind: 'chart', desc: "Leybl yuklagan eng yangi qo'shiqlar", cover: coverStyle(9000, 280), trackIds: [...realTrackIds] },
-    { id: 'top100', title: 'Top 100', kind: 'chart', desc: "Art Music'da eng ko'p tinglanayotgan qo'shiqlar", cover: coverStyle(9001, 272), trackIds: byPlays.slice(0, 100).map((t) => t.id) },
-    { id: 'new', title: "Yangi qo'shiqlar", kind: 'chart', desc: "Eng so'nggi yuklangan qo'shiqlar", cover: coverStyle(9002, 300), trackIds: newest.slice(0, 60).map((t) => t.id) },
+    { id: 'fresh', title: 'Art Music tanlovi', kind: 'chart', desc: "Leybl yuklagan eng yangi qo'shiqlar", cover: plCover(0, 270), trackIds: [...realTrackIds] },
+    { id: 'top100', title: 'Top 100', kind: 'chart', desc: "Art Music'da eng ko'p tinglanayotgan qo'shiqlar", cover: plCover(1, 270), trackIds: byPlays.slice(0, 100).map((t) => t.id) },
+    { id: 'new', title: "Yangi qo'shiqlar", kind: 'chart', desc: "Eng so'nggi yuklangan qo'shiqlar", cover: plCover(2, 270), trackIds: newest.slice(0, 60).map((t) => t.id) },
     ...MOODS.map((m, i) => ({
-      id: m.id, title: m.title, kind: 'mood', desc: m.desc, cover: coverStyle(9100 + i, m.hue),
+      id: m.id, title: m.title, kind: 'mood', desc: m.desc, cover: plCover(3 + i, m.hue),
       trackIds: tracks.filter((t) => m.genres.includes(t.genre)).map((t) => t.id),
     })),
     ...GENRES.map((g, i) => ({
-      id: `best-${g.id}`, title: `Eng yaxshi: ${g.name}`, kind: 'genre', desc: g.desc, cover: coverStyle(9200 + i, g.hue),
+      id: `best-${g.id}`, title: `Eng yaxshi: ${g.name}`, kind: 'genre', desc: g.desc, cover: plCover(12 + i, g.hue),
       trackIds: byPlays.filter((t) => t.genre === g.id).slice(0, 50).map((t) => t.id),
     })),
   ].filter((p) => p.trackIds.length) // bo'sh pleylist ko'rsatilmaydi

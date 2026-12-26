@@ -5,7 +5,7 @@ import { AlbumCard, ArtistCard, PlaylistCard, Section, Tile } from '../component
 import TrackList from '../components/TrackList.jsx'
 import { Pause, Play, Sparkle } from '../components/Icons.jsx'
 import {
-  GENRES, STATS, fmtNum, getPlaylist, newAlbums, playlistsByKind, randomTracks, realTrackIds, toTracks, userUploads, topArtists, genreArtists,
+  GENRES, STATS, fmtNum, getPlaylist, newAlbums, playlistsByKind, randomTracks, realTrackIds, toTracks, trackCover, userUploads, topArtists, genreArtists,
 } from '../data/api.js'
 import { usePlayer } from '../player/PlayerContext.jsx'
 
@@ -75,7 +75,7 @@ export default function Music() {
           <div className="tiles">
             {moods.slice(0, 8).map((p) => (
               <Tile key={p.id} to={`/playlist/${p.id}`} title={p.title} sub={`${p.trackIds.length} ta trek`} hue={p.cover.h1}
-                arts={toTracks(p.trackIds.slice(0, 3)).map((t, i) => ({ ...p.cover, pattern: (p.cover.pattern + i + 1) % 5, h1: (p.cover.h1 + i * 30) % 360 }))} />
+                arts={toTracks(p.trackIds.slice(0, 3)).map(trackCover)} />
             ))}
           </div>
         </Section>
