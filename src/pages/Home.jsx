@@ -65,7 +65,7 @@ export default function Home() {
 
       <section className="land-sec">
         <h2>Qaysi platformalarga chiqaramiz</h2>
-        <ul className="dist-stores" data-no-i18n>{D.platforms.map((n) => <li key={n}><PlatformLogo name={n} />{n}</li>)}</ul>
+        <ul className="dist-stores" data-no-i18n>{D.platforms.map((n) => <li key={n}><i className="pf-ghost" aria-hidden="true"><PlatformLogo name={n} /></i><PlatformLogo name={n} /><span>{n}</span></li>)}</ul>
       </section>
 
       <section className="land-sec">

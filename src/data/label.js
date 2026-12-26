@@ -35,7 +35,7 @@ export const LABEL = {
     reviewDays: 5, // ariza ko'rib chiqish muddati, ish kuni
     platforms: [
       'Spotify', 'Apple Music', 'YouTube Music', 'Yandex Music', 'VK Музыка', 'Deezer',
-      'Amazon Music', 'TikTok', 'Instagram / Facebook', 'Shazam', 'Boom', 'Zvuk',
+      'Amazon Music', 'TikTok', 'Instagram', 'Shazam', 'Boom', 'Zvuk',
     ],
     // Reliz sahifasida (smart link) chiqadigan tugmalar — admin havolalarni kiritadi
     linkPlatforms: [
