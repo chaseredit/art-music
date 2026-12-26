@@ -2990,5 +2990,61 @@
     "genre": "rap",
     "album": "ZXEER",
     "duration": 102
+  },
+  {
+    "file": "seero7-ne-qilay.m4a",
+    "title": "Ne Qilay (ft. Sardor Safarov)",
+    "artist": "Seero7",
+    "genre": "uzpop",
+    "album": "Seero7",
+    "duration": 194
+  },
+  {
+    "file": "seero7-dvigaysya.m4a",
+    "title": "Двигайся",
+    "artist": "Seero7",
+    "genre": "uzpop",
+    "album": "Seero7",
+    "duration": 203
+  },
+  {
+    "file": "seero7-mahzun.m4a",
+    "title": "Mahzun",
+    "artist": "Seero7",
+    "genre": "uzpop",
+    "album": "Seero7",
+    "duration": 187
+  },
+  {
+    "file": "wassabi-xotiram-malikasi.m4a",
+    "title": "Xotiram Malikasi",
+    "artist": "Wassabi",
+    "genre": "uzpop",
+    "album": "Wassabi",
+    "duration": 291
+  },
+  {
+    "file": "akbarbek-sapayev-telba.m4a",
+    "title": "Telba",
+    "artist": "Akbarbek Sapayev",
+    "genre": "estrada",
+    "album": "Akbarbek Sapayev",
+    "duration": 253
+  },
+  {
+    "file": "akbarbek-sapayev-sevishali.m4a",
+    "title": "Sevishali",
+    "artist": "Akbarbek Sapayev",
+    "genre": "estrada",
+    "album": "Akbarbek Sapayev",
+    "duration": 208
+  },
+  {
+    "file": "saman-daryo.m4a",
+    "title": "Daryo",
+    "artist": "Saman",
+    "genre": "rap",
+    "album": "Saman",
+    "duration": 140
   }
 ]

@@ -47,8 +47,10 @@ export function artistTopTracks(artistId, n = 10) {
 }
 
 export function artistTrackCount(artistId) {
-  let n = artistById.get(artistId)?.videos?.length ?? 0
-  for (const t of tracks) if (t.artistIds.includes(artistId)) n++
+  const a = artistById.get(artistId)
+  const extra = [...(a?.videos ?? []), ...(a?.songs ?? [])] // audiosi hali yo'qlari ham
+  let n = extra.length
+  for (const t of tracks) if (t.artistIds.includes(artistId) && !extra.some((x) => x.title === t.title)) n++
   return n
 }
 
@@ -90,7 +92,7 @@ export const normalize = (s) =>
 
 const buildIndex = () => ({
   tracks: tracks.map((t) => [t, normalize(`${t.title} ${t.artistIds.map((id) => artistById.get(id).name).join(' ')}`)]),
-  artists: artists.map((a) => [a, normalize([a.name, ...(a.videos ?? []).map((v) => v.title)].join(' '))]),
+  artists: artists.map((a) => [a, normalize([a.name, ...[...(a.videos ?? []), ...(a.songs ?? [])].map((v) => v.title)].join(' '))]),
   albums: albums.map((a) => [a, normalize(`${a.title} ${artistById.get(a.artistId).name}`)]),
 })
 let index = buildIndex()

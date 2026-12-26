@@ -6,6 +6,7 @@
 import MUSIC from './music.json'
 import LISTENERS from './listeners.json'
 import { SHOWCASE } from './showcase.js'
+import LABEL_ARTISTS from './label-artists.json' // audio fayli hali yo'q qo'shiqlar shu yerda (id — YouTube kodi)
 import COVERS from './covers.json' // scripts/make-covers.py yozadi
 import { loadOverrides } from '../admin/store.js'
 import { getPlays } from '../artist/accounts.js'
@@ -59,6 +60,7 @@ const monthlyOf = (name) => {
   const l = LISTENERS.artists[name]
   return l?.yandex || l?.spotify ? (l.yandex?.[0] ?? 0) + (l.spotify?.[0] ?? 0) : undefined
 }
+const sourcesOf = (name) => [LISTENERS.artists[name]?.yandex && 'Yandex Musiqa', LISTENERS.artists[name]?.spotify && 'Spotify'].filter(Boolean).join(' + ')
 const HAS_COVER = new Set(COVERS)
 export const MIN_SUBS = 500 // YouTube obunachilari uchun shunday chegara
 export const MIN_LISTENERS = 50 // bundan kichik son saytda ko'rsatilmaydi
@@ -71,13 +73,23 @@ export const tracks = []
 export const realTrackIds = []
 if (MUSIC.length) {
   const realArtist = new Map()
+  // O'z manzili (id) bor ijodkorlar: ra1, ra2... tartibiga ta'sir qilmaydi, shuning uchun eski havolalar o'zgarmaydi
+  const own = [...SHOWCASE, ...LABEL_ARTISTS].map((s, i) => ({
+    bio: `${s.name} — Art Music leybli ijodkori.`,
+    ...s, listeners: 0, monthly: monthlyOf(s.name), sources: sourcesOf(s.name), youtube: LISTENERS.artists[s.name]?.youtube?.[0] ?? 0, verified: true,
+    cover: { ...coverStyle(6000 + i, 270), src: artistImg(s.id) },
+    ...(s.songs && { songs: s.songs.map((x) => ({ ...x, cover: { ...coverStyle(6100 + i, 270), src: `${import.meta.env.BASE_URL}covers/yt-${x.id}.webp` } })) }),
+    ...(s.videos && { art: Object.fromEntries(['word', 'cut', 'night'].map((k) => [k, `${import.meta.env.BASE_URL}artists/${s.id}-${k}.webp`])) }),
+  }))
+  own.forEach((a) => { realArtist.set(a.name, a); artists.push(a) })
+  let ra = 0
   const artistById0 = (id) => artists.find((a) => a.id === id)
   const artistFor = (name, genre) => {
     if (!realArtist.has(name)) {
       const a = {
-        id: `ra${realArtist.size + 1}`, name, genre, listeners: 0, monthly: monthlyOf(name), youtube: LISTENERS.artists[name]?.youtube?.[0] ?? 0, verified: true,
+        id: `ra${++ra}`, name, genre, listeners: 0, monthly: monthlyOf(name), sources: sourcesOf(name), youtube: LISTENERS.artists[name]?.youtube?.[0] ?? 0, verified: true,
         bio: `${name} — Art Music leybli ijodkori.`,
-        cover: { ...coverStyle(5000 + realArtist.size, 270), ...(ARTIST_LOGOS.has(slug(name)) && { src: artistImg(slug(name)) }) },
+        cover: { ...coverStyle(5000 + ra, 270), ...(ARTIST_LOGOS.has(slug(name)) && { src: artistImg(slug(name)) }) },
         ...(ARTIST_LOGOS.has(slug(name)) && !NO_BANNER.has(slug(name)) && { banner: artistImg(`${slug(name)}-banner`) }),
       }
       realArtist.set(name, a)
@@ -112,13 +124,6 @@ if (MUSIC.length) {
     realTrackIds.push(t.id)
   })
 }
-
-// Klipli ijodkorlar (audio fayli emas, rasmiy YouTube kliplari bor)
-SHOWCASE.forEach((s, i) => artists.push({
-  ...s, listeners: 0, monthly: monthlyOf(s.name), youtube: LISTENERS.artists[s.name]?.youtube?.[0] ?? 0, verified: true,
-  cover: { ...coverStyle(6000 + i, 0), src: artistImg(s.id) },
-  art: { word: `${import.meta.env.BASE_URL}artists/${s.id}-word.webp`, cut: `${import.meta.env.BASE_URL}artists/${s.id}-cut.webp`, night: `${import.meta.env.BASE_URL}artists/${s.id}-night.webp` },
-}))
 
 // Admin paneldagi tahrirlar: e'lon qilingan (site-data.json) + shu brauzerdagi qoralama
 export const imgUrl = (v) => (v && !/^(data:|https?:|blob:|\/)/.test(v) ? `${import.meta.env.BASE_URL}${v}` : v)

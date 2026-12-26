@@ -1,0 +1,130 @@
+[
+  {
+    "id": "seero7", "name": "Seero7", "genre": "uzpop",
+    "songs": [
+      {"id": "5ZPmiwiNpRg", "title": "Odamlar Yovuz", "duration": 248}
+    ]
+  },
+  {
+    "id": "akbarbek-sapayev", "name": "Akbarbek Sapayev", "genre": "estrada",
+    "songs": [
+      {"id": "JRr3EAcVBdo", "title": "Galmin During", "duration": 150},
+      {"id": "6Z9b9C-SeUM", "title": "Bevafoyim", "duration": 211}
+    ]
+  },
+  {
+    "id": "wassabi", "name": "Wassabi", "genre": "uzpop",
+    "songs": [
+      {"id": "2yltDRlDrHg", "title": "Mayli", "duration": 172},
+      {"id": "bV9VNopGHjQ", "title": "Qaridim", "duration": 189},
+      {"id": "E8spXOiX6cY", "title": "Santa", "duration": 184}
+    ]
+  },
+  {
+    "id": "dj-tab", "name": "DJ TAB", "genre": "electronic",
+    "songs": [
+      {"id": "tHnN9UmRlX4", "title": "Jonka", "with": "DJ SMILE", "duration": 163},
+      {"id": "85ylx0cGqqI", "title": "Dombog'im", "with": "DJ SMILE", "duration": 160},
+      {"id": "QnIttmAxCl8", "title": "Oson Kechma", "duration": 145},
+      {"id": "q5tHT09hYhs", "title": "Aşkim", "with": "DJ SMILE", "duration": 149}
+    ]
+  },
+  {
+    "id": "taniyn", "name": "TANIYN", "genre": "rap",
+    "songs": [
+      {"id": "7Xe-q6Wa6kQ", "title": "Burn Out", "duration": 110},
+      {"id": "AEqq9Uj95B8", "title": "Sani Qo'yib Yubordim", "duration": 121},
+      {"id": "iaABj2pjI8s", "title": "Night Shift", "duration": 128}
+    ]
+  },
+  {
+    "id": "bobur", "name": "Bobur", "genre": "uzpop",
+    "songs": [
+      {"id": "1hW1XSnt8Kk", "title": "Save Me", "duration": 181},
+      {"id": "ytqCBuUsyUE", "title": "Yomg'ir", "with": "Shirina", "duration": 263},
+      {"id": "8P_sdrt4hPc", "title": "Seniki", "duration": 121}
+    ]
+  },
+  {
+    "id": "sagdiev", "name": "SAGDIEV", "genre": "uzpop",
+    "songs": [
+      {"id": "fS4frQL94JY", "title": "Ichkaridan", "duration": 141},
+      {"id": "HzQVqdnbXhA", "title": "Sog'inasan", "duration": 128}
+    ]
+  },
+  {
+    "id": "muhammad-tursun", "name": "Muhammad Tursun", "genre": "uzpop",
+    "songs": [
+      {"id": "wYHp2TdClhk", "title": "Oxiri bor", "duration": 212},
+      {"id": "iRMVdhRK_Hc", "title": "Shirin so'z", "duration": 167}
+    ]
+  },
+  {
+    "id": "umidaxon-alimova", "name": "Umidaxon Alimova", "genre": "estrada",
+    "songs": [
+      {"id": "FX9OvemgcJ0", "title": "Yomg'ir", "duration": 256},
+      {"id": "dza0KJ-UJkA", "title": "Bevafo", "duration": 273}
+    ]
+  },
+  {
+    "id": "jonibek-zoirov", "name": "Jonibek Zoirov", "genre": "estrada",
+    "songs": [
+      {"id": "uS8F42cv7FI", "title": "Do'stimsiz dada", "duration": 225},
+      {"id": "BgpgXoQk_F4", "title": "Musofirda", "duration": 258}
+    ]
+  },
+  {
+    "id": "anvarbek-xamroyev", "name": "Anvarbek Xamroyev", "genre": "estrada",
+    "songs": [
+      {"id": "Hzxum26nQ_8", "title": "Galmin During", "duration": 151}
+    ]
+  },
+  {
+    "id": "sevilsattor", "name": "Sevilsattor", "genre": "uzpop",
+    "songs": [
+      {"id": "0C8h4Rd_4A0", "title": "Shab Shud", "duration": 176}
+    ]
+  },
+  {
+    "id": "yodgora-g-oipova", "name": "Yodgora G'oipova", "genre": "estrada",
+    "songs": [
+      {"id": "V-2PIycjyIQ", "title": "Sevgilim", "duration": 224}
+    ]
+  },
+  {
+    "id": "sherozbek-umarov", "name": "Sherozbek Umarov", "genre": "estrada",
+    "songs": [
+      {"id": "m3Rndriepxk", "title": "Jon Kuydurma Jon Do'stim", "duration": 153}
+    ]
+  },
+  {
+    "id": "avaz-dengiz", "name": "Avaz Dengiz", "genre": "estrada",
+    "songs": [
+      {"id": "_Bf3-f3WzLg", "title": "Mening do'stim", "duration": 240}
+    ]
+  },
+  {
+    "id": "moslem", "name": "Moslem", "genre": "uzpop",
+    "songs": [
+      {"id": "TisEY8K8PlY", "title": "Yana qancha", "duration": 131}
+    ]
+  },
+  {
+    "id": "murodillo-rasulov", "name": "Murodillo Rasulov", "genre": "estrada",
+    "songs": [
+      {"id": "bOGyrTVeSxI", "title": "Abadiy emas", "duration": 212}
+    ]
+  },
+  {
+    "id": "anvare", "name": "ANVARE", "genre": "uzpop",
+    "songs": [
+      {"id": "TaygRoydhqw", "title": "Zulmat", "duration": 146}
+    ]
+  },
+  {
+    "id": "adhambek", "name": "Adhambek", "genre": "estrada",
+    "songs": [
+      {"id": "kL_jPGhcwEI", "title": "Dilorom", "duration": 212}
+    ]
+  }
+]

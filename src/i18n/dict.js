@@ -208,6 +208,8 @@ export const DICT = {
   'ta (': ['(', '('],
   'qoldi)': ['осталось)', 'left)'],
   'Yandex Musiqa + Spotify': ['Яндекс Музыка + Spotify', 'Yandex Music + Spotify'],
+  "Boshqa qo'shiqlari": ['Другие треки', 'More songs'],
+  "YouTube'da ochiladi": ['Откроется на YouTube', 'Opens on YouTube'],
   'Tomosha qilish': ['Смотреть', 'Watch'],
   'Kliplar': ['Клипы', 'Videos'],
   'YouTube obunachi': ['подписчиков на YouTube', 'YouTube subscribers'],

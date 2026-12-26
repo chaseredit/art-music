@@ -10,6 +10,7 @@ import {
 import { MIN_LISTENERS, MIN_SUBS } from '../data/catalog.js'
 import { Instagram, Telegram, YouTube } from '../components/Icons.jsx'
 import ArtistShowcase from './ArtistShowcase.jsx'
+import SongLinks from '../components/SongLinks.jsx'
 import NotFound from './NotFound.jsx'
 
 const SOCIAL = [['instagram', 'Instagram', Instagram], ['telegram', 'Telegram', Telegram], ['youtube', 'YouTube', YouTube]]
@@ -34,7 +35,7 @@ export default function ArtistPage() {
         title={<VerifiedName artist={artist} />}
         meta={<>
           {artist.listeners >= MIN_LISTENERS && <span>{fmtNum(artist.listeners)} oylik tinglovchi</span>}
-          {artist.listeners >= MIN_LISTENERS && artist.monthly && <span className="dot">Yandex Musiqa + Spotify</span>}
+          {artist.listeners >= MIN_LISTENERS && artist.monthly && <span className="dot">{artist.sources}</span>}
           {artist.youtube >= MIN_SUBS && <span className={artist.listeners >= MIN_LISTENERS ? 'dot' : undefined}>{fmtShort(artist.youtube)} YouTube obunachi</span>}
           <span className={artist.listeners >= MIN_LISTENERS || artist.youtube >= MIN_SUBS ? 'dot' : undefined}>{genre.name}</span>
           <span className="dot">{artistTrackCount(artist.id)} ta qo'shiq</span>
@@ -52,20 +53,24 @@ export default function ArtistPage() {
           </div>
         }
       />
-      <PlayActions tracks={top} shareTitle={artist.name} />
+      {top.length > 0 && <PlayActions tracks={top} shareTitle={artist.name} />}
 
-      <Section title="Mashhur qo'shiqlar">
+      {top.length > 0 && <Section title="Mashhur qo'shiqlar">
         <TrackList tracks={top.slice(0, expanded ? 20 : 5)} queue={top} head={false} />
         {top.length > 5 && (
           <div className="more-row" style={{ justifyContent: 'flex-start' }}>
             <button className="btn btn-ghost btn-sm" onClick={() => setExpanded((e) => !e)}>{expanded ? 'Kamroq' : "Ko'proq ko'rsatish"}</button>
           </div>
         )}
-      </Section>
+      </Section>}
 
-      <Section title="Diskografiya" carousel>
+      {artist.songs && (
+        <Section title={top.length ? "Boshqa qo'shiqlari" : "Qo'shiqlar"} sub="YouTube'da ochiladi"><SongLinks artist={artist} from={top.length} /></Section>
+      )}
+
+      {albums.length > 0 && <Section title="Diskografiya" carousel>
         {albums.map((a) => <AlbumCard key={a.id} album={a} showArtist={false} />)}
-      </Section>
+      </Section>}
 
 
       <Section title="O'xshash ijodkorlar" carousel col="150px">

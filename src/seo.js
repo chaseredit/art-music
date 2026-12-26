@@ -44,10 +44,11 @@ export function seoFor(pathname) {
   const [, kind, id] = path.split('/')
   if (kind === 'artist' && artistById.has(id)) {
     const a = artistById.get(id)
-    const songs = [...(a.videos ?? []).map((v) => ({ ...v, artistIds: [id] })), ...tracks.filter((t) => t.artistIds.includes(id))]
+    const extra = [...(a.videos ?? []), ...(a.songs ?? [])].map((v) => ({ ...v, artistIds: [id] }))
+    const songs = [...tracks.filter((t) => t.artistIds.includes(id) && !extra.some((x) => x.title === t.title)), ...extra]
     return {
       title: `${a.name} — barcha qo'shiqlari | Art Music`, heading: a.name, image: a.cover?.src, songs, index: songs.length > 0,
-      desc: `${a.name}: ${songs.length} ta qo'shiq. ${songs.slice(0, 4).map((t) => t.title).join(', ')}. ${a.videos ? "Rasmiy kliplari Art Music'da." : "Art Music'da tinglang."}`,
+      desc: `${a.name}: ${songs.length} ta qo'shiq. ${songs.slice(0, 4).map((t) => t.title).join(', ')}. ${a.videos ? "Rasmiy kliplari Art Music'da." : "Art Music leybli."}`,
       ld: (url) => ({ '@type': 'MusicGroup', name: a.name, url, genre: genreById.get(a.genre)?.name, track: songs.slice(0, 20).map(song) }),
     }
   }

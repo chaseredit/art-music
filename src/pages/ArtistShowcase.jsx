@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { ArtistCard, Section, VerifiedName } from '../components/Cards.jsx'
 import { Instagram, Play, YouTube } from '../components/Icons.jsx'
 import { ShareButton } from '../components/share.jsx'
-import { fmtNum, fmtShort, fmtTime, getGenre, topArtists } from '../data/api.js'
+import TrackList from '../components/TrackList.jsx'
+import { artistTopTracks, fmtNum, fmtShort, fmtTime, getGenre, topArtists } from '../data/api.js'
 import { MIN_LISTENERS, MIN_SUBS } from '../data/catalog.js'
 import { usePlayer } from '../player/PlayerContext.jsx'
 import '../styles/showcase.css'
@@ -17,6 +18,7 @@ export default function ArtistShowcase({ artist }) {
   const stage = useRef(null)
   const { videos, art } = artist
   const v = videos[n]
+  const tracks = artistTopTracks(artist.id, 20)
 
   // Sayt pleyeri va klip bir vaqtda chalinmasin
   useEffect(() => { if (playing) setOn(false) }, [playing])
@@ -82,6 +84,10 @@ export default function ArtistShowcase({ artist }) {
           ))}
         </div>
       </Section>
+
+      {tracks.length > 0 && (
+        <Section title="Tinglash"><TrackList tracks={tracks} head={false} showAlbum={false} /></Section>
+      )}
 
       <Section title="Mashhur ijodkorlar" carousel col="150px">
         {topArtists(13).filter((a) => a.id !== artist.id).map((a) => <ArtistCard key={a.id} artist={a} />)}

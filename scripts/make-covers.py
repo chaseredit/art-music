@@ -21,6 +21,19 @@ STYLE = {
     'EthnoMan': ('Philosopher-Bold.ttf', True, .05), 'Halid': ('Jura-Bold.ttf', True, .12),
     'ELIRA': ('Cormorant-SemiBoldItalic.ttf', False, 0), 'NORVIX': ('Tektur-SemiBold.ttf', True, .04),
     'De Armas': ('PlayfairDisplay-SemiBoldItalic.ttf', False, 0), 'MZEEL': ('Montserrat-Black.ttf', True, .0),
+    "Akbarbek Sapayev": ('PlayfairDisplay-SemiBoldItalic.ttf', False, 0),
+    "DJ TAB": ('Fyodor-BoldExpanded.ttf', True, 0.04),
+    "Bobur": ('MursGothic-WideDark.otf', True, 0.02),
+    "SAGDIEV": ('Tektur-ExtraBold.ttf', True, 0.06),
+    "Muhammad Tursun": ('Jost-ExtraBold.ttf', True, 0.1),
+    "Umidaxon Alimova": ('Cormorant-SemiBoldItalic.ttf', False, 0),
+    "Jonibek Zoirov": ('Oswald-SemiBold.ttf', True, 0.1),
+    "Yodgora G'oipova": ('Bodoni Bk BT Book Italic.ttf', False, 0),
+    "Saman": ('Fyodor-BoldExpandedOblique.ttf', True, 0.02),
+    "Seero7": ('Moniqa-ExtraBoldNarrowHeading.ttf', True, 0.04),
+    "Wassabi": ('PlayfairDisplay-SemiBoldItalic.ttf', False, 0),
+    "TANIYN": ('Montserrat-Black.ttf', True, 0),
+    "Sevilsattor": ('PlayfairDisplay-BoldItalic.ttf', False, 0),
 }
 DEFAULT = ('Montserrat-Light.ttf', True, .16)
 _cmap = {}
@@ -102,6 +115,8 @@ def make(track, photo, seed):
 def main():
     args = sys.argv[1:]; photos = sorted(p for p in Path(args[0]).iterdir() if p.suffix.lower() in ('.png', '.jpg', '.jpeg'))
     music = json.loads((ROOT / 'src/data/music.json').read_text(encoding='utf8'))
+    for ar in json.loads((ROOT / 'src/data/label-artists.json').read_text(encoding='utf8')):  # audiosi hali yo'q qo'shiqlar
+        for x in ar['songs']: music.append({'file': f"yt-{x['id']}.x", 'title': x['title'] + (f" (ft. {x['with']})" if 'with' in x else ''), 'artist': ar['name']})
     jobs, count = [], {}
     for t in music:  # har ijodkorda fotolar aralashtirilgan tartibda, ketma-ket takrorlanmaydi
         k = t['artist'].split(',')[0].strip(); i = count.get(k, 0); count[k] = i + 1

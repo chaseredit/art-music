@@ -50,3 +50,9 @@
   .sc-feature small { font-size: 12px; white-space: nowrap; }
   .sc-feature svg { display: none; }
 }
+
+/* YouTube'da ochiladigan qo'shiqlar qatori */
+.song-links .t-acts { color: var(--text-3); }
+.song-links .t-acts svg { width: 20px; height: 20px; }
+.song-links .track:hover .t-num > span { opacity: 1; }
+.song-links .track:hover .t-acts { color: var(--text); }
