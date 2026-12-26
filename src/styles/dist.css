@@ -112,7 +112,7 @@
 .land-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .land-steps li { position: relative; overflow: hidden; padding: 24px 22px 26px; border-radius: var(--r-lg); background: rgba(var(--a-rgb), .07); border: 1px solid rgba(var(--a2-rgb), .22); }
 .land-steps li > :not(i) { position: relative; }
-.land-steps i { position: absolute; right: -6px; top: 50%; translate: 0 -50%; font: 800 170px/1 'Unbounded', var(--font); color: var(--accent-2); opacity: .1; filter: blur(5px); pointer-events: none; }
+.land-steps i { position: absolute; right: -6px; top: 50%; translate: 0 -50%; font: 800 170px/1 'Unbounded', var(--font); color: var(--accent-2); opacity: .05; filter: blur(7px); pointer-events: none; }
 .land-steps span { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; background: var(--accent-grad); margin-bottom: 16px; }
 .land-steps b { display: block; color: var(--text); font-size: 17px; margin-bottom: 6px; }
 .land-two { display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px 44px; align-items: start; }
