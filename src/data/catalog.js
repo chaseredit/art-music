@@ -5,6 +5,7 @@
 
 import MUSIC from './music.json'
 import LISTENERS from './listeners.json'
+import { SHOWCASE } from './showcase.js'
 import COVERS from './covers.json' // scripts/make-covers.py yozadi
 import { loadOverrides } from '../admin/store.js'
 import { getPlays } from '../artist/accounts.js'
@@ -111,6 +112,13 @@ if (MUSIC.length) {
     realTrackIds.push(t.id)
   })
 }
+
+// Klipli ijodkorlar (audio fayli emas, rasmiy YouTube kliplari bor)
+SHOWCASE.forEach((s, i) => artists.push({
+  ...s, listeners: 0, monthly: monthlyOf(s.name), youtube: LISTENERS.artists[s.name]?.youtube?.[0] ?? 0, verified: true,
+  cover: { ...coverStyle(6000 + i, 0), src: artistImg(s.id) },
+  art: { word: `${import.meta.env.BASE_URL}artists/${s.id}-word.webp`, cut: `${import.meta.env.BASE_URL}artists/${s.id}-cut.webp` },
+}))
 
 // Admin paneldagi tahrirlar: e'lon qilingan (site-data.json) + shu brauzerdagi qoralama
 export const imgUrl = (v) => (v && !/^(data:|https?:|blob:|\/)/.test(v) ? `${import.meta.env.BASE_URL}${v}` : v)

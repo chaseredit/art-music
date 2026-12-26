@@ -9,6 +9,7 @@ import {
 } from '../data/api.js'
 import { MIN_LISTENERS, MIN_SUBS } from '../data/catalog.js'
 import { Instagram, Telegram, YouTube } from '../components/Icons.jsx'
+import ArtistShowcase from './ArtistShowcase.jsx'
 import NotFound from './NotFound.jsx'
 
 const SOCIAL = [['instagram', 'Instagram', Instagram], ['telegram', 'Telegram', Telegram], ['youtube', 'YouTube', YouTube]]
@@ -19,6 +20,7 @@ export default function ArtistPage() {
   const [expanded, setExpanded] = useState(false)
   const top = useMemo(() => (artist ? artistTopTracks(artist.id, 20) : []), [artist])
   if (!artist) return <NotFound />
+  if (artist.videos) return <ArtistShowcase key={artist.id} artist={artist} />
   const albums = artistAlbums(artist.id)
   const genre = getGenre(artist.genre)
   return (

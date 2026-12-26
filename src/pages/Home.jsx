@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import WaveGlow from '../components/WaveGlow.jsx'
 import Cover, { initialsOf } from '../components/Cover.jsx'
+import FeaturedArtist from '../components/FeaturedArtist.jsx'
 import PlatformLogo from '../components/PlatformLogo.jsx'
 import { ChevronRight } from '../components/Icons.jsx'
 import { artistTrackCount, fmtNum, STATS, topArtists } from '../data/api.js'
@@ -27,7 +28,7 @@ const NEED = [
 
 export default function Home() {
   const S = LABEL.site
-  const artists = topArtists(STATS.artists).map((a) => [a, artistTrackCount(a.id)]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]).slice(0, 12)
+  const artists = topArtists(STATS.artists).filter((a) => !a.videos).map((a) => [a, artistTrackCount(a.id)]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]).slice(0, 12)
   return (
     <div className="page land">
       <section className="hero hero--stars land-hero">
@@ -80,6 +81,7 @@ export default function Home() {
             <h2>Leybl ijodkorlari</h2>
             <Link to="/music">{`Katalogni tinglash: ${fmtNum(STATS.tracks)} ta qo'shiq`} <ChevronRight /></Link>
           </div>
+          <FeaturedArtist />
           <div className="land-artists">
             {artists.map(([a, n]) => (
               <Link key={a.id} to={`/artist/${a.id}`}>

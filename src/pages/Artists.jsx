@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { ArtistCard } from '../components/Cards.jsx'
+import FeaturedArtist from '../components/FeaturedArtist.jsx'
 import { Search } from '../components/Icons.jsx'
 import { GENRES, normalize, topArtists } from '../data/api.js'
 
@@ -25,6 +26,7 @@ export default function ArtistsPage() {
           <button key={g.id} className={`chip${genre === g.id ? ' active' : ''}`} onClick={() => { setGenre(g.id); setLimit(48) }}>{g.name}</button>
         ))}
       </div>
+      {genre === 'all' && !q && <FeaturedArtist />}
       <div className="grid-cards">
         {list.slice(0, limit).map((a) => <ArtistCard key={a.id} artist={a} />)}
       </div>

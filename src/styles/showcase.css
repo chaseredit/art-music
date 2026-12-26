@@ -1,0 +1,49 @@
+/* Klipli ijodkor (Saman): qora fon, qizil yozuv */
+.sc { --sc: #e01a1c; }
+.sc-hero { position: relative; isolation: isolate; overflow: hidden; margin: -84px -26px 28px; padding: 0 26px; min-height: 620px; display: flex; align-items: flex-end; background: linear-gradient(180deg, #120506, #0a0607 70%, transparent); }
+.sc-word { position: absolute; z-index: -2; left: 50%; top: 96px; width: 94%; transform: translateX(-50%); }
+.sc-cut { position: absolute; z-index: -1; right: 4%; bottom: 0; height: 88%; max-width: none; }
+.sc-info { padding: 0 0 26px; max-width: 430px; text-shadow: 0 2px 16px #000; }
+.sc-info h1 { font-size: 40px; line-height: 1; margin: 0 0 10px; color: #fff; }
+.sc-info p { margin: 0 0 8px; color: rgba(255,255,255,.8); font-size: 14.5px; }
+.sc-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.sc-btn { background: var(--sc); color: #fff; }
+.sc-btn:hover { background: #f02a2c; }
+.sc-screen { position: relative; aspect-ratio: 16 / 9; max-height: 74vh; max-width: 100%; margin: 0 auto 34px; border-radius: var(--r-lg); overflow: hidden; background: #000; }
+.sc-screen iframe, .sc-screen button, .sc-screen img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.sc-screen img, .sc-thumb img { object-fit: cover; }
+.sc-screen i { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px; border-radius: 50%; display: grid; place-items: center; background: #e01a1c; color: #fff; }
+.sc-screen i svg { width: 34px; height: 34px; }
+.sc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 22px 16px; }
+.sc-clip { text-align: left; min-width: 0; }
+.sc-thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: hidden; background: #140809; margin-bottom: 9px; }
+.sc-thumb img { width: 100%; height: 100%; filter: saturate(.85) brightness(.88); transition: filter .2s, transform .3s; }
+.sc-thumb i { position: absolute; left: 10px; bottom: 10px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #e01a1c; color: #fff; opacity: 0; transition: opacity .2s; }
+.sc-thumb i svg { width: 16px; height: 16px; }
+.sc-thumb em { position: absolute; right: 8px; bottom: 8px; padding: 2px 7px; border-radius: 6px; background: rgba(0,0,0,.75); color: #fff; font: 700 12px/1.4 var(--font); }
+.sc-clip:hover img, .sc-clip.on img { filter: none; transform: scale(1.04); }
+.sc-clip:hover i, .sc-clip.on i { opacity: 1; }
+.sc-clip.on .sc-thumb { box-shadow: 0 0 0 2px #e01a1c; }
+.sc-clip b { display: block; color: var(--text); font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-clip.on b { color: #ff5a5c; }
+.sc-clip small { color: var(--text-2); font-size: 13px; }
+
+.sc-feature { position: relative; isolation: isolate; display: flex; align-items: flex-end; overflow: hidden; height: 230px; margin-bottom: 22px; padding: 20px 24px; border-radius: var(--r-xl); background: #0d0607; box-shadow: inset 0 0 0 1px rgba(224,26,28,.35); }
+.sc-feature .sc-word { left: 24px; top: 26px; width: min(62%, 640px); transform: none; }
+.sc-feature .sc-cut { right: 5%; height: 100%; transition: transform .35s; }
+.sc-feature:hover .sc-cut { transform: scale(1.03); transform-origin: bottom; }
+.sc-feature b { display: block; color: #fff; font-size: 16px; }
+.sc-feature small { color: rgba(255,255,255,.75); font-size: 13.5px; }
+
+/* Telefon: rasm tepada, matn ostida */
+@media (max-width: 767px) {
+  .sc-hero { margin: -76px -16px 24px; padding: 0 16px; min-height: 0; padding-top: 118vw; background: #0a0607; }
+  .sc-word { top: 100px; width: 96%; }
+  .sc-cut { right: auto; left: 50%; bottom: auto; top: 118px; height: 84vw; transform: translateX(-50%); }
+  .sc-info { max-width: none; }
+  .sc-screen { border-radius: var(--r-md); }
+  .sc-grid { grid-template-columns: 1fr 1fr; gap: 16px 10px; }
+  .sc-feature { height: 170px; padding: 14px 16px; }
+  .sc-feature .sc-word { left: 16px; top: 20px; width: 72%; }
+  .sc-feature .sc-cut { left: auto; right: -14px; top: auto; bottom: 0; height: 86%; transform: none; }
+}
